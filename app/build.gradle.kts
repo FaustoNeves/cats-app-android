@@ -60,24 +60,13 @@ dependencies {
     implementation("com.google.dagger:hilt-android:2.44")
     kapt("com.google.dagger:hilt-android-compiler:2.44")
 
-    implementation("com.squareup.okhttp3:logging-interceptor:3.9.0")
-
-    val paging_version = "3.1.1"
-    implementation("androidx.paging:paging-runtime:$paging_version")
-
-    val lottieVersion = "3.4.0"
-    implementation("com.airbnb.android:lottie:$lottieVersion")
-
-    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0-alpha01")
-
-    implementation("com.google.android.material:material:1.4.0")
-    implementation("androidx.viewpager2:viewpager2:1.0.0")
-
-    implementation("com.squareup.picasso:picasso:2.8")
+    implementation(project(":feature:breeds"))
+    implementation(project(":feature:breeddetails"))
 
     implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:network"))
     implementation(project(":core:data"))
     implementation(project(":core:domain"))
+    implementation(project(":core:designsystem"))
 }

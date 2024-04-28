@@ -48,4 +48,6 @@ dependencies {
 
     val lottieVersion = "3.4.0"
     implementation("com.airbnb.android:lottie:$lottieVersion")
+
+    implementation(project(":core:texts"))
 }

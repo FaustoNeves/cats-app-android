@@ -28,9 +28,9 @@ steps:
     apkFiles: '**/*.apk'
     apksign: true
     apksignerKeystoreFile: 'cats-key'
-    apksignerKeystorePassword: '***REMOVED***'
-    apksignerKeystoreAlias: 'cats-key'
-    apksignerKeyPassword: '***REMOVED***'
+    apksignerKeystorePassword: '$(key.password)'
+    apksignerKeystoreAlias: '$(key.alias)'
+    apksignerKeyPassword: '$(keystore.password)'
     zipalign: false
 
 - task: CopyFiles@2

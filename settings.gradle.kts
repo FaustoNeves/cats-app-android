@@ -17,7 +17,6 @@ rootProject.name = "Cats"
 include(":app")
 include(":core:model")
 include(":core:common")
-include(":core:network")
 include(":core:data")
 include(":core:domain")
 include(":feature:breeds")

@@ -46,7 +46,7 @@ android {
     buildTypes {
         debug {
             isMinifyEnabled = false
-            resValue("string", "app_name", "Debug")
+            resValue("string", "app_name", "Cats Debug")
         }
 
         release {
@@ -60,7 +60,7 @@ android {
 
         create("qa") {
             initWith(getByName("debug"))
-            resValue("string", "app_name", "QA")
+            resValue("string", "app_name", "Cats QA")
         }
     }
     compileOptions {

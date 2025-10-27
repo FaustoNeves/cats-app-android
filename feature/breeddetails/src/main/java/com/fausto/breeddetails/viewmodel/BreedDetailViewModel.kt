@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.breeddetails.tracking.trackScreenView
 import com.fausto.breeddetails.viewmodel.viewstate.BreedDetailViewState
-import com.fausto.common.result.ResultWrapper
+import com.fausto.domain.result.ResultWrapper
 import com.fausto.domain.usecase.GetBreedByIdUseCase
 import com.fausto.domain.usecase.GetImagesByIdUseCase
 import com.fausto.model.BreedImageModel

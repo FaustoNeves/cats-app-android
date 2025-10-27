@@ -1,9 +1,9 @@
 package com.fausto.domain.usecase
 
-import com.fausto.common.result.ResultWrapper
 import com.fausto.data.repository.CatsRepository
 import com.fausto.model.BreedImageModel
 import com.fausto.data.mapper.toModel
+import com.fausto.domain.result.ResultWrapper
 import javax.inject.Inject
 
 fun interface GetImagesByIdUseCase {

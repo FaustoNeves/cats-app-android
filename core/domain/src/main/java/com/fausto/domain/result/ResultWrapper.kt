@@ -1,4 +1,4 @@
-package com.fausto.common.result
+package com.fausto.domain.result
 
 sealed interface ResultWrapper<out T> {
     data class Success<T>(val data: T) : ResultWrapper<T>

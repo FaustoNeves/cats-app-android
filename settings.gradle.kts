@@ -16,12 +16,10 @@ dependencyResolutionManagement {
 rootProject.name = "Cats"
 include(":app")
 include(":core:model")
-include(":core:common")
 include(":core:data")
 include(":core:domain")
 include(":feature:breeds")
 include(":core:designsystem")
 include(":feature:breeddetails")
-include(":core:datastore")
 include(":core:tracking")
 include(":core:texts")

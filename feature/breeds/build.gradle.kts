@@ -77,12 +77,10 @@ dependencies {
     debugImplementation(libs.androidx.compose.tooling)
 
     testImplementation("io.mockk:mockk:1.13.10")
-    implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:data"))
     implementation(project(":core:domain"))
     implementation(project(":core:designsystem"))
-    implementation(project(":core:datastore"))
     implementation(project(":core:tracking"))
     implementation(project(":core:texts"))
 }

@@ -108,7 +108,6 @@ dependencies {
 
     implementation(project(":feature:breeds"))
     implementation(project(":feature:breeddetails"))
-    implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:data"))
     implementation(project(":core:domain"))

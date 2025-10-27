@@ -36,5 +36,4 @@ dependencies {
     kapt(libs.dagger.hilt.compiler)
     implementation(project(":core:model"))
     implementation(project(":core:data"))
-    implementation(project(":core:common"))
 }

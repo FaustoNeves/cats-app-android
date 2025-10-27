@@ -11,14 +11,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.util.lerp
 import coil3.compose.AsyncImage
-import com.fausto.model.BreedImageModel
 import kotlin.math.absoluteValue
 
 @Composable
 fun GalleryHorizontalPager(
     modifier: Modifier = Modifier,
-    pagerState: PagerState,
-    breedImages: List<BreedImageModel>
+    pagerState: PagerState, breedImages: List<String>
 ) {
     HorizontalPager(modifier = modifier, state = pagerState) { page ->
         Card(
@@ -32,9 +30,14 @@ fun GalleryHorizontalPager(
                 },
         ) {
             Box(contentAlignment = Alignment.Center) {
-                AsyncImage(
+                Image(
                     modifier = modifier,
-                    model = breedImages[page].url,
+                    imageUrl = breedImages[page],
+                    contentDescription = contentDescription,
+
+                    )
+                AsyncImage(
+                    modifier = modifier, model = breedImages[page],
                     contentDescription = contentDescription,
                     contentScale = ContentScale.Crop
                 )

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -29,7 +28,6 @@ import com.fausto.model.BreedImageModel
 import com.fausto.model.BreedModel
 import com.fausto.texts.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DetailsScreen(
     modifier: Modifier = Modifier,
@@ -97,7 +95,6 @@ private fun ErrorState(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SuccessState(
     modifier: Modifier = Modifier,
@@ -145,7 +142,9 @@ private fun DisplayGallery(modifier: Modifier = Modifier, breedImages: List<Bree
     val pagerState = rememberPagerState(pageCount = {
         breedImages.size
     })
-    GalleryHorizontalPager(modifier = modifier, pagerState, breedImages)
+    GalleryHorizontalPager(modifier = modifier, pagerState, breedImages.map {
+        it.url
+    })
 }
 
 const val iconBackButtonContentDescription = "back button"

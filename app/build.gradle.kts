@@ -61,6 +61,10 @@ android {
         create("qa") {
             initWith(getByName("debug"))
             resValue("string", "app_name", "Cats QA")
+            /**
+             * If someone requests qa and qa can't be found, calls debug instead
+             * */
+            matchingFallbacks += listOf("debug")
         }
     }
     compileOptions {

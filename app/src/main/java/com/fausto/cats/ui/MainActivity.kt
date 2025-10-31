@@ -10,10 +10,13 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Add analytics service
+     * Write unit tests
+     * Setup testing to the pipeline and display its results. Also, the merge can only happen if tests succeeds
      * Create third environment for hml to consume the backend locally
      * Release build must reference the backend
      * Consider to have auth
+     * Push notification while in breed details screen
+     * Add analytics service
      * */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

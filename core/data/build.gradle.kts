@@ -26,6 +26,13 @@ android {
                 "proguard-rules.pro"
             )
         }
+
+        create("qa") {
+            /**
+             * If someone depends on core:data:QA, and core:model doesn’t have QA, just use core:model:debug instead.
+             * */
+            matchingFallbacks += listOf("debug")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

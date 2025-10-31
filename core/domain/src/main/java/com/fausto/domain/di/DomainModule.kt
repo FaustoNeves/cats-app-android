@@ -13,6 +13,11 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ViewModelComponent
 
+/**
+ * This module is optional.
+ * In this this project, domain module is absolutely not necessary and it's here for merely preciousness purposes.
+ * */
+
 @Module
 @InstallIn(ViewModelComponent::class)
 abstract class DomainModule {

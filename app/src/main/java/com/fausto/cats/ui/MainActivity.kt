@@ -12,8 +12,9 @@ class MainActivity : ComponentActivity() {
     /**
      * Write unit tests
      * Setup testing to the pipeline and display its results. Also, the merge can only happen if tests succeeds
-     * Create third environment for hml to consume the backend locally
-     * Release build must reference the backend
+     * Study about the Gradle itself, AGP, Android, Java and Kotlin plugins and android tasks
+     * Backend locally
+     * Backend hosted
      * Consider to have auth
      * Push notification while in breed details screen
      * Add analytics service

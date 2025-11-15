@@ -14,7 +14,7 @@ class GetBreedByIdUseCaseImpl @Inject constructor(private val catsRepository: Ca
     GetBreedByIdUseCase {
     override suspend fun getBreedById(breedId: String): ResultWrapper<BreedModel> {
         return try {
-            val breedModel = catsRepository.getBreedById(breedId).toModel()
+            val breedModel = catsRepository.getBreedById(breedId)
             ResultWrapper.Success(breedModel)
         } catch (exception: Exception) {
             ResultWrapper.Error(exception)

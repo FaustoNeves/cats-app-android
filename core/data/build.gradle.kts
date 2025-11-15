@@ -29,7 +29,7 @@ android {
 
         create("qa") {
             /**
-             * If someone depends on core:data:QA, and core:model doesn’t have QA, just use core:model:debug instead.
+             * If someone depends on core:data:QA, and core:model (for example) doesn’t have QA, just use core:model:debug instead.
              * */
             matchingFallbacks += listOf("debug")
         }
@@ -56,4 +56,9 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     kapt(libs.dagger.hilt.compiler)
     implementation(project(":core:model"))
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockk)
+    testImplementation(libs.assertj)
 }

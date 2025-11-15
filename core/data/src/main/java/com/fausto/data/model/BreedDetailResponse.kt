@@ -1,9 +1,7 @@
 package com.fausto.data.model
-import android.annotation.SuppressLint
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-@SuppressLint("UnsafeOptInUsageError")
 @Serializable
 data class BreedDetailResponse(
     val weight: WeightResponse,

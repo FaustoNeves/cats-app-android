@@ -1,10 +1,10 @@
 package com.fausto.data.repository
 
-import com.fausto.model.BreedsModel
 import com.fausto.data.mapper.toModel
-import com.fausto.data.model.BreedImageResponse
-import com.fausto.data.model.BreedResponse
 import com.fausto.data.service.CatsService
+import com.fausto.model.BreedImageModel
+import com.fausto.model.BreedModel
+import com.fausto.model.BreedsModel
 import javax.inject.Inject
 
 class CatsRepositoryImpl @Inject constructor(
@@ -15,12 +15,12 @@ class CatsRepositoryImpl @Inject constructor(
         catsService.getBreeds().map { it.toModel() }
 
     override suspend fun getBreedsBySearch(breedQuery: String) =
-        catsService.getBreedsBySearch(breedQuery)
+        catsService.getBreedsBySearch(breedQuery).map { it.toModel() }
 
     override suspend fun getBreedById(
         breedId: String
-    ): BreedResponse = catsService.getBreedById(breedId)
+    ): BreedModel = catsService.getBreedById(breedId).toModel()
 
-    override suspend fun getImagesById(breedId: String): List<BreedImageResponse> =
-        catsService.getImagesById(breedId = breedId)
+    override suspend fun getImagesById(breedId: String): List<BreedImageModel> =
+        catsService.getImagesById(breedId = breedId).map { it.toModel() }
 }

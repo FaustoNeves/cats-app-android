@@ -19,16 +19,6 @@ import org.junit.Before
 import org.junit.Test
 
 class CatsRepositoryImplTest {
-
-    private lateinit var service: CatsService
-    private lateinit var repository: CatsRepositoryImpl
-
-    @Before
-    fun setUp() {
-        service = mockk()
-        repository = CatsRepositoryImpl(service)
-    }
-
     /**
      * These tests ensure that the repository layer correctly maps the incoming network response
      * from the service layer to it's corresponding model class
@@ -41,6 +31,14 @@ class CatsRepositoryImplTest {
      * Ensure that repository layers correctly calls it's corresponding service method and parses it's result to the respective model
      * Check if that service was called inside a coroutine
      * */
+    private lateinit var service: CatsService
+    private lateinit var repository: CatsRepositoryImpl
+
+    @Before
+    fun setUp() {
+        service = mockk()
+        repository = CatsRepositoryImpl(service)
+    }
     @Test
     fun `getBreeds should map BreedsResponse list into BreedsModel list`() = runTest {
         val mockResponse = mockBreedsResponse

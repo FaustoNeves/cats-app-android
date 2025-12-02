@@ -11,7 +11,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
      * Write unit tests
-     * Setup testing to the pipeline and display its results. Also, the merge can only happen if tests succeeds
+     * Understand everything here https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/key-pipelines-concepts?view=azure-devops
      * Study about the Gradle itself, AGP, Android, Java and Kotlin plugins and android tasks
      * Backend locally
      * Backend hosted

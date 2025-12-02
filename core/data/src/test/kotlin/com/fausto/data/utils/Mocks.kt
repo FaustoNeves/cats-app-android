@@ -1,4 +1,4 @@
-package com.fausto.data.repository.utils
+package com.fausto.data.utils
 
 import com.fausto.data.model.BreedDetailResponse
 import com.fausto.data.model.BreedImageResponse

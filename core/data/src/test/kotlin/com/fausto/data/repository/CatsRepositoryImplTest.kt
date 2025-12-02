@@ -1,15 +1,15 @@
 package com.fausto.data.repository
 
 import com.fausto.data.mapper.toModel
-import com.fausto.data.repository.utils.mockBreedImageModel
-import com.fausto.data.repository.utils.mockBreedImageResponse
-import com.fausto.data.repository.utils.mockBreedModel
-import com.fausto.data.repository.utils.mockBreedResponse
-import com.fausto.data.repository.utils.mockBreedsModel
-import com.fausto.data.repository.utils.mockBreedsResponse
-import com.fausto.data.repository.utils.mockImageId
-import com.fausto.data.repository.utils.mockQuerybreedId
 import com.fausto.data.service.CatsService
+import com.fausto.data.utils.mockBreedImageModel
+import com.fausto.data.utils.mockBreedImageResponse
+import com.fausto.data.utils.mockBreedModel
+import com.fausto.data.utils.mockBreedResponse
+import com.fausto.data.utils.mockBreedsModel
+import com.fausto.data.utils.mockBreedsResponse
+import com.fausto.data.utils.mockImageId
+import com.fausto.data.utils.mockQuerybreedId
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk

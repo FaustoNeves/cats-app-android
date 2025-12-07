@@ -4,6 +4,7 @@ import com.fausto.model.SectionModel
 
 sealed class BreedsViewState {
     data object Loading : BreedsViewState()
+    data object InitialState : BreedsViewState()
     data class Success(val breedsList: List<SectionModel>) : BreedsViewState()
     data object NoResultsFound : BreedsViewState()
     data class Error(

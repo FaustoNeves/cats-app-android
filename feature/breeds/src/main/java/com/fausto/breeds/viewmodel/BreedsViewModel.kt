@@ -38,10 +38,10 @@ class BreedsViewModel @Inject constructor(
     val breedsViewState: LiveData<BreedsViewState> get() = _breedsViewState
 
     init {
-        getBreedsWithinCoroutines()
+        _breedsViewState.value = BreedsViewState.InitialState
     }
 
-    private fun getBreedsWithinCoroutines() {
+    internal fun getBreedsWithinCoroutines() {
         viewModelScope.launch {
             _breedsViewState.value = BreedsViewState.Loading
             when (val response = getBreedsUseCase.getBreedsWithinCoroutines()) {

@@ -37,6 +37,7 @@ fun BreedsRoute(
         BreedsScreen(
             modifier = modifier,
             breedsViewState = screenState,
+            onInitialState = breedsViewModel::getBreedsWithinCoroutines,
             onBreedClick = onBreedClick,
             onError = breedsViewModel::getBreeds,
             onSearch = breedsViewModel::getBreeds,

@@ -23,10 +23,11 @@ import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.SearchTextField
 import com.fausto.model.SectionModel
+import com.fausto.texts.R
 
 @Composable
 internal fun BreedsScreen(
-    modifier: Modifier = Modifier, breedsViewState: BreedsViewState,
+    modifier: Modifier = Modifier, breedsViewState: BreedsViewState, onInitialState: () -> Unit,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     onError: () -> Unit,
     onSearch: () -> Unit,
@@ -47,6 +48,8 @@ internal fun BreedsScreen(
         when (breedsViewState) {
         is BreedsViewState.Loading -> LoadingState()
 
+            is BreedsViewState.InitialState -> onInitialState.invoke()
+
         is BreedsViewState.Error -> {
             ErrorState(
                 modifier = modifier.fillMaxSize(),
@@ -66,11 +69,10 @@ internal fun BreedsScreen(
         is BreedsViewState.NoResultsFound -> {
             EmptyResultState(
                 breedsViewState,
-                snackbarHostState,
-                com.fausto.texts.R.string.no_breeds_found
+                snackbarHostState, R.string.no_breeds_found
             )
         }
-    }
+        }
         Box(modifier = Modifier.fillMaxSize()) {
             SnackbarHost(
                 modifier = Modifier.align(Alignment.BottomCenter),

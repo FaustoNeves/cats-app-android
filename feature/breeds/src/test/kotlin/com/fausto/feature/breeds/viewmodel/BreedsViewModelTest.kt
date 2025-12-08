@@ -71,11 +71,8 @@ class BreedsViewModelTest {
         val capturedStates = mutableListOf<BreedsViewState>()
         val observer = Observer<BreedsViewState> { capturedStates.add(it) }
         viewModel.breedsViewState.observeForever(observer)
-
         viewModel.getBreedsWithinCoroutines()
-
         testDispatcher.scheduler.advanceUntilIdle()
-
         val expectedSuccess = BreedsViewState.Success(mockSectionModel)
 
         assertEquals(3, capturedStates.size)
@@ -95,11 +92,8 @@ class BreedsViewModelTest {
         val capturedStates = mutableListOf<BreedsViewState>()
         val observer = Observer<BreedsViewState> { capturedStates.add(it) }
         viewModel.breedsViewState.observeForever(observer)
-
         viewModel.getBreedsWithinCoroutines()
-
         testDispatcher.scheduler.advanceUntilIdle()
-
         val expectedError = BreedsViewState.Error(mockErrorMessage)
 
         assertEquals(3, capturedStates.size)
@@ -119,11 +113,9 @@ class BreedsViewModelTest {
         val capturedStates = mutableListOf<BreedsViewState>()
         val observer = Observer<BreedsViewState> { capturedStates.add(it) }
         viewModel.breedsViewState.observeForever(observer)
-
         viewModel.getBreeds()
         viewModel.updateUserInput(mockUserInput)
         testDispatcher.scheduler.advanceUntilIdle()
-
         val expectedSuccess = BreedsViewState.Success(mockSectionModel)
 
         assertEquals(3, capturedStates.size)
@@ -143,7 +135,6 @@ class BreedsViewModelTest {
         val capturedStates = mutableListOf<BreedsViewState>()
         val observer = Observer<BreedsViewState> { capturedStates.add(it) }
         viewModel.breedsViewState.observeForever(observer)
-
         viewModel.updateUserInput(mockUserInput)
         viewModel.getBreeds()
         testDispatcher.scheduler.advanceUntilIdle()
@@ -167,7 +158,6 @@ class BreedsViewModelTest {
         val capturedStates = mutableListOf<BreedsViewState>()
         val observer = Observer<BreedsViewState> { capturedStates.add(it) }
         viewModel.breedsViewState.observeForever(observer)
-
         viewModel.getBreeds()
         testDispatcher.scheduler.advanceUntilIdle()
 
@@ -178,6 +168,25 @@ class BreedsViewModelTest {
         assertEquals(BreedsViewState.Loading, capturedStates[1])
         assertEquals(BreedsViewState.Loading, capturedStates[2])
         assertEquals(expectedSuccess, capturedStates[3])
+
+        viewModel.breedsViewState.removeObserver(observer)
+    }
+
+    fun `getBreeds - error case - emits Loading then Error`() {
+        coEvery { mockGetBreedBySearchUseCase.getBreedsBySearch(mockUserInput) } returns ResultWrapper.Error(
+            mockException
+        )
+        val capturedStates = mutableListOf<BreedsViewState>()
+        val observer = Observer<BreedsViewState> { capturedStates.add(it) }
+        viewModel.breedsViewState.observeForever(observer)
+        viewModel.getBreeds()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        val expectedError = BreedsViewState.Error(mockErrorMessage)
+        assertEquals(3, capturedStates.size)
+        assertEquals(BreedsViewState.InitialState, capturedStates[0])
+        assertEquals(BreedsViewState.Loading, capturedStates[1])
+        assertEquals(expectedError, capturedStates[2])
 
         viewModel.breedsViewState.removeObserver(observer)
     }

@@ -10,7 +10,6 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Write unit tests
      * Understand everything here https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/key-pipelines-concepts?view=azure-devops
      * Study about the Gradle itself, AGP, Android, Java and Kotlin plugins and android tasks
      * Backend locally

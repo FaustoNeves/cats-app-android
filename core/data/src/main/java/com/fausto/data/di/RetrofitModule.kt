@@ -1,5 +1,6 @@
 package com.fausto.data.di
 
+import com.fausto.data.BuildConfig
 import com.fausto.data.rest.CatsService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
@@ -19,7 +20,7 @@ internal object CatsServiceModule {
     fun provideCatsService(): CatsService {
         val json = Json { ignoreUnknownKeys = true }
         val contentType = "application/json".toMediaType()
-        return Retrofit.Builder().baseUrl("https://api.thecatapi.com/v1/").client(
+        return Retrofit.Builder().baseUrl(BuildConfig.BASE_URL).client(
             OkHttpClient.Builder()
                 .build()
         ).addConverterFactory(json.asConverterFactory(contentType)).build()

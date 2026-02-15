@@ -10,14 +10,12 @@ plugins {
 android {
     namespace = "com.fausto.data"
     compileSdk = 36
-
     defaultConfig {
         minSdk = 24
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
-
     buildTypes {
         release {
             isMinifyEnabled = false

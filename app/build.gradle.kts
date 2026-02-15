@@ -13,10 +13,6 @@ android {
     namespace = "com.fausto.cats"
     compileSdk = 36
 
-    buildFeatures {
-        buildConfig = true
-    }
-
     defaultConfig {
         applicationId = "com.fausto.cats"
         minSdk = 24
@@ -57,20 +53,8 @@ android {
             signingConfig = signingConfigs.getByName("release")
             resValue("string", "app_name", "Cats")
         }
-
-        //Flavor dimensions
-        //debug means that minify is not enabled
-        //release means that minify is enabled, then
-
-        //local flavor means that we are connected to the backend via localhost
-        //prod means that we are connected to the real server
-
-        //debug + local = development stage, debug is enabled and minify is not enabled
-        //debug + prod = also development stage, we can debug the real backend with no minify
-
-        //release + local = pretty much, this flavor is only used to check if app is working with minify running the backend locally
-        //release + prod = minify is enabled, debug is disabled and we are connected to the real backend
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

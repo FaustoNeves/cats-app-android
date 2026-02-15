@@ -1,6 +1,6 @@
 package com.fausto.data.di
 
-import com.fausto.data.service.CatsService
+import com.fausto.data.rest.CatsService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides

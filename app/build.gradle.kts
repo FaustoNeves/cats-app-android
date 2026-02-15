@@ -58,14 +58,18 @@ android {
             resValue("string", "app_name", "Cats")
         }
 
-        create("qa") {
-            initWith(getByName("debug"))
-            resValue("string", "app_name", "Cats QA")
-            /**
-             * If someone requests qa and qa can't be found, calls debug instead
-             * */
-            matchingFallbacks += listOf("debug")
-        }
+        //Flavor dimensions
+        //debug means that minify is not enabled
+        //release means that minify is enabled, then
+
+        //local flavor means that we are connected to the backend via localhost
+        //prod means that we are connected to the real server
+
+        //debug + local = development stage, debug is enabled and minify is not enabled
+        //debug + prod = also development stage, we can debug the real backend with no minify
+
+        //release + local = pretty much, this flavor is only used to check if app is working with minify running the backend locally
+        //release + prod = minify is enabled, debug is disabled and we are connected to the real backend
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

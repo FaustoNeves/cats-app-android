@@ -6,7 +6,7 @@ import com.fausto.model.BreedsModel
 
 /**
  * This layer is an API for the rest of the app and encapsulates the app core functionalities.
- * All functions are exposed as suspend functions because they are considered asynchronous operations.
+ * All functions are exposed as suspend functions because they are asynchronous operations.
  * If we were working with Java, these functions would be exposed as RxJava operations
  * */
 

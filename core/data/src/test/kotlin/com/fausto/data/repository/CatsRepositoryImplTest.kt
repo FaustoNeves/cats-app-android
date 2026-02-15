@@ -1,7 +1,7 @@
 package com.fausto.data.repository
 
 import com.fausto.data.mapper.toModel
-import com.fausto.data.service.CatsService
+import com.fausto.data.rest.CatsService
 import com.fausto.data.utils.mockBreedImageModel
 import com.fausto.data.utils.mockBreedImageResponse
 import com.fausto.data.utils.mockBreedModel

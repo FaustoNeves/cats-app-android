@@ -9,7 +9,7 @@ import dagger.hilt.android.components.ViewModelComponent
 
 @Module
 @InstallIn(ViewModelComponent::class)
-abstract class DataModule {
+abstract class RepositoryModule {
 
     @Binds
     abstract fun bindCatsRepository(catsRepository: CatsRepositoryImpl): CatsRepository

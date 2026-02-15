@@ -11,19 +11,32 @@ import com.fausto.breeds.ui.BreedsScreen
 import com.fausto.breeds.viewmodel.BreedsViewModel
 import kotlinx.serialization.Serializable
 
+/**
+ * This object acts like the identifier/reference for this the BreedsScreen
+ * */
 @Serializable
 data object BreedsRoute
 
+/**
+ * Our navigation graph (located in our NavHost) expects NavGraphBuilder so here, we are doing as its asked
+ * */
 fun NavGraphBuilder.breedsScreen(
     modifier: Modifier, onBreedClick: (breedId: String, referenceImageId: String) -> Unit
 ) {
-    composable<BreedsRoute> {
+    /**
+     * Creating a screen of BreedsRoute type. That means, when BreedsRoute is asked, it will provide the content (which must be a
+     * composable)
+     * In this case, the content is BreedsRoute
+     *
+     * BreedsRoute maps directly to BreedsScreen
+     * */
+    composable<BreedsRoute>(content = {
         BreedsRoute(
             modifier = modifier,
             onBreedClick = { breedId: String, referenceImageId: String ->
                 onBreedClick(breedId, referenceImageId)
         })
-    }
+    })
 }
 
 @Composable

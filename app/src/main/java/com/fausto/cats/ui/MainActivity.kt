@@ -10,9 +10,9 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Backend locally
+     * Move data and use cases to its respective feature layers
+     * Fix error dialogs when there is an error in getting breed detail (user is getting stuck)
      * Backend hosted
-     * Consider to have auth
      * Push notification while in breed details screen
      * Add analytics service
      * */

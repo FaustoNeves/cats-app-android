@@ -1,4 +1,4 @@
-package com.fausto.data.model
+package com.fausto.data.cats.model
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize

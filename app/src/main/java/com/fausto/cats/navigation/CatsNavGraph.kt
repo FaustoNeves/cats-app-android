@@ -31,8 +31,8 @@ fun CatsNavGraph(
         breedsScreen(modifier = modifier, onBreedClick = { breedId, referenceImageId ->
             navController.navigateToDetailsScreen(breedId, referenceImageId)
         })
-        detailsScreen(modifier = modifier) {
+        detailsScreen(modifier = modifier, backButtonAction = {
             navController.navigateUp()
-        }
+        })
     }
 }

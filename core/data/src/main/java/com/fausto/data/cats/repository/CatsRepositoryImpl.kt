@@ -1,7 +1,7 @@
-package com.fausto.data.repository
+package com.fausto.data.cats.repository
 
-import com.fausto.data.mapper.toModel
-import com.fausto.data.rest.CatsService
+import com.fausto.data.cats.mapper.toModel
+import com.fausto.data.cats.rest.CatsService
 import com.fausto.model.BreedImageModel
 import com.fausto.model.BreedModel
 import com.fausto.model.BreedsModel
@@ -18,8 +18,8 @@ class CatsRepositoryImpl @Inject constructor(
         catsService.getBreedsBySearch(breedQuery).map { it.toModel() }
 
     override suspend fun getBreedById(
-        breedId: String
-    ): BreedModel = catsService.getBreedById(breedId).toModel()
+        imageId: String
+    ): BreedModel = catsService.getBreedById(imageId).toModel()
 
     override suspend fun getImagesById(breedId: String): List<BreedImageModel> =
         catsService.getImagesById(breedId = breedId).map { it.toModel() }

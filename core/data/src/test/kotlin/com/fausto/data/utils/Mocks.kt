@@ -1,10 +1,10 @@
 package com.fausto.data.utils
 
-import com.fausto.data.model.BreedDetailResponse
-import com.fausto.data.model.BreedImageResponse
-import com.fausto.data.model.BreedResponse
-import com.fausto.data.model.BreedsResponse
-import com.fausto.data.model.WeightResponse
+import com.fausto.data.cats.model.BreedDetailResponse
+import com.fausto.data.cats.model.BreedImageResponse
+import com.fausto.data.cats.model.BreedResponse
+import com.fausto.data.cats.model.BreedsResponse
+import com.fausto.data.cats.model.WeightResponse
 import com.fausto.model.BreedDetailModel
 import com.fausto.model.BreedImageModel
 import com.fausto.model.BreedModel

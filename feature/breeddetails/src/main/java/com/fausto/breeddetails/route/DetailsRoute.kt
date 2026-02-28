@@ -46,7 +46,10 @@ fun DetailsRoute(
             modifier = modifier,
             breedDetailViewState = screenState,
             getBreedDetail = { breedDetailsViewModel.getBreedDetail(referenceImageId, breedId) },
-            backButtonAction = backButtonAction
+            backButtonAction = {
+                breedDetailsViewModel.setStateToDismissed()
+                backButtonAction.invoke()
+            }
         )
     }
 }

@@ -1,20 +1,19 @@
 package com.fausto.domain.usecase
 
-import com.fausto.data.repository.CatsRepository
+import com.fausto.data.cats.repository.CatsRepository
 import com.fausto.model.BreedModel
-import com.fausto.data.mapper.toModel
 import com.fausto.domain.result.ResultWrapper
 import javax.inject.Inject
 
 fun interface GetBreedByIdUseCase {
-    suspend fun getBreedById(breedId: String): ResultWrapper<BreedModel>
+    suspend fun getBreedById(imageId: String): ResultWrapper<BreedModel>
 }
 
 class GetBreedByIdUseCaseImpl @Inject constructor(private val catsRepository: CatsRepository) :
     GetBreedByIdUseCase {
-    override suspend fun getBreedById(breedId: String): ResultWrapper<BreedModel> {
+    override suspend fun getBreedById(imageId: String): ResultWrapper<BreedModel> {
         return try {
-            val breedModel = catsRepository.getBreedById(breedId)
+            val breedModel = catsRepository.getBreedById(imageId)
             ResultWrapper.Success(breedModel)
         } catch (exception: Exception) {
             ResultWrapper.Error(exception)

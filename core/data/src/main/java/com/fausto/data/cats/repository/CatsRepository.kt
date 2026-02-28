@@ -1,4 +1,4 @@
-package com.fausto.data.repository
+package com.fausto.data.cats.repository
 
 import com.fausto.model.BreedImageModel
 import com.fausto.model.BreedModel
@@ -13,7 +13,7 @@ import com.fausto.model.BreedsModel
 interface CatsRepository {
     suspend fun getBreeds(): List<BreedsModel>
     suspend fun getBreedsBySearch(breedQuery: String): List<BreedsModel>
-    suspend fun getBreedById(breedId: String): BreedModel
+    suspend fun getBreedById(imageId: String): BreedModel
     suspend fun getImagesById(
         breedId: String
     ): List<BreedImageModel>

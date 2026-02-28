@@ -23,11 +23,15 @@ class BreedDetailViewModel @Inject constructor(
     val analytics: Analytics
 ) : ViewModel() {
 
-    private val _breedDetailViewState = MutableLiveData<BreedDetailViewState>()
-    val breedDetailViewState: LiveData<BreedDetailViewState> get() = _breedDetailViewState
+    private val _breedDetailViewState = MutableLiveData<BreedDetailViewState?>()
+    val breedDetailViewState: LiveData<BreedDetailViewState?> get() = _breedDetailViewState
 
     init {
         _breedDetailViewState.value = BreedDetailViewState.InitialState
+    }
+
+    fun setStateToDismissed() {
+        _breedDetailViewState.value = null
     }
 
     fun getBreedDetail(referenceImageId: String, breedId: String) {

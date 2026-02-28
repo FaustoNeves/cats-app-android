@@ -1,8 +1,8 @@
-package com.fausto.data.rest
+package com.fausto.data.cats.rest
 
-import com.fausto.data.model.BreedImageResponse
-import com.fausto.data.model.BreedResponse
-import com.fausto.data.model.BreedsResponse
+import com.fausto.data.cats.model.BreedImageResponse
+import com.fausto.data.cats.model.BreedResponse
+import com.fausto.data.cats.model.BreedsResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -17,7 +17,7 @@ interface CatsService {
 
     @GET("details/{imageId}")
     suspend fun getBreedById(
-        @Path("imageId") breedId: String
+        @Path("imageId") imageId: String
     ): BreedResponse
 
     @GET("images/search")

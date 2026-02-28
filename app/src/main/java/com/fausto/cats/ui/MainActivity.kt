@@ -10,11 +10,9 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Move data and use cases to its respective feature layers
-     * Fix error dialogs when there is an error in getting breed detail (user is getting stuck)
      * Backend hosted
-     * Push notification while in breed details screen
      * Add analytics service
+     * Back button in breed details screen is barely visible in dark mode
      * */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

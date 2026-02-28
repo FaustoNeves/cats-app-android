@@ -50,7 +50,9 @@ internal fun DetailsScreen(
         }
 
         when (breedDetailViewState) {
-            is BreedDetailViewState.Loading -> LoadingState()
+            is BreedDetailViewState.Loading -> {
+                LoadingState()
+            }
 
             is BreedDetailViewState.InitialState -> {
                 getBreedDetail.invoke()
@@ -60,7 +62,8 @@ internal fun DetailsScreen(
                 ErrorState(
                     modifier = modifier.fillMaxSize(),
                     errorMessage = breedDetailViewState.errorMessage,
-                    retryAction = { getBreedDetail.invoke() },
+                    backButtonAction = backButtonAction,
+                    retryAction = getBreedDetail,
                 )
             }
 
@@ -84,13 +87,13 @@ private fun LoadingState(modifier: Modifier = Modifier) {
 private fun ErrorState(
     modifier: Modifier = Modifier,
     errorMessage: String,
+    backButtonAction: () -> Unit,
     retryAction: () -> Unit,
 ) {
     ErrorDialog(
         modifier = modifier,
-        confirmButtonAction = {
-            retryAction.invoke()
-        },
+        confirmButtonAction = retryAction,
+        dismissButtonAction = backButtonAction,
         errorMessage = errorMessage,
     )
 }

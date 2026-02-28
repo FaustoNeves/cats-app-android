@@ -21,7 +21,6 @@ subprojects {
     plugins.withId("com.android.library") { configureAndroidFlavors() }
 }
 
-
 /**Flavor dimensions */
 //debug means that minify is not enabled
 //release means that minify is enabled, then

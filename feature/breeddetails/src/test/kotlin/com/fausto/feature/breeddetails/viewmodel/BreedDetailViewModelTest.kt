@@ -77,7 +77,11 @@ class BreedDetailViewModelTest {
         viewModel.getBreedDetail(mockImageId, mockQueryBreedId)
 
         val capturedStates = mutableListOf<BreedDetailViewState>()
-        val observer = Observer<BreedDetailViewState> { capturedStates.add(it) }
+        val observer = Observer<BreedDetailViewState?> {
+            if (it != null) {
+                capturedStates.add(it)
+            }
+        }
         viewModel.breedDetailViewState.observeForever(observer)
 
         testDispatcher.scheduler.advanceUntilIdle()
@@ -108,7 +112,11 @@ class BreedDetailViewModelTest {
         viewModel.getBreedDetail(mockImageId, mockQueryBreedId)
 
         val capturedStates = mutableListOf<BreedDetailViewState>()
-        val observer = Observer<BreedDetailViewState> { capturedStates.add(it) }
+        val observer = Observer<BreedDetailViewState?> {
+            if (it != null) {
+                capturedStates.add(it)
+            }
+        }
         viewModel.breedDetailViewState.observeForever(observer)
 
         testDispatcher.scheduler.advanceUntilIdle()
@@ -138,7 +146,11 @@ class BreedDetailViewModelTest {
         viewModel.getBreedDetail(mockImageId, mockQueryBreedId)
 
         val capturedStates = mutableListOf<BreedDetailViewState>()
-        val observer = Observer<BreedDetailViewState> { capturedStates.add(it) }
+        val observer = Observer<BreedDetailViewState?> {
+            if (it != null) {
+                capturedStates.add(it)
+            }
+        }
         viewModel.breedDetailViewState.observeForever(observer)
 
         testDispatcher.scheduler.advanceUntilIdle()
@@ -168,7 +180,11 @@ class BreedDetailViewModelTest {
         viewModel.getBreedDetail(mockImageId, mockQueryBreedId)
 
         val capturedStates = mutableListOf<BreedDetailViewState>()
-        val observer = Observer<BreedDetailViewState> { capturedStates.add(it) }
+        val observer = Observer<BreedDetailViewState?> {
+            if (it != null) {
+                capturedStates.add(it)
+            }
+        }
         viewModel.breedDetailViewState.observeForever(observer)
 
         testDispatcher.scheduler.advanceUntilIdle()

@@ -46,19 +46,23 @@ internal fun BreedsScreen(
         )
 
         when (breedsViewState) {
-        is BreedsViewState.Loading -> LoadingState()
+            is BreedsViewState.Loading -> {
+                LoadingState()
+            }
 
-            is BreedsViewState.InitialState -> onInitialState.invoke()
+            is BreedsViewState.InitialState -> {
+                onInitialState.invoke()
+            }
 
-        is BreedsViewState.Error -> {
-            ErrorState(
-                modifier = modifier.fillMaxSize(),
-                errorMessage = breedsViewState.errorMessage,
-                retryAction = onError,
-            )
+            is BreedsViewState.Error -> {
+                ErrorState(
+                    modifier = modifier.fillMaxSize(),
+                    errorMessage = breedsViewState.errorMessage,
+                    retryAction = onError,
+                )
         }
 
-        is BreedsViewState.Success -> {
+            is BreedsViewState.Success -> {
                 SuccessState(
                     modifier = Modifier,
                     breedsViewState.breedsList,
@@ -66,12 +70,11 @@ internal fun BreedsScreen(
                 )
         }
 
-        is BreedsViewState.NoResultsFound -> {
-            EmptyResultState(
-                breedsViewState,
-                snackbarHostState, R.string.no_breeds_found
-            )
-        }
+            is BreedsViewState.NoResultsFound -> {
+                EmptyResultState(
+                    breedsViewState, snackbarHostState, R.string.no_breeds_found
+                )
+            }
         }
         Box(modifier = Modifier.fillMaxSize()) {
             SnackbarHost(
@@ -99,9 +102,7 @@ private fun ErrorState(
 ) {
     ErrorDialog(
         modifier = modifier,
-        confirmButtonAction = {
-            retryAction.invoke()
-        },
+        confirmButtonAction = retryAction,
         errorMessage = errorMessage,
     )
 }

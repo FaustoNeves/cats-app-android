@@ -1,8 +1,8 @@
-package com.fausto.data.mapper
+package com.fausto.data.cats.mapper
 
-import com.fausto.data.model.BreedDetailResponse
-import com.fausto.data.model.BreedResponse
-import com.fausto.data.model.WeightResponse
+import com.fausto.data.cats.model.BreedDetailResponse
+import com.fausto.data.cats.model.BreedResponse
+import com.fausto.data.cats.model.WeightResponse
 import com.fausto.model.BreedDetailModel
 import com.fausto.model.BreedModel
 import com.fausto.model.WeightModel

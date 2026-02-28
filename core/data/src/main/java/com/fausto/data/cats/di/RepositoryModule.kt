@@ -1,7 +1,7 @@
-package com.fausto.data.di
+package com.fausto.data.cats.di
 
-import com.fausto.data.repository.CatsRepository
-import com.fausto.data.repository.CatsRepositoryImpl
+import com.fausto.data.cats.repository.CatsRepository
+import com.fausto.data.cats.repository.CatsRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

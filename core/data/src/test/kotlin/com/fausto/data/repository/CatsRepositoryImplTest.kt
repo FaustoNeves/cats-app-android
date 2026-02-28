@@ -1,7 +1,8 @@
 package com.fausto.data.repository
 
-import com.fausto.data.mapper.toModel
-import com.fausto.data.rest.CatsService
+import com.fausto.data.cats.mapper.toModel
+import com.fausto.data.cats.repository.CatsRepositoryImpl
+import com.fausto.data.cats.rest.CatsService
 import com.fausto.data.utils.mockBreedImageModel
 import com.fausto.data.utils.mockBreedImageResponse
 import com.fausto.data.utils.mockBreedModel
@@ -72,7 +73,7 @@ class CatsRepositoryImplTest {
         val mockResponse = mockBreedResponse
         val expectedModels = mockBreedModel
 
-        coEvery { service.getBreedById(breedId = mockImageId) } returns mockResponse
+        coEvery { service.getBreedById(imageId = mockImageId) } returns mockResponse
 
         val result = repository.getBreedById(mockImageId)
 

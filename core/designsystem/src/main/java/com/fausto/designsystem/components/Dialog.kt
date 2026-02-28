@@ -7,11 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -49,8 +45,7 @@ fun ErrorDialog(
 ) {
     val errorKey = UUID.randomUUID().toString()
     key(errorKey) {
-    var openAlertDialog by remember { mutableStateOf(true) }
-    if (openAlertDialog) AlertDialog(
+        AlertDialog(
         modifier = modifier,
         text = {
             Text(
@@ -59,12 +54,10 @@ fun ErrorDialog(
         },
         onDismissRequest = {
             onDismissRequest?.invoke()
-            openAlertDialog = false
         },
         confirmButton = {
             TextButton(onClick = {
                 confirmButtonAction?.invoke()
-                openAlertDialog = false
             }, content = {
                 Text(
                     text = buttonText ?: stringResource(R.string.try_again_button)
@@ -75,7 +68,6 @@ fun ErrorDialog(
             dismissButtonAction?.let { dismissAction ->
                 TextButton(onClick = {
                     dismissAction.invoke()
-                    openAlertDialog = false
                 }, content = {
                     Text(text = stringResource(R.string.dismiss_button))
                 })

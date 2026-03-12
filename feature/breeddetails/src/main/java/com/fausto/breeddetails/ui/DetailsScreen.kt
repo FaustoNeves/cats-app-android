@@ -50,12 +50,12 @@ internal fun DetailsScreen(
         }
 
         when (breedDetailViewState) {
-            is BreedDetailViewState.Loading -> {
-                LoadingState()
-            }
-
             is BreedDetailViewState.InitialState -> {
                 getBreedDetail.invoke()
+            }
+
+            is BreedDetailViewState.Loading -> {
+                LoadingState()
             }
 
             is BreedDetailViewState.Error -> {

@@ -11,8 +11,13 @@ class CatsRepositoryImpl @Inject constructor(
     private val catsService: CatsService,
 ) : CatsRepository {
 
-    override suspend fun getBreeds(): List<BreedsModel> =
-        catsService.getBreeds().map { it.toModel() }
+    override suspend fun getBreeds(): List<BreedsModel> {
+        val response = catsService.getBreeds()
+        val responseBody = catsService.getBreeds().body()
+        return if (response.isSuccessful && responseBody?.isNotEmpty() == true) {
+            responseBody.map { it.toModel() }
+        } else listOf()
+    }
 
     override suspend fun getBreedsBySearch(breedQuery: String) =
         catsService.getBreedsBySearch(breedQuery).map { it.toModel() }

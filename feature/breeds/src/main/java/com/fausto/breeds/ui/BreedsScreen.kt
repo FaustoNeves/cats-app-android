@@ -46,13 +46,14 @@ internal fun BreedsScreen(
         )
 
         when (breedsViewState) {
+            is BreedsViewState.InitialState -> {
+                onInitialState.invoke()
+            }
+
             is BreedsViewState.Loading -> {
                 LoadingState()
             }
 
-            is BreedsViewState.InitialState -> {
-                onInitialState.invoke()
-            }
 
             is BreedsViewState.Error -> {
                 ErrorState(

@@ -13,7 +13,7 @@ class CatsRepositoryImpl @Inject constructor(
 
     override suspend fun getBreeds(): List<BreedsModel> {
         val response = catsService.getBreeds()
-        val responseBody = catsService.getBreeds().body()
+        val responseBody = response.body()
         return if (response.isSuccessful && responseBody?.isNotEmpty() == true) {
             responseBody.map { it.toModel() }
         } else listOf()

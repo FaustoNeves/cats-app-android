@@ -10,9 +10,9 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
+     * Add surface component that provides bottom navigation bar
+     * Authentication module
      * Add a global listener that notify the users if the device is offline and block any action from there
-     * When poping back from details screen, its resets the list (shows loading and results). It should return in the position list where the user clicked
-     * Currently, dialog error in breed details only retry or pop the screen. If the error is in one single breed, this prevent the user to keep looking other breeds
      * Add custom exceptions from the backend
      * Backend hosted
      * Add analytics service

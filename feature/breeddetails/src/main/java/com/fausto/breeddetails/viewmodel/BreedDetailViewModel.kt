@@ -9,10 +9,9 @@ import com.fausto.breeddetails.viewmodel.viewstate.BreedDetailViewState
 import com.fausto.domain.result.ResultWrapper
 import com.fausto.domain.usecase.GetBreedByIdUseCase
 import com.fausto.domain.usecase.GetImagesByIdUseCase
-import com.fausto.model.BreedImageModel
-import com.fausto.model.BreedModel
 import com.fausto.tracking.analytics.Analytics
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -38,32 +37,20 @@ class BreedDetailViewModel @Inject constructor(
         trackScreenView()
         viewModelScope.launch {
             _breedDetailViewState.value = BreedDetailViewState.Loading
-            var getBreedByIdUseCaseData: BreedModel? = null
-            var getImagesByIdUseCaseData: List<BreedImageModel>? = null
-            when (val response = getBreedByIdUseCase.getBreedById(referenceImageId)) {
-                is ResultWrapper.Success -> {
-                    getBreedByIdUseCaseData = response.data
-                }
 
-                is ResultWrapper.Error -> {
-                    _breedDetailViewState.value =
-                        BreedDetailViewState.Error(response.exception?.message.toString())
-                }
-            }
-            when (val response = getImagesByIdUseCase.getImagesById(breedId)) {
-                is ResultWrapper.Success -> {
-                    getImagesByIdUseCaseData = response.data
-                }
+            val getBreedByIdResponse =
+                async { getBreedByIdUseCase.getBreedById(referenceImageId) }.await()
+            val getImagesByIdResponse =
+                async { getImagesByIdUseCase.getImagesById(breedId) }.await()
 
-                is ResultWrapper.Error -> {
-                    _breedDetailViewState.value =
-                        BreedDetailViewState.Error(response.exception?.message.toString())
-                }
-            }
-            if (getBreedByIdUseCaseData != null && getImagesByIdUseCaseData != null) {
-                _breedDetailViewState.value =
-                    BreedDetailViewState.Success(getBreedByIdUseCaseData, getImagesByIdUseCaseData)
-            }
+            if (getBreedByIdResponse is ResultWrapper.Success && getImagesByIdResponse is ResultWrapper.Success) _breedDetailViewState.value =
+                BreedDetailViewState.Success(
+                    getBreedByIdResponse.data, getImagesByIdResponse.data
+                )
+            else if (getBreedByIdResponse is ResultWrapper.Error) _breedDetailViewState.value =
+                BreedDetailViewState.Error(getBreedByIdResponse.exception?.message.toString())
+            else if (getImagesByIdResponse is ResultWrapper.Error) _breedDetailViewState.value =
+                BreedDetailViewState.Error(getImagesByIdResponse.exception?.message.toString())
         }
     }
 }

@@ -8,12 +8,12 @@ import retrofit2.http.Query
 
 interface DetailsService {
 
-    @GET("details/{imageId}")
+    @GET("cats/details/{imageId}")
     suspend fun getBreedById(
         @Path("imageId") imageId: String
     ): BreedDTO
 
-    @GET("images/search")
+    @GET("cats/images/search")
     suspend fun getImagesById(
         @Query("breedId") breedId: String,
     ): List<BreedImageDTO>

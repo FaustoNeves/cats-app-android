@@ -1,5 +1,7 @@
 package com.fausto.details.data.mapper
 
+import com.fausto.designsystem.model.UIBreedDetailModel
+import com.fausto.designsystem.model.UIWeightModel
 import com.fausto.details.data.dto.BreedDTO
 import com.fausto.details.data.dto.BreedDetailDTO
 import com.fausto.details.data.dto.WeightDTO
@@ -32,8 +34,26 @@ fun BreedDetailDTO.toModel(): BreedDetailModel {
     )
 }
 
+fun BreedDetailModel.toUIModel(): UIBreedDetailModel {
+    return UIBreedDetailModel(
+        weight = weight.toUIModel(),
+        id = id,
+        name = name,
+        temperament = temperament,
+        origin = origin,
+        description = description,
+        lifeSpan = lifeSpan
+    )
+}
+
 fun WeightDTO.toModel(): WeightModel {
     return WeightModel(
         imperial = imperial ?: "N/A", metric = metric ?: "N/A"
+    )
+}
+
+fun WeightModel.toUIModel(): UIWeightModel {
+    return UIWeightModel(
+        imperial = imperial, metric = metric
     )
 }

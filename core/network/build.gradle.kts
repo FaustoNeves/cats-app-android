@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.fausto.data"
+    namespace = "com.fausto.network"
     compileSdk = 36
     defaultConfig {
         minSdk = 24

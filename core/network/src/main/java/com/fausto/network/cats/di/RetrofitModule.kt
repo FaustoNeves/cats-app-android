@@ -1,6 +1,6 @@
-package com.fausto.data.cats.di
+package com.fausto.network.cats.di
 
-import com.fausto.data.BuildConfig
+import com.fausto.network.BuildConfig
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -14,7 +14,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-internal object CatsServiceModule {
+internal object NetworkModule {
 
     @Provides
     @Singleton

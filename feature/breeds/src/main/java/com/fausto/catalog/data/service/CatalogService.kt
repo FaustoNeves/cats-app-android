@@ -7,9 +7,9 @@ import retrofit2.http.Query
 
 interface CatalogService {
 
-    @GET("breeds")
+    @GET("cats/breeds")
     suspend fun getBreeds(): Response<List<BreedsDTO>>
 
-    @GET("breeds/search")
+    @GET("cats/breeds/search")
     suspend fun getBreedsBySearch(@Query("name") breedQuery: String): List<BreedsDTO>
 }

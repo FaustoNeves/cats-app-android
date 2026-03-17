@@ -1,17 +1,18 @@
 package com.fausto.catalog.domain.usecase
 
+import com.fausto.catalog.domain.model.BreedsModel
 import com.fausto.catalog.domain.repository.BreedsRepository
 import com.fausto.domain.result.ResultWrapper
 import javax.inject.Inject
 
 fun interface GetBreedsBySearchUseCase {
-    suspend fun getBreedsBySearch(breedQuery: String): ResultWrapper<List<com.fausto.catalog.domain.model.BreedsModel>>
+    suspend fun getBreedsBySearch(breedQuery: String): ResultWrapper<List<BreedsModel>>
 }
 
 class GetBreedsBySearchUseCaseImpl @Inject constructor(
     private val catsRepository: BreedsRepository
 ) : GetBreedsBySearchUseCase {
-    override suspend fun getBreedsBySearch(breedQuery: String): ResultWrapper<List<com.fausto.catalog.domain.model.BreedsModel>> {
+    override suspend fun getBreedsBySearch(breedQuery: String): ResultWrapper<List<BreedsModel>> {
         return try {
             val breedsModel = catsRepository.getBreedsBySearch(breedQuery)
             ResultWrapper.Success(breedsModel)

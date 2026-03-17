@@ -9,6 +9,7 @@ import javax.inject.Inject
 
 class DetailsRepositoryImpl @Inject constructor(private val detailsService: DetailsService) :
     DetailsRepository {
+
     override suspend fun getBreedById(imageId: String): BreedModel =
         detailsService.getBreedById(imageId).toModel()
 

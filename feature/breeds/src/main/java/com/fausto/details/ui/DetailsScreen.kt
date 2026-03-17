@@ -18,14 +18,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.fausto.details.ui.viewmodel.viewstate.BreedDetailViewState
 import com.fausto.designsystem.components.DetailsBreedCard
 import com.fausto.designsystem.components.DetailsScreenTab
 import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.GalleryHorizontalPager
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.details.data.mapper.toUIModel
 import com.fausto.details.domain.model.BreedImageModel
 import com.fausto.details.domain.model.BreedModel
+import com.fausto.details.ui.viewmodel.viewstate.BreedDetailViewState
 import com.fausto.texts.R
 
 @Composable
@@ -136,7 +137,7 @@ private fun DisplayDetails(modifier: Modifier = Modifier, breedModel: BreedModel
         modifier = modifier,
         breedModel.url,
         contentDescription = breedModel.breedDetails.name,
-        breedDetailModel = breedModel.breedDetails
+        uiBreedDetailModel = breedModel.breedDetails.toUIModel()
     )
 }
 

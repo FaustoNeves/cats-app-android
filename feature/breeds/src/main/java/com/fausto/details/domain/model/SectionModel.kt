@@ -1,11 +1,13 @@
 package com.fausto.details.domain.model
 
+import com.fausto.catalog.domain.model.BreedsModel
+
 class SectionModel(
-    val section: String = "", var breedsList: List<com.fausto.catalog.domain.model.BreedsModel>
+    val section: String = "", var breedsList: List<BreedsModel>
 ) {
 
     fun buildAllSections(breedQuery: String? = null): List<SectionModel> {
-        var filteredBreedsList = emptyList<com.fausto.catalog.domain.model.BreedsModel>()
+        var filteredBreedsList = emptyList<BreedsModel>()
         /**
          * Se breedQuery (texto da caixa de pesquisa) não for nulo,
          * filtra breedsList (resultado da requisição) através do primeiro caractere.
@@ -19,7 +21,7 @@ class SectionModel(
                 }
         }
 
-        val breedsListToBeGrouped: List<com.fausto.catalog.domain.model.BreedsModel> =
+        val breedsListToBeGrouped: List<BreedsModel> =
             /**
              * Resultado inicial onde nenhuma busca foi realizada
              * */

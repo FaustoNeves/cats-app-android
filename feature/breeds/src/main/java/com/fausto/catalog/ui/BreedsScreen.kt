@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.fausto.catalog.data.mapper.toUIModel
 import com.fausto.catalog.ui.viewmodel.viewstate.BreedsViewState
 import com.fausto.designsystem.components.BreedCard
 import com.fausto.designsystem.components.CatsSnackbar
@@ -122,7 +123,7 @@ private fun SuccessState(
                 BreedCard(
                     modifier = modifier,
                     currentSection = currentSection.section,
-                    breedsCollection = currentSection.breedsList,
+                    breedsCollection = currentSection.breedsList.map { it.toUIModel() },
                     onItemClick = onBreedClick
                 )
             }

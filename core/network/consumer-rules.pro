@@ -1,5 +1,5 @@
 # --- Keep data models (like BreedsResponse)
--keep class com.fausto.data.** { *; }
+-keep class com.fausto.network.** { *; }
 
 # --- Keep Kotlin serialization metadata
 -keep class kotlinx.serialization.** { *; }

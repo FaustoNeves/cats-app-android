@@ -25,10 +25,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.fausto.designsystem.model.UIBreedDetailModel
+import com.fausto.designsystem.model.UIBreedsModel
+import com.fausto.designsystem.model.UIWeightModel
 import com.fausto.designsystem.theme.CatsAppTheme
-import com.fausto.details.domain.model.BreedDetailModel
-import com.fausto.catalog.domain.model.BreedsModel
-import com.fausto.details.domain.model.WeightModel
 import com.fausto.texts.R
 
 /**
@@ -42,7 +42,7 @@ import com.fausto.texts.R
 fun BreedCard(
     modifier: Modifier = Modifier,
     currentSection: String,
-    breedsCollection: List<com.fausto.catalog.domain.model.BreedsModel>,
+    breedsCollection: List<UIBreedsModel>,
     onItemClick: (queryBreedId: String, referenceImageId: String) -> Unit,
 ) {
     ElevatedCard(
@@ -74,19 +74,17 @@ fun BreedCardPreview() {
         BreedCard(
             currentSection = "A",
             breedsCollection = listOf(
-                com.fausto.catalog.domain.model.BreedsModel(
+                UIBreedsModel(
                     section = "A",
                     queryBreedId = "",
                     referenceImageId = "",
                     "Abyssinian"
-                ),
-                com.fausto.catalog.domain.model.BreedsModel(
+                ), UIBreedsModel(
                     section = "A",
                     queryBreedId = "",
                     referenceImageId = "",
                     "Aegean"
-                ),
-                com.fausto.catalog.domain.model.BreedsModel(
+                ), UIBreedsModel(
                     section = "A",
                     queryBreedId = "",
                     referenceImageId = "",
@@ -122,8 +120,7 @@ private fun BreedInfoText(
 fun DetailsBreedCard(
     modifier: Modifier = Modifier,
     imageUrl: String,
-    contentDescription: String,
-    breedDetailModel: com.fausto.details.domain.model.BreedDetailModel
+    contentDescription: String, uiBreedDetailModel: UIBreedDetailModel
 ) {
     Column {
         Box(
@@ -147,34 +144,39 @@ fun DetailsBreedCard(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                BreedInfoText(text = breedDetailModel.name, fontSize = 30.sp)
-                BreedInfoText(text = stringResource(id = R.string.origin, breedDetailModel.origin))
+                BreedInfoText(text = uiBreedDetailModel.name, fontSize = 30.sp)
                 BreedInfoText(
                     text = stringResource(
-                        id = R.string.lifespan, breedDetailModel.lifeSpan
+                        id = R.string.origin,
+                        uiBreedDetailModel.origin
+                    )
+                )
+                BreedInfoText(
+                    text = stringResource(
+                        id = R.string.lifespan, uiBreedDetailModel.lifeSpan
                     )
                 )
                 BreedInfoText(text = stringResource(id = R.string.weight))
                 BreedInfoText(
                     text = stringResource(
-                        id = R.string.weight_metric, breedDetailModel.weight.metric
+                        id = R.string.weight_metric, uiBreedDetailModel.weight.metric
                     )
                 )
                 BreedInfoText(
                     text = stringResource(
-                        id = R.string.weight_imperial, breedDetailModel.weight.imperial
+                        id = R.string.weight_imperial, uiBreedDetailModel.weight.imperial
                     )
                 )
                 BreedInfoText(
                     text = stringResource(
                         R.string.temperament,
-                        breedDetailModel.temperament
+                        uiBreedDetailModel.temperament
                     )
                 )
                 BreedInfoText(
                     text = stringResource(
                         R.string.description,
-                        breedDetailModel.description
+                        uiBreedDetailModel.description
                     )
                 )
             }
@@ -190,9 +192,8 @@ fun DetailsBreedCardPreview() {
         DetailsBreedCard(
             modifier = Modifier.padding(12.dp),
             imageUrl = "https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg",
-            contentDescription = "description",
-            breedDetailModel = com.fausto.details.domain.model.BreedDetailModel(
-                weight = com.fausto.details.domain.model.WeightModel(
+            contentDescription = "description", uiBreedDetailModel = UIBreedDetailModel(
+                weight = UIWeightModel(
                     imperial = "7  -  10",
                     metric = "3 - 5"
                 ),

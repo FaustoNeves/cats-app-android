@@ -5,10 +5,10 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.fausto.breeddetails.route.detailsScreen
-import com.fausto.breeddetails.route.navigateToDetailsScreen
-import com.fausto.breeds.route.BreedsRoute
-import com.fausto.breeds.route.breedsScreen
+import com.fausto.details.route.detailsScreen
+import com.fausto.details.route.navigateToDetailsScreen
+import com.fausto.catalog.route.BreedsRoute
+import com.fausto.catalog.route.breedsScreen
 
 /**
  * Here is just some small boilerplate code. The NavHostController take the actions (redirect to other screens or popping up)

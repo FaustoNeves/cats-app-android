@@ -97,12 +97,9 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.navigation.compose)
     debugImplementation(libs.androidx.compose.tooling)
-
     implementation(project(":feature:breeds"))
-    implementation(project(":feature:breeddetails"))
-    implementation(project(":core:model"))
-    implementation(project(":core:data"))
-    implementation(project(":core:domain"))
+    implementation(project(":core:network"))
+
     implementation(project(":core:designsystem"))
     implementation(project(":core:texts"))
 }

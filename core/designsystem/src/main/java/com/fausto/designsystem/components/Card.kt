@@ -26,9 +26,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fausto.designsystem.theme.CatsAppTheme
-import com.fausto.model.BreedDetailModel
-import com.fausto.model.BreedsModel
-import com.fausto.model.WeightModel
+import com.fausto.details.domain.model.BreedDetailModel
+import com.fausto.catalog.domain.model.BreedsModel
+import com.fausto.details.domain.model.WeightModel
 import com.fausto.texts.R
 
 /**
@@ -42,7 +42,7 @@ import com.fausto.texts.R
 fun BreedCard(
     modifier: Modifier = Modifier,
     currentSection: String,
-    breedsCollection: List<BreedsModel>,
+    breedsCollection: List<com.fausto.catalog.domain.model.BreedsModel>,
     onItemClick: (queryBreedId: String, referenceImageId: String) -> Unit,
 ) {
     ElevatedCard(
@@ -74,19 +74,19 @@ fun BreedCardPreview() {
         BreedCard(
             currentSection = "A",
             breedsCollection = listOf(
-                BreedsModel(
+                com.fausto.catalog.domain.model.BreedsModel(
                     section = "A",
                     queryBreedId = "",
                     referenceImageId = "",
                     "Abyssinian"
                 ),
-                BreedsModel(
+                com.fausto.catalog.domain.model.BreedsModel(
                     section = "A",
                     queryBreedId = "",
                     referenceImageId = "",
                     "Aegean"
                 ),
-                BreedsModel(
+                com.fausto.catalog.domain.model.BreedsModel(
                     section = "A",
                     queryBreedId = "",
                     referenceImageId = "",
@@ -123,7 +123,7 @@ fun DetailsBreedCard(
     modifier: Modifier = Modifier,
     imageUrl: String,
     contentDescription: String,
-    breedDetailModel: BreedDetailModel
+    breedDetailModel: com.fausto.details.domain.model.BreedDetailModel
 ) {
     Column {
         Box(
@@ -191,8 +191,11 @@ fun DetailsBreedCardPreview() {
             modifier = Modifier.padding(12.dp),
             imageUrl = "https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg",
             contentDescription = "description",
-            breedDetailModel = BreedDetailModel(
-                weight = WeightModel(imperial = "7  -  10", metric = "3 - 5"),
+            breedDetailModel = com.fausto.details.domain.model.BreedDetailModel(
+                weight = com.fausto.details.domain.model.WeightModel(
+                    imperial = "7  -  10",
+                    metric = "3 - 5"
+                ),
                 id = "abys",
                 name = "Abyssinian",
                 temperament = "Active, Energetic, Independent, Intelligent, Gentle",

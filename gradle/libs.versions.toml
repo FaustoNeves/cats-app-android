@@ -24,6 +24,7 @@ junit-version = "4.13.2"
 coroutines-test-version = "1.9.0"
 mockk-version = "1.13.10"
 assertj-version = "3.25.1"
+junit = "1.3.0"
 
 [libraries]
 #Android, Kotlin
@@ -64,6 +65,7 @@ junit = { group = "junit", name = "junit", version.ref = "junit-version" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines-test-version" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk-version" }
 assertj = { group = "org.assertj", name = "assertj-core", version.ref = "assertj-version" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-library = { id = "com.android.library", version.ref = "android-version" }

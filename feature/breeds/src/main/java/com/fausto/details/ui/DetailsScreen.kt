@@ -38,8 +38,8 @@ internal fun DetailsScreen(
 ) {
     Column(
         modifier = modifier
-            .padding(start = 8.dp, end = 8.dp)
             .fillMaxSize()
+            .padding(horizontal = 8.dp)
     ) {
         IconButton(onClick = {
             backButtonAction.invoke()
@@ -70,7 +70,7 @@ internal fun DetailsScreen(
 
             is BreedDetailViewState.Success -> {
                 SuccessState(
-                    modifier = modifier,
+                    modifier = modifier.fillMaxSize(),
                     breedModel = breedDetailViewState.breed,
                     breedImages = breedDetailViewState.breedImages
                 )

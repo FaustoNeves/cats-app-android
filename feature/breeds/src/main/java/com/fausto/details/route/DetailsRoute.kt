@@ -23,7 +23,7 @@ fun NavController.navigateToDetailsScreen(breedId: String, referenceImageId: Str
 fun NavGraphBuilder.detailsScreen(modifier: Modifier, backButtonAction: () -> Unit) {
     composable<DetailsRoute>(content = { backStackEntry ->
         val detailsRoute = backStackEntry.toRoute<DetailsRoute>()
-        DetailsRoute(
+        DetailsRouteContent(
             modifier = modifier,
             breedId = detailsRoute.breedId,
             referenceImageId = detailsRoute.referenceImageId,
@@ -33,7 +33,7 @@ fun NavGraphBuilder.detailsScreen(modifier: Modifier, backButtonAction: () -> Un
 }
 
 @Composable
-fun DetailsRoute(
+fun DetailsRouteContent(
     modifier: Modifier,
     breedId: String,
     referenceImageId: String,

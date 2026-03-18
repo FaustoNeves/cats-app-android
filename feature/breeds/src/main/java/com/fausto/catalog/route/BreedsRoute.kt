@@ -1,5 +1,6 @@
 package com.fausto.catalog.route
 
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -21,7 +22,9 @@ data object BreedsRoute
  * Our navigation graph (located in our NavHost) expects NavGraphBuilder so here, we are doing as its asked
  * */
 fun NavGraphBuilder.breedsScreen(
-    modifier: Modifier, onBreedClick: (breedId: String, referenceImageId: String) -> Unit
+    modifier: Modifier,
+    snackbarHostState: SnackbarHostState,
+    onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
 ) {
     /**
      * Creating a screen of BreedsRoute type. That means, when BreedsRoute is asked, it will provide the content (which must be a
@@ -31,8 +34,9 @@ fun NavGraphBuilder.breedsScreen(
      * BreedsRoute maps directly to BreedsScreen
      * */
     composable<BreedsRoute>(content = {
-        BreedsRoute(
+        BreedsRouteContent(
             modifier = modifier,
+            snackbarHostState = snackbarHostState,
             onBreedClick = { breedId: String, referenceImageId: String ->
                 onBreedClick(breedId, referenceImageId)
         })
@@ -40,10 +44,11 @@ fun NavGraphBuilder.breedsScreen(
 }
 
 @Composable
-fun BreedsRoute(
-    modifier: Modifier = Modifier,
+fun BreedsRouteContent(
+    modifier: Modifier,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     breedsViewModel: BreedsViewModel = hiltViewModel(),
+    snackbarHostState: SnackbarHostState,
 ) {
     val breedsViewState by breedsViewModel.breedsViewState.observeAsState()
     breedsViewState?.let { screenState ->
@@ -56,6 +61,7 @@ fun BreedsRoute(
             onSearch = breedsViewModel::getBreeds,
             userInput = breedsViewModel.userInput,
             updateUserInput = breedsViewModel::updateUserInput,
+            snackbarHostState = snackbarHostState,
         )
     }
 }

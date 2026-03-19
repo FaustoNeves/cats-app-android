@@ -1,5 +1,6 @@
 package com.fausto.details.route
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -20,7 +21,11 @@ fun NavController.navigateToDetailsScreen(breedId: String, referenceImageId: Str
     navigate(route = DetailsRoute(breedId = breedId, referenceImageId = referenceImageId))
 }
 
-fun NavGraphBuilder.detailsScreen(modifier: Modifier, backButtonAction: () -> Unit) {
+fun NavGraphBuilder.detailsScreen(
+    modifier: Modifier,
+    backButtonAction: () -> Unit,
+    bottomNavigationBarPadding: PaddingValues
+) {
     composable<DetailsRoute>(content = { backStackEntry ->
         val detailsRoute = backStackEntry.toRoute<DetailsRoute>()
         DetailsRouteContent(
@@ -28,6 +33,7 @@ fun NavGraphBuilder.detailsScreen(modifier: Modifier, backButtonAction: () -> Un
             breedId = detailsRoute.breedId,
             referenceImageId = detailsRoute.referenceImageId,
             backButtonAction = backButtonAction,
+            bottomNavigationBarPadding = bottomNavigationBarPadding,
         )
     })
 }
@@ -38,7 +44,8 @@ fun DetailsRouteContent(
     breedId: String,
     referenceImageId: String,
     backButtonAction: () -> Unit,
-    breedDetailsViewModel: BreedDetailViewModel = hiltViewModel()
+    breedDetailsViewModel: BreedDetailViewModel = hiltViewModel(),
+    bottomNavigationBarPadding: PaddingValues
 ) {
     val breedDetailViewState by breedDetailsViewModel.breedDetailViewState.observeAsState()
     breedDetailViewState?.let { screenState ->
@@ -49,7 +56,8 @@ fun DetailsRouteContent(
             backButtonAction = {
                 breedDetailsViewModel.setStateToDismissed()
                 backButtonAction.invoke()
-            }
+            },
+            bottomNavigationBarPadding = bottomNavigationBarPadding
         )
     }
 }

@@ -1,6 +1,7 @@
 package com.fausto.details.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -35,11 +36,10 @@ internal fun DetailsScreen(
     breedDetailViewState: BreedDetailViewState,
     getBreedDetail: () -> Unit,
     backButtonAction: () -> Unit,
+    bottomNavigationBarPadding: PaddingValues,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 8.dp)
+        modifier = modifier.padding(start = 8.dp, end = 8.dp)
     ) {
         IconButton(onClick = {
             backButtonAction.invoke()
@@ -70,9 +70,10 @@ internal fun DetailsScreen(
 
             is BreedDetailViewState.Success -> {
                 SuccessState(
-                    modifier = modifier.fillMaxSize(),
+                    modifier = modifier,
                     breedModel = breedDetailViewState.breed,
-                    breedImages = breedDetailViewState.breedImages
+                    breedImages = breedDetailViewState.breedImages,
+                    bottomNavigationBarPadding = bottomNavigationBarPadding,
                 )
             }
         }
@@ -103,7 +104,8 @@ private fun ErrorState(
 private fun SuccessState(
     modifier: Modifier = Modifier,
     breedModel: BreedModel,
-    breedImages: List<BreedImageModel>
+    breedImages: List<BreedImageModel>,
+    bottomNavigationBarPadding: PaddingValues
 ) {
     Column(modifier = modifier) {
         val tabsList = listOf(

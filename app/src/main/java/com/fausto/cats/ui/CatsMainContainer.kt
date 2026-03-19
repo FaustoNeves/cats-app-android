@@ -1,6 +1,5 @@
 package com.fausto.cats.ui
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Scaffold
@@ -61,7 +60,8 @@ fun CatsMainContainer() {
         }
     ) { paddingValues ->
         CatsNavHost(
-            modifier = Modifier.padding(paddingValues),
+            modifier = Modifier,
+            bottomNavigationBarPadding = paddingValues,
             navController = navController,
             snackbarHostState = snackbarHostState,
         )

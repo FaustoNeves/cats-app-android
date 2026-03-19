@@ -1,5 +1,6 @@
 package com.fausto.cats.navigation
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,20 +18,16 @@ fun CatsNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController,
     snackbarHostState: SnackbarHostState,
+    bottomNavigationBarPadding: PaddingValues,
 ) {
     NavHost(
         modifier = modifier, navController = navController, startDestination = BreedsRoute
     ) {
-        breedsScreen(modifier = modifier, snackbarHostState = snackbarHostState, onBreedClick = { breedId, referenceImageId ->
+        breedsScreen(modifier = modifier, snackbarHostState = snackbarHostState, bottomNavigationBarPadding = bottomNavigationBarPadding, onBreedClick = { breedId, referenceImageId ->
             navController.navigateToDetailsScreen(breedId, referenceImageId)
         })
-        detailsScreen(modifier = modifier, backButtonAction = {
+        detailsScreen(modifier = modifier, bottomNavigationBarPadding = bottomNavigationBarPadding, backButtonAction = {
             navController.navigateUp()
         })
-
-        /** Ongoing */
-        composable("Profile") {
-            Text("Profile Screen")
-        }
     }
 }

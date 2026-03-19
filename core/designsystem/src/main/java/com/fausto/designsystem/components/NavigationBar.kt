@@ -5,6 +5,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 
 data class BottomBarItem(
@@ -17,7 +18,7 @@ fun CatsBottomBar(
     isSelected: (BottomBarItem) -> Boolean,
     onItemClick: (BottomBarItem) -> Unit
 ) {
-    NavigationBar {
+    NavigationBar(modifier = Modifier) {
         items.forEach { item ->
             val selected = isSelected(item)
             NavigationBarItem(selected = selected, onClick = { onItemClick(item) }, icon = {

@@ -2,6 +2,7 @@ package com.fausto.catalog.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -29,15 +30,14 @@ internal fun BreedsScreen(
     onSearch: () -> Unit,
     userInput: String,
     updateUserInput: (String) -> Unit,
-    snackbarHostState: SnackbarHostState
+    snackbarHostState: SnackbarHostState,
+    bottomNavigationBarPadding: PaddingValues
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 8.dp),
+        modifier = modifier.fillMaxSize()
     ) {
         SearchTextField(
-            modifier = modifier.padding(start = 8.dp, end = 8.dp),
+            modifier = Modifier.padding(start = 8.dp, end = 8.dp),
             onSearch = onSearch,
             userInput = userInput,
             updateUserInput = updateUserInput
@@ -55,7 +55,7 @@ internal fun BreedsScreen(
 
             is BreedsViewState.Error -> {
                 ErrorState(
-                    modifier = modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(),
                     errorMessage = breedsViewState.errorMessage,
                     retryAction = onError,
                 )
@@ -63,9 +63,10 @@ internal fun BreedsScreen(
 
             is BreedsViewState.Success -> {
                 SuccessState(
-                    modifier = modifier.fillMaxSize(),
-                    breedsViewState.breedsList,
-                    onBreedClick
+                    modifier = Modifier.weight(1f),
+                    bottomNavigationBarPadding = bottomNavigationBarPadding,
+                    sectionModelList = breedsViewState.breedsList,
+                    onBreedClick = onBreedClick
                 )
         }
 
@@ -101,14 +102,16 @@ private fun SuccessState(
     modifier: Modifier = Modifier,
     sectionModelList: List<SectionModel>,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
+    bottomNavigationBarPadding: PaddingValues,
 ) {
     LazyColumn(
-        modifier = modifier
+        modifier = modifier.fillMaxSize(),
+        contentPadding = bottomNavigationBarPadding,
     ) {
         sectionModelList.forEach { currentSection ->
             item {
                 BreedCard(
-                    modifier = modifier,
+                    modifier = Modifier,
                     currentSection = currentSection.section,
                     breedsCollection = currentSection.breedsList.map { it.toUIModel() },
                     onItemClick = onBreedClick

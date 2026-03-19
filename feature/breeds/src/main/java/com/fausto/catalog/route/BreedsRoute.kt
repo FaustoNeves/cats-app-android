@@ -1,5 +1,6 @@
 package com.fausto.catalog.route
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,6 +26,7 @@ fun NavGraphBuilder.breedsScreen(
     modifier: Modifier,
     snackbarHostState: SnackbarHostState,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
+    bottomNavigationBarPadding: PaddingValues,
 ) {
     /**
      * Creating a screen of BreedsRoute type. That means, when BreedsRoute is asked, it will provide the content (which must be a
@@ -37,6 +39,7 @@ fun NavGraphBuilder.breedsScreen(
         BreedsRouteContent(
             modifier = modifier,
             snackbarHostState = snackbarHostState,
+            bottomNavigationBarPadding = bottomNavigationBarPadding,
             onBreedClick = { breedId: String, referenceImageId: String ->
                 onBreedClick(breedId, referenceImageId)
         })
@@ -49,6 +52,7 @@ fun BreedsRouteContent(
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     breedsViewModel: BreedsViewModel = hiltViewModel(),
     snackbarHostState: SnackbarHostState,
+    bottomNavigationBarPadding: PaddingValues,
 ) {
     val breedsViewState by breedsViewModel.breedsViewState.observeAsState()
     breedsViewState?.let { screenState ->
@@ -62,6 +66,7 @@ fun BreedsRouteContent(
             userInput = breedsViewModel.userInput,
             updateUserInput = breedsViewModel::updateUserInput,
             snackbarHostState = snackbarHostState,
+            bottomNavigationBarPadding = bottomNavigationBarPadding,
         )
     }
 }

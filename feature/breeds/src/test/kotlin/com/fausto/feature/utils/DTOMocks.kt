@@ -1,23 +1,25 @@
 package com.fausto.feature.utils
 
-import com.fausto.details.data.dto.BreedDetailDTO
-import com.fausto.details.data.dto.BreedImageDTO
-import com.fausto.details.data.dto.BreedDTO
-import com.fausto.details.data.dto.WeightDTO
-import com.fausto.details.domain.model.BreedDetailModel
-import com.fausto.details.domain.model.BreedImageModel
-import com.fausto.details.domain.model.BreedModel
-import com.fausto.details.domain.model.WeightModel
+import com.fausto.data.dto.BreedDetailDTO
+import com.fausto.data.dto.BreedImageDTO
+import com.fausto.data.dto.BreedDTO
+import com.fausto.data.dto.WeightDTO
+import com.fausto.domain.model.BreedDetailModel
+import com.fausto.domain.model.BreedImageModel
+import com.fausto.domain.model.BreedModel
+import com.fausto.domain.model.WeightModel
+import com.fausto.data.dto.BreedsDTO
+import com.fausto.domain.model.BreedsModel
 
 val mockBreedsDTO = listOf(
-    com.fausto.catalog.data.dto.BreedsDTO(
+    BreedsDTO(
         queryBreedId = "abys",
         referenceImageId = "abys.com",
         name = "Abyssinian",
     )
 )
 val mockBreedsModel = listOf(
-    com.fausto.catalog.domain.model.BreedsModel(
+    BreedsModel(
         section = "A", queryBreedId = "abys", referenceImageId = "abys.com", name = "Abyssinian"
     )
 )

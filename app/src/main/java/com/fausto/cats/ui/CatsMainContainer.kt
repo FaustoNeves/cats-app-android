@@ -13,7 +13,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.fausto.catalog.route.BreedsRoute
+import com.fausto.route.CatalogRoute
 import com.fausto.cats.navigation.CatsNavHost
 import com.fausto.designsystem.components.BottomBarItem
 import com.fausto.designsystem.components.CatsBottomBar
@@ -26,12 +26,22 @@ fun CatsMainContainer() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
 
-    val items = listOf(
+    val topLevelRoutes = setOf(
+        CatalogRoute::class
+    )
+
+    val shouldShowBottomBar = currentDestination?.let { destination ->
+        topLevelRoutes.any { route ->
+            destination.hasRoute(route)
+        }
+    } == true
+
+    val bottomNavigationEntries = listOf(
         BottomBarItem(
-            id = "home",
-            label = "Home",
+            id = HomeId,
+            label = HomeLabel,
             icon = Icons.Default.Home,
-            route = BreedsRoute
+            route = CatalogRoute
         ),
     )
 
@@ -42,8 +52,9 @@ fun CatsMainContainer() {
             }
         },
         bottomBar = {
+            if (shouldShowBottomBar) {
             CatsBottomBar(
-                items = items,
+                items = bottomNavigationEntries,
                 isSelected = { item ->
                     currentDestination?.hasRoute(item.route::class) == true
                 },
@@ -57,6 +68,7 @@ fun CatsMainContainer() {
                     }
                 }
             )
+            }
         }
     ) { paddingValues ->
         CatsNavHost(
@@ -67,3 +79,8 @@ fun CatsMainContainer() {
         )
     }
 }
+
+const val HomeLabel = "Home"
+const val HomeId = "home"
+const val AccountLabel = "Account"
+const val AccountId = "account"

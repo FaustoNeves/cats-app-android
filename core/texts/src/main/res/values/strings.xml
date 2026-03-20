@@ -24,4 +24,9 @@
     <string name="weight_imperial">%s lbs</string>
     <string name="lifespan">Lifespan: %s years</string>
     <string name="description">Description: %s</string>
+
+    <!-- Dialog component-->
+    <string name="try_again_button">Try Again</string>
+    <string name="dismiss_button">Dismiss</string>
+    <string name="error_dialog_title">Something went wrong</string>
 </resources>

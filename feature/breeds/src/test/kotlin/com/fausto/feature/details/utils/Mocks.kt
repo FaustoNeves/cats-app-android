@@ -1,9 +1,9 @@
 package com.fausto.feature.details.utils
 
-import com.fausto.details.domain.model.BreedDetailModel
-import com.fausto.details.domain.model.BreedImageModel
-import com.fausto.details.domain.model.BreedModel
-import com.fausto.details.domain.model.WeightModel
+import com.fausto.domain.model.BreedDetailModel
+import com.fausto.domain.model.BreedImageModel
+import com.fausto.domain.model.BreedModel
+import com.fausto.domain.model.WeightModel
 
 val mockWeightModel = WeightModel(imperial = "imperial", metric = "metric")
 val mockBreedDetailModel = BreedDetailModel(

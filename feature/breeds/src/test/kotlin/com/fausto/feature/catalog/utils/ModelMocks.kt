@@ -1,7 +1,7 @@
 package com.fausto.feature.catalog.utils
 
-import com.fausto.catalog.domain.model.BreedsModel
-import com.fausto.details.domain.model.SectionModel
+import com.fausto.domain.model.BreedsModel
+import com.fausto.domain.model.SectionModel
 
 const val mockUserInput = "a"
 val mockBreedsModel = listOf(

@@ -16,6 +16,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.fausto.designsystem.R
 import com.fausto.designsystem.theme.CatsAppTheme
 import java.util.UUID
+import com.fausto.texts.R as textModule
 
 /**
  * @param onDismissRequest called when the user tries to dismiss the Dialog by clicking outside or
@@ -60,7 +61,7 @@ fun ErrorDialog(
                 confirmButtonAction?.invoke()
             }, content = {
                 Text(
-                    text = buttonText ?: stringResource(R.string.try_again_button)
+                    text = buttonText ?: stringResource(textModule.string.try_again_button)
                 )
             })
         },
@@ -69,7 +70,7 @@ fun ErrorDialog(
                 TextButton(onClick = {
                     dismissAction.invoke()
                 }, content = {
-                    Text(text = stringResource(R.string.dismiss_button))
+                    Text(text = stringResource(textModule.string.dismiss_button))
                 })
                 }
         },
@@ -81,7 +82,7 @@ fun ErrorDialog(
             )
         },
         title = {
-            Text(text = title ?: stringResource(R.string.error_dialog_title))
+            Text(text = title ?: stringResource(textModule.string.error_dialog_title))
         },
         properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
     )

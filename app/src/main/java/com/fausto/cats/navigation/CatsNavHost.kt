@@ -2,16 +2,14 @@ package com.fausto.cats.navigation
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import com.fausto.catalog.route.BreedsRoute
-import com.fausto.catalog.route.breedsScreen
-import com.fausto.details.route.detailsScreen
-import com.fausto.details.route.navigateToDetailsScreen
+import com.fausto.route.CatalogRoute
+import com.fausto.route.catalogScreen
+import com.fausto.route.detailsScreen
+import com.fausto.route.navigateToDetailsScreen
 
 @Composable
 fun CatsNavHost(
@@ -21,9 +19,9 @@ fun CatsNavHost(
     bottomNavigationBarPadding: PaddingValues,
 ) {
     NavHost(
-        modifier = modifier, navController = navController, startDestination = BreedsRoute
+        modifier = modifier, navController = navController, startDestination = CatalogRoute
     ) {
-        breedsScreen(modifier = modifier, snackbarHostState = snackbarHostState, bottomNavigationBarPadding = bottomNavigationBarPadding, onBreedClick = { breedId, referenceImageId ->
+        catalogScreen(modifier = modifier, snackbarHostState = snackbarHostState, bottomNavigationBarPadding = bottomNavigationBarPadding, onBreedClick = { breedId, referenceImageId ->
             navController.navigateToDetailsScreen(breedId, referenceImageId)
         })
         detailsScreen(modifier = modifier, bottomNavigationBarPadding = bottomNavigationBarPadding, backButtonAction = {

@@ -1,11 +1,11 @@
-package com.fausto.data.dto
+package com.fausto.data.dto.response
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class BreedDetailDTO(
-    val weight: WeightDTO,
+    val weight: WeightResponseDTO,
     val id: String?,
     val name: String?,
     val temperament: String?,

@@ -24,7 +24,7 @@ fun CatsNavHost(
         catalogScreen(modifier = modifier, snackbarHostState = snackbarHostState, bottomNavigationBarPadding = bottomNavigationBarPadding, onBreedClick = { breedId, referenceImageId ->
             navController.navigateToDetailsScreen(breedId, referenceImageId)
         })
-        detailsScreen(modifier = modifier, bottomNavigationBarPadding = bottomNavigationBarPadding, backButtonAction = {
+        detailsScreen(modifier = modifier, backButtonAction = {
             navController.navigateUp()
         })
     }

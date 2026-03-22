@@ -1,18 +1,18 @@
 package com.fausto.feature.utils
 
-import com.fausto.data.dto.BreedDetailDTO
-import com.fausto.data.dto.BreedImageDTO
-import com.fausto.data.dto.BreedDTO
-import com.fausto.data.dto.WeightDTO
+import com.fausto.data.dto.response.BreedDetailDTO
+import com.fausto.data.dto.BreedImageResponseDTO
+import com.fausto.data.dto.response.BreedResponseDTO
+import com.fausto.data.dto.response.WeightResponseDTO
 import com.fausto.domain.model.BreedDetailModel
 import com.fausto.domain.model.BreedImageModel
 import com.fausto.domain.model.BreedModel
 import com.fausto.domain.model.WeightModel
-import com.fausto.data.dto.BreedsDTO
+import com.fausto.data.dto.response.BreedsResponseDTO
 import com.fausto.domain.model.BreedsModel
 
 val mockBreedsDTO = listOf(
-    BreedsDTO(
+    BreedsResponseDTO(
         queryBreedId = "abys",
         referenceImageId = "abys.com",
         name = "Abyssinian",
@@ -23,7 +23,7 @@ val mockBreedsModel = listOf(
         section = "A", queryBreedId = "abys", referenceImageId = "abys.com", name = "Abyssinian"
     )
 )
-val mockWeightDTO = WeightDTO(imperial = "imperial", metric = "metric")
+val mockWeightDTO = WeightResponseDTO(imperial = "imperial", metric = "metric")
 val mockWeightModel = WeightModel(imperial = "imperial", metric = "metric")
 val mockBreedDetailDTO = BreedDetailDTO(
     mockWeightDTO,
@@ -44,9 +44,9 @@ val mockBreedDetailModel = BreedDetailModel(
     lifeSpan = "lifespan"
 )
 val mockBreedDTO =
-    BreedDTO(id = "id", url = "anyurl.com", breeds = listOf(mockBreedDetailDTO))
+    BreedResponseDTO(id = "id", url = "anyurl.com", breeds = listOf(mockBreedDetailDTO))
 val mockBreedModel = BreedModel(id = "id", url = "anyurl.com", breedDetails = mockBreedDetailModel)
-val mockBreedImageDTO = listOf(BreedImageDTO(url = "url"))
+val mockBreedImageDTO = listOf(BreedImageResponseDTO(url = "url"))
 val mockBreedImageModel = listOf(BreedImageModel(url = "url"))
 const val mockImageId = "imageId"
 const val mockQuerybreedId = "querybreedId"

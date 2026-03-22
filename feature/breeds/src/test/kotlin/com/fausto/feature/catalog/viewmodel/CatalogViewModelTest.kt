@@ -4,7 +4,7 @@ import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.lifecycle.Observer
 import com.fausto.ui.catalog.viewmodel.CatalogViewModel
 import com.fausto.ui.catalog.viewmodel.viewstate.CatalogViewState
-import com.fausto.domain.result.ResultWrapper
+import com.fausto.common.result.ResultWrapper
 import com.fausto.domain.usecase.GetBreedsBySearchUseCase
 import com.fausto.domain.usecase.GetBreedsUseCase
 import com.fausto.feature.catalog.utils.mockBreedsModel

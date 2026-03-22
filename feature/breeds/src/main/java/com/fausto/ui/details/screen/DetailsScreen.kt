@@ -19,12 +19,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.fausto.data.mapper.toUIModel
 import com.fausto.designsystem.components.DetailsBreedCard
 import com.fausto.designsystem.components.DetailsScreenTab
 import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.GalleryHorizontalPager
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
-import com.fausto.details.data.mapper.toUIModel
 import com.fausto.domain.model.BreedImageModel
 import com.fausto.domain.model.BreedModel
 import com.fausto.ui.details.viewmodel.viewstate.DetailsViewState
@@ -36,7 +36,6 @@ internal fun DetailsScreen(
     breedDetailViewState: DetailsViewState,
     getBreedDetail: () -> Unit,
     backButtonAction: () -> Unit,
-    bottomNavigationBarPadding: PaddingValues,
 ) {
     Column(
         modifier = modifier.padding(start = 8.dp, end = 8.dp)
@@ -71,9 +70,8 @@ internal fun DetailsScreen(
             is DetailsViewState.Success -> {
                 SuccessState(
                     modifier = modifier,
-                    breedModel = breedDetailViewState.breed,
-                    breedImages = breedDetailViewState.breedImages,
-                    bottomNavigationBarPadding = bottomNavigationBarPadding,
+                    breedModel = breedDetailViewState.breedsDetailsAndImagesModel.breedModel,
+                    breedImages = breedDetailViewState.breedsDetailsAndImagesModel.breedImageModel,
                 )
             }
         }
@@ -105,7 +103,6 @@ private fun SuccessState(
     modifier: Modifier = Modifier,
     breedModel: BreedModel,
     breedImages: List<BreedImageModel>,
-    bottomNavigationBarPadding: PaddingValues
 ) {
     Column(modifier = modifier) {
         val tabsList = listOf(

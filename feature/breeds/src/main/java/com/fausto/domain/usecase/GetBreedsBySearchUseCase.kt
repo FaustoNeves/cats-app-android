@@ -2,7 +2,7 @@ package com.fausto.domain.usecase
 
 import com.fausto.domain.model.BreedsModel
 import com.fausto.domain.repository.BreedsRepository
-import com.fausto.domain.result.ResultWrapper
+import com.fausto.common.result.ResultWrapper
 import javax.inject.Inject
 
 fun interface GetBreedsBySearchUseCase {

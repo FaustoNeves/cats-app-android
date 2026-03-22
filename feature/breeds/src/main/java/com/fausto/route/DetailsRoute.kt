@@ -1,6 +1,5 @@
 package com.fausto.route
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -24,7 +23,6 @@ fun NavController.navigateToDetailsScreen(breedId: String, referenceImageId: Str
 fun NavGraphBuilder.detailsScreen(
     modifier: Modifier,
     backButtonAction: () -> Unit,
-    bottomNavigationBarPadding: PaddingValues
 ) {
     composable<DetailsRoute>(content = { backStackEntry ->
         val detailsRoute = backStackEntry.toRoute<DetailsRoute>()
@@ -33,7 +31,6 @@ fun NavGraphBuilder.detailsScreen(
             breedId = detailsRoute.breedId,
             referenceImageId = detailsRoute.referenceImageId,
             backButtonAction = backButtonAction,
-            bottomNavigationBarPadding = bottomNavigationBarPadding,
         )
     })
 }
@@ -45,7 +42,6 @@ fun DetailsRouteContent(
     referenceImageId: String,
     backButtonAction: () -> Unit,
     breedDetailsViewModel: DetailsViewModel = hiltViewModel(),
-    bottomNavigationBarPadding: PaddingValues
 ) {
     val breedDetailViewState by breedDetailsViewModel.breedDetailViewState.observeAsState()
     breedDetailViewState?.let { screenState ->
@@ -57,7 +53,6 @@ fun DetailsRouteContent(
                 breedDetailsViewModel.setStateToDismissed()
                 backButtonAction.invoke()
             },
-            bottomNavigationBarPadding = bottomNavigationBarPadding
         )
     }
 }

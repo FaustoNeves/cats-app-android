@@ -7,8 +7,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fausto.common.result.ResultWrapper
 import com.fausto.domain.model.SectionModel
-import com.fausto.domain.result.ResultWrapper
 import com.fausto.domain.usecase.GetBreedsBySearchUseCase
 import com.fausto.domain.usecase.GetBreedsUseCase
 import com.fausto.ui.catalog.viewmodel.viewstate.CatalogViewState

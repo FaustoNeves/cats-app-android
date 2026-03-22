@@ -1,13 +1,11 @@
 package com.fausto.domain.di
 
-import com.fausto.domain.usecase.GetBreedsUseCase
-import com.fausto.domain.usecase.GetBreedsUseCaseImpl
+import com.fausto.domain.usecase.GetBreedDetailsCase
+import com.fausto.domain.usecase.GetBreedDetailsUseCaseImpl
 import com.fausto.domain.usecase.GetBreedsBySearchUseCase
 import com.fausto.domain.usecase.GetBreedsBySearchUseCaseImpl
-import com.fausto.domain.usecase.GetBreedByIdUseCase
-import com.fausto.domain.usecase.GetBreedByIdUseCaseImpl
-import com.fausto.domain.usecase.GetImagesByIdUseCase
-import com.fausto.domain.usecase.GetImagesByIdUseCaseImpl
+import com.fausto.domain.usecase.GetBreedsUseCase
+import com.fausto.domain.usecase.GetBreedsUseCaseImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -24,8 +22,5 @@ abstract class UseCaseModule {
     abstract fun bindGetBreedsBySearchUseCase(useCaseImpl: GetBreedsBySearchUseCaseImpl): GetBreedsBySearchUseCase
 
     @Binds
-    abstract fun bindsGetBreedByIdUseCase(getBreedsUseCaseImpl: GetBreedByIdUseCaseImpl): GetBreedByIdUseCase
-
-    @Binds
-    abstract fun bindsGetImagesByIdUseCase(getImagesByIdUseCaseImpl: GetImagesByIdUseCaseImpl): GetImagesByIdUseCase
+    abstract fun bindsGetBreedDetailsUseCase(getBreedDetailsUseCaseImpl: GetBreedDetailsUseCaseImpl): GetBreedDetailsCase
 }

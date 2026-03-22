@@ -1,8 +1,8 @@
-package com.fausto.data.dto
+package com.fausto.data.dto.response
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class WeightDTO(
+data class WeightResponseDTO(
     val imperial: String?, val metric: String?
 )

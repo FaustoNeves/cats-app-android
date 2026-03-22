@@ -4,19 +4,16 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fausto.domain.result.ResultWrapper
-import com.fausto.domain.usecase.GetBreedByIdUseCase
-import com.fausto.domain.usecase.GetImagesByIdUseCase
+import com.fausto.common.result.ResultWrapper
+import com.fausto.domain.usecase.GetBreedDetailsCase
 import com.fausto.ui.details.viewmodel.viewstate.DetailsViewState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
-    private val getBreedByIdUseCase: GetBreedByIdUseCase,
-    private val getImagesByIdUseCase: GetImagesByIdUseCase,
+    private val getBreedByIdUseCase: GetBreedDetailsCase,
 ) : ViewModel() {
 
     private val _breedDetailViewState = MutableLiveData<DetailsViewState?>()
@@ -33,20 +30,13 @@ class DetailsViewModel @Inject constructor(
     fun getBreedDetail(referenceImageId: String, breedId: String) {
         viewModelScope.launch {
             _breedDetailViewState.value = DetailsViewState.Loading
+            when (val response = getBreedByIdUseCase.getBreedById(breedId, referenceImageId)) {
+                is ResultWrapper.Success -> _breedDetailViewState.value =
+                    DetailsViewState.Success(response.data)
 
-            val getBreedByIdResponse =
-                async { getBreedByIdUseCase.getBreedById(referenceImageId) }.await()
-            val getImagesByIdResponse =
-                async { getImagesByIdUseCase.getImagesById(breedId) }.await()
-
-            if (getBreedByIdResponse is ResultWrapper.Success && getImagesByIdResponse is ResultWrapper.Success) _breedDetailViewState.value =
-                DetailsViewState.Success(
-                    getBreedByIdResponse.data, getImagesByIdResponse.data
-                )
-            else if (getBreedByIdResponse is ResultWrapper.Error) _breedDetailViewState.value =
-                DetailsViewState.Error(getBreedByIdResponse.exception?.message.toString())
-            else if (getImagesByIdResponse is ResultWrapper.Error) _breedDetailViewState.value =
-                DetailsViewState.Error(getImagesByIdResponse.exception?.message.toString())
+                is ResultWrapper.Error -> _breedDetailViewState.value =
+                    DetailsViewState.Error(response.exception.toString())
+            }
         }
     }
 }

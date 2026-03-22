@@ -42,7 +42,7 @@
 //        repository = CatsRepositoryImpl(service)
 //    }
 //    @Test
-//    fun `getBreeds should map BreedsResponse list into BreedsModel list`() = runTest {
+//    fun `getBreeds should map BreedsResponseDTO list into BreedsModel list`() = runTest {
 //        val mockResponse = mockBreedsDTO
 //        val expectedModels = mockBreedsModel
 //
@@ -56,7 +56,7 @@
 //    }
 //
 //    @Test
-//    fun `getBreedsBySearch should map BreedsResponse list into BreedsModel list`() = runTest {
+//    fun `getBreedsBySearch should map BreedsResponseDTO list into BreedsModel list`() = runTest {
 //        val mockResponse = mockBreedsDTO
 //        val expectedModels = mockBreedsModel
 //
@@ -70,7 +70,7 @@
 //    }
 //
 //    @Test
-//    fun `getBreedById should map BreedDTO into BreedModel`() = runTest {
+//    fun `getBreedById should map BreedResponseDTO into BreedModel`() = runTest {
 //        val mockResponse = mockBreedDTO
 //        val expectedModels = mockBreedModel
 //
@@ -84,7 +84,7 @@
 //    }
 //
 //    @Test
-//    fun `getImagesById should map BreedImageDTO into BreedImageModel`() = runTest {
+//    fun `getImagesById should map BreedImageResponseDTO into BreedImageModel`() = runTest {
 //        val mockResponse = mockBreedImageDTO
 //        val expectedModels = mockBreedImageModel
 //

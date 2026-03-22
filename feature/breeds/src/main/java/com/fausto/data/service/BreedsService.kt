@@ -1,8 +1,7 @@
 package com.fausto.data.service
 
-import com.fausto.data.dto.BreedDTO
-import com.fausto.data.dto.BreedImageDTO
-import com.fausto.data.dto.BreedsDTO
+import com.fausto.data.dto.response.BreedDetailsAndImagesResponseDTO
+import com.fausto.data.dto.response.BreedsResponseDTO
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
@@ -11,18 +10,14 @@ import retrofit2.http.Query
 interface BreedsService {
 
     @GET("cats/breeds")
-    suspend fun getBreeds(): Response<List<BreedsDTO>>
+    suspend fun getBreeds(): Response<List<BreedsResponseDTO>>
 
     @GET("cats/breeds/search")
-    suspend fun getBreedsBySearch(@Query("name") breedQuery: String): List<BreedsDTO>
+    suspend fun getBreedsBySearch(@Query("name") breedQuery: String): List<BreedsResponseDTO>
 
-    @GET("cats/details/{imageId}")
-    suspend fun getBreedById(
-        @Path("imageId") imageId: String
-    ): BreedDTO
-
-    @GET("cats/images/search")
-    suspend fun getImagesById(
-        @Query("breedId") breedId: String,
-    ): List<BreedImageDTO>
+    @GET("cats/breeds/details/{breedId}")
+    suspend fun getBreedDetails(
+        @Path("breedId") breedId: String,
+        @Query("imageId") imageId: String
+    ): Response<BreedDetailsAndImagesResponseDTO>
 }

@@ -42,3 +42,11 @@ fun Response<*>.parseApiError(): ApiErrorResponse? {
         null
     }
 }
+
+fun <T> Response<T>.requireBody(): T {
+    if (!isSuccessful) {
+        throw HttpException(this)
+    }
+
+    return body() ?: throw Exception("Response body is null")
+}

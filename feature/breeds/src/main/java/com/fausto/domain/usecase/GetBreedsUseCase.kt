@@ -13,11 +13,6 @@ class GetBreedsUseCaseImpl @Inject constructor(private val breedsRepository: Bre
     GetBreedsUseCase {
 
     override suspend fun getBreedsWithinCoroutines(): ResultWrapper<List<BreedsModel>> {
-        return try {
-            val breeds = breedsRepository.getBreeds()
-            ResultWrapper.Success(breeds)
-        } catch (exception: Exception) {
-            ResultWrapper.Error(exception.message.toString())
-        }
+        return breedsRepository.getBreeds()
     }
 }

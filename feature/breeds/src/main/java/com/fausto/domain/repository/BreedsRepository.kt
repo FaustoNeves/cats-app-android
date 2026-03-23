@@ -5,8 +5,8 @@ import com.fausto.domain.model.BreedDetailsAndImagesModel
 import com.fausto.domain.model.BreedsModel
 
 interface BreedsRepository {
-    suspend fun getBreeds(): List<BreedsModel>
-    suspend fun getBreedsBySearch(breedQuery: String): List<BreedsModel>
+    suspend fun getBreeds(): ResultWrapper<List<BreedsModel>>
+    suspend fun getBreedsBySearch(breedQuery: String): ResultWrapper<List<BreedsModel>>
     suspend fun getBreedDetails(
         breedId: String,
         imageId: String

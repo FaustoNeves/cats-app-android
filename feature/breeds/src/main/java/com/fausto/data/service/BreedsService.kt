@@ -13,7 +13,7 @@ interface BreedsService {
     suspend fun getBreeds(): Response<List<BreedsResponseDTO>>
 
     @GET("cats/breeds/search")
-    suspend fun getBreedsBySearch(@Query("name") breedQuery: String): List<BreedsResponseDTO>
+    suspend fun getBreedsBySearch(@Query("name") breedQuery: String): Response<List<BreedsResponseDTO>>
 
     @GET("cats/breeds/details/{breedId}")
     suspend fun getBreedDetails(

@@ -13,11 +13,6 @@ class GetBreedsBySearchUseCaseImpl @Inject constructor(
     private val breedsRepository: BreedsRepository
 ) : GetBreedsBySearchUseCase {
     override suspend fun getBreedsBySearch(breedQuery: String): ResultWrapper<List<BreedsModel>> {
-        return try {
-            val breedsModel = breedsRepository.getBreedsBySearch(breedQuery)
-            ResultWrapper.Success(breedsModel)
-        } catch (exception: Exception) {
-            ResultWrapper.Error(exception.message.toString())
-        }
+        return breedsRepository.getBreedsBySearch(breedQuery)
     }
 }

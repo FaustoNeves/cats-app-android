@@ -6,6 +6,8 @@ import com.fausto.data.service.BreedsService
 import com.fausto.domain.model.BreedDetailsAndImagesModel
 import com.fausto.domain.model.BreedsModel
 import com.fausto.domain.repository.BreedsRepository
+import com.fausto.network.cats.apihelper.safeApiCall
+import retrofit2.HttpException
 import javax.inject.Inject
 
 class BreedsRepositoryImpl @Inject constructor(private val catsService: BreedsService) :
@@ -25,19 +27,13 @@ class BreedsRepositoryImpl @Inject constructor(private val catsService: BreedsSe
     override suspend fun getBreedDetails(
         breedId: String, imageId: String
     ): ResultWrapper<BreedDetailsAndImagesModel> {
-        try {
+        return safeApiCall {
             val response = catsService.getBreedDetails(breedId, imageId)
-            val body = response.body()
-            if (response.isSuccessful) {
-                if (body != null) {
-                    return ResultWrapper.Success(body.toModel())
-                }
-            } else {
-                return ResultWrapper.Error()
+            if (!response.isSuccessful) {
+                throw HttpException(response)
             }
-        } catch (exception: Exception) {
-            return ResultWrapper.Error(exception)
+            val body = response.body() ?: throw Exception("Empty body")
+            body.toModel()
         }
-        return ResultWrapper.Error()
     }
 }

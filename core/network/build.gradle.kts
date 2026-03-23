@@ -51,4 +51,6 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockk)
     testImplementation(libs.assertj)
+
+    implementation(project(":core:common"))
 }

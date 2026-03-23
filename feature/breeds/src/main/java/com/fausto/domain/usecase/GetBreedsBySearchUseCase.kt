@@ -17,7 +17,7 @@ class GetBreedsBySearchUseCaseImpl @Inject constructor(
             val breedsModel = breedsRepository.getBreedsBySearch(breedQuery)
             ResultWrapper.Success(breedsModel)
         } catch (exception: Exception) {
-            ResultWrapper.Error(exception)
+            ResultWrapper.Error(exception.message.toString())
         }
     }
 }

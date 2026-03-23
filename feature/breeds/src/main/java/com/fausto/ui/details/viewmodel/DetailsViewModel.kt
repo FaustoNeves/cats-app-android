@@ -35,7 +35,7 @@ class DetailsViewModel @Inject constructor(
                     DetailsViewState.Success(response.data)
 
                 is ResultWrapper.Error -> _breedDetailViewState.value =
-                    DetailsViewState.Error(response.exception.toString())
+                    DetailsViewState.Error(response.message)
             }
         }
     }

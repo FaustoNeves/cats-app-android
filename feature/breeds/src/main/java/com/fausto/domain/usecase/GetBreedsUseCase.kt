@@ -1,8 +1,8 @@
 package com.fausto.domain.usecase
 
+import com.fausto.common.result.ResultWrapper
 import com.fausto.domain.model.BreedsModel
 import com.fausto.domain.repository.BreedsRepository
-import com.fausto.common.result.ResultWrapper
 import javax.inject.Inject
 
 interface GetBreedsUseCase {
@@ -17,7 +17,7 @@ class GetBreedsUseCaseImpl @Inject constructor(private val breedsRepository: Bre
             val breeds = breedsRepository.getBreeds()
             ResultWrapper.Success(breeds)
         } catch (exception: Exception) {
-            ResultWrapper.Error(exception)
+            ResultWrapper.Error(exception.message.toString())
         }
     }
 }

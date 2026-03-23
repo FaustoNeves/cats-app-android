@@ -51,7 +51,7 @@ class CatalogViewModel @Inject constructor(
 
                 is ResultWrapper.Error -> {
                     _breedsViewState.value =
-                        CatalogViewState.Error(response.exception?.message.toString())
+                        CatalogViewState.Error(response.message)
                 }
             }
         }
@@ -76,7 +76,7 @@ class CatalogViewModel @Inject constructor(
                     }
 
                     is ResultWrapper.Error -> _breedsViewState.value =
-                        CatalogViewState.Error(response.exception?.message.toString())
+                        CatalogViewState.Error(response.message)
                 }
             } else {
                 getBreedsWithinCoroutines()

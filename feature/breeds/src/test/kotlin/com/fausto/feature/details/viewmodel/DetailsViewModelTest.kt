@@ -5,7 +5,7 @@ import androidx.lifecycle.Observer
 import com.fausto.ui.details.viewmodel.DetailsViewModel
 import com.fausto.ui.details.viewmodel.viewstate.DetailsViewState
 import com.fausto.common.result.ResultWrapper
-import com.fausto.domain.usecase.GetBreedDetailsCase
+import com.fausto.domain.usecase.GetBreedDetailsUseCase
 import com.fausto.domain.usecase.GetImagesByIdUseCase
 import com.fausto.feature.details.utils.mockBreedImageModel
 import com.fausto.feature.details.utils.mockBreedModel
@@ -37,7 +37,7 @@ class DetailsViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
 
-    private val mockGetBreedByIdUseCase: GetBreedDetailsCase = mockk()
+    private val mockGetBreedByIdUseCase: GetBreedDetailsUseCase = mockk()
     private val mockGetImagesByIdUseCase: GetImagesByIdUseCase = mockk()
     private val mockAnalytics: Analytics = mockk(relaxed = true)
 

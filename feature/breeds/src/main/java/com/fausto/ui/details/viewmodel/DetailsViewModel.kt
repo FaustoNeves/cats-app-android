@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.common.result.ResultWrapper
-import com.fausto.domain.usecase.GetBreedDetailsCase
+import com.fausto.domain.usecase.GetBreedDetailsUseCase
 import com.fausto.ui.details.viewmodel.viewstate.DetailsViewState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
-    private val getBreedByIdUseCase: GetBreedDetailsCase,
+    private val getBreedByIdUseCase: GetBreedDetailsUseCase,
 ) : ViewModel() {
 
     private val _breedDetailViewState = MutableLiveData<DetailsViewState?>()

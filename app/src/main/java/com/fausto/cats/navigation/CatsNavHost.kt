@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.fausto.authentication.route.registerScreen
 import com.fausto.route.CatalogRoute
 import com.fausto.route.catalogScreen
 import com.fausto.route.detailsScreen
@@ -21,11 +22,16 @@ fun CatsNavHost(
     NavHost(
         modifier = modifier, navController = navController, startDestination = CatalogRoute
     ) {
-        catalogScreen(modifier = modifier, snackbarHostState = snackbarHostState, bottomNavigationBarPadding = bottomNavigationBarPadding, onBreedClick = { breedId, referenceImageId ->
-            navController.navigateToDetailsScreen(breedId, referenceImageId)
-        })
+        catalogScreen(
+            modifier = modifier,
+            snackbarHostState = snackbarHostState,
+            bottomNavigationBarPadding = bottomNavigationBarPadding,
+            onBreedClick = { breedId, referenceImageId ->
+                navController.navigateToDetailsScreen(breedId, referenceImageId)
+            })
         detailsScreen(modifier = modifier, backButtonAction = {
             navController.navigateUp()
         })
+        registerScreen(modifier = modifier)
     }
 }

@@ -5,7 +5,7 @@ import com.fausto.domain.model.BreedDetailsAndImagesModel
 import com.fausto.domain.repository.BreedsRepository
 import javax.inject.Inject
 
-fun interface GetBreedDetailsCase {
+fun interface GetBreedDetailsUseCase {
     suspend fun getBreedById(
         breedId: String,
         imageId: String
@@ -13,7 +13,7 @@ fun interface GetBreedDetailsCase {
 }
 
 class GetBreedDetailsUseCaseImpl @Inject constructor(private val breedsRepository: BreedsRepository) :
-    GetBreedDetailsCase {
+    GetBreedDetailsUseCase {
     override suspend fun getBreedById(
         breedId: String,
         imageId: String

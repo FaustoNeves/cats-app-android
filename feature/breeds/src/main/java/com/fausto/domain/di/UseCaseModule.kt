@@ -1,6 +1,6 @@
 package com.fausto.domain.di
 
-import com.fausto.domain.usecase.GetBreedDetailsCase
+import com.fausto.domain.usecase.GetBreedDetailsUseCase
 import com.fausto.domain.usecase.GetBreedDetailsUseCaseImpl
 import com.fausto.domain.usecase.GetBreedsBySearchUseCase
 import com.fausto.domain.usecase.GetBreedsBySearchUseCaseImpl
@@ -22,5 +22,5 @@ abstract class UseCaseModule {
     abstract fun bindGetBreedsBySearchUseCase(useCaseImpl: GetBreedsBySearchUseCaseImpl): GetBreedsBySearchUseCase
 
     @Binds
-    abstract fun bindsGetBreedDetailsUseCase(getBreedDetailsUseCaseImpl: GetBreedDetailsUseCaseImpl): GetBreedDetailsCase
+    abstract fun bindsGetBreedDetailsUseCase(getBreedDetailsUseCaseImpl: GetBreedDetailsUseCaseImpl): GetBreedDetailsUseCase
 }

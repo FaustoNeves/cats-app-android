@@ -2,6 +2,7 @@ package com.fausto.cats.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -13,6 +14,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.fausto.authentication.route.RegisterRoute
 import com.fausto.route.CatalogRoute
 import com.fausto.cats.navigation.CatsNavHost
 import com.fausto.designsystem.components.BottomBarItem
@@ -27,7 +29,8 @@ fun CatsMainContainer() {
     val currentDestination = navBackStackEntry?.destination
 
     val topLevelRoutes = setOf(
-        CatalogRoute::class
+        CatalogRoute::class,
+        RegisterRoute::class,
     )
 
     val shouldShowBottomBar = currentDestination?.let { destination ->
@@ -43,6 +46,12 @@ fun CatsMainContainer() {
             icon = Icons.Default.Home,
             route = CatalogRoute
         ),
+        BottomBarItem(
+            id = RegisterId,
+            label = RegisterLabel,
+            icon = Icons.Default.Person,
+            route = RegisterRoute
+        )
     )
 
     Scaffold(
@@ -53,21 +62,21 @@ fun CatsMainContainer() {
         },
         bottomBar = {
             if (shouldShowBottomBar) {
-            CatsBottomBar(
-                items = bottomNavigationEntries,
-                isSelected = { item ->
-                    currentDestination?.hasRoute(item.route::class) == true
-                },
-                onItemClick = { item ->
-                    navController.navigate(item.route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
+                CatsBottomBar(
+                    items = bottomNavigationEntries,
+                    isSelected = { item ->
+                        currentDestination?.hasRoute(item.route::class) == true
+                    },
+                    onItemClick = { item ->
+                        navController.navigate(item.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
                     }
-                }
-            )
+                )
             }
         }
     ) { paddingValues ->
@@ -82,5 +91,5 @@ fun CatsMainContainer() {
 
 const val HomeLabel = "Home"
 const val HomeId = "home"
-const val AccountLabel = "Account"
-const val AccountId = "account"
+const val RegisterLabel = "Register"
+const val RegisterId = "register"

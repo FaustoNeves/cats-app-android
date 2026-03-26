@@ -56,6 +56,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)
     debugImplementation(libs.androidx.compose.tooling)
+    implementation(libs.androidx.compose.material3.icons.extended)
     implementation(libs.material)
     implementation(libs.coil.compose)
     implementation(libs.coil.network)

@@ -33,5 +33,7 @@ fun RegisterRouteContent(
         updateEmailInput = registerViewModel::updateEmailInput,
         passwordInput = registerViewModel.passwordInput,
         updatePasswordInput = registerViewModel::updatePasswordInput,
+        passwordVisible = registerViewModel.passwordVisible,
+        togglePasswordVisibility = registerViewModel::togglePasswordVisibility
     )
 }

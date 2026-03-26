@@ -44,7 +44,7 @@ internal fun CatalogScreen(
             modifier = Modifier.padding(start = 8.dp, end = 8.dp),
             onSearch = onSearch,
             userInput = userInput,
-            updateUserInput = updateUserInput,
+            onValueChange = updateUserInput,
             label = { Text(stringResource(R.string.text_field_component_label)) },
             leadingIcon = {
                 Icon(

@@ -8,9 +8,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.fausto.texts.R
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterViewState
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularOutlinedTextField
 
 @Composable
@@ -22,6 +25,8 @@ internal fun RegisterScreen(
     passwordInput: String,
     updateEmailInput: (String) -> Unit,
     updatePasswordInput: (String) -> Unit,
+    passwordVisible: Boolean,
+    togglePasswordVisibility: (Boolean) -> Unit,
 ) {
     Column(
         modifier = modifier.padding(12.dp)
@@ -35,6 +40,8 @@ internal fun RegisterScreen(
                 updateEmailInput,
                 passwordInput,
                 updatePasswordInput,
+                passwordVisible,
+                togglePasswordVisibility
             )
 
             is RegisterViewState.Error -> {
@@ -58,23 +65,29 @@ private fun InitialState(
     emailInput: String,
     updateEmailInput: (String) -> Unit,
     passwordInput: String,
-    updatePasswordInput: (String) -> Unit
+    updatePasswordInput: (String) -> Unit,
+    passwordVisible: Boolean,
+    togglePasswordVisibility: (Boolean) -> Unit,
 ) {
-    Text("email")
-    RegularOutlinedTextField(
-        modifier = Modifier.padding(start = 8.dp, end = 8.dp), userInput = emailInput,
-        onSearch = { updateEmailInput(emailInput) }
-    )
-    Spacer(modifier = Modifier.height(6.dp))
-    Text("password")
+    Text(stringResource(R.string.email_text_field_label))
     RegularOutlinedTextField(
         modifier = Modifier.padding(start = 8.dp, end = 8.dp),
-        userInput = emailInput, onSearch = { updatePasswordInput(passwordInput) }
-    )
+        userInput = emailInput,
+        onValueChange = { updateEmailInput(it) })
+    Spacer(modifier = Modifier.height(6.dp))
+    Text(stringResource(R.string.password_text_field_label))
+    PasswordOutlinedTextField(
+        modifier = Modifier.padding(start = 8.dp, end = 8.dp),
+        userInput = passwordInput,
+        onValueChange = { updatePasswordInput(it) },
+        passwordVisible = passwordVisible,
+        onPasswordVisibilityChange = {
+            togglePasswordVisibility(passwordVisible)
+        })
     Spacer(modifier = Modifier.height(18.dp))
     Button(onClick = {
         onConfirmRegister(emailInput, passwordInput)
     }, content = {
-        Text("Register")
+        Text(stringResource(R.string.register_confirm_button))
     })
 }

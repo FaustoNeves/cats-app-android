@@ -36,6 +36,13 @@ class RegisterViewModel @Inject constructor(private val registerUseCase: Registe
         passwordInput = input
     }
 
+    var passwordVisible by mutableStateOf(false)
+        private set
+
+    fun togglePasswordVisibility(isPasswordVisible: Boolean) {
+        passwordVisible = !isPasswordVisible
+    }
+
     fun register(email: String, password: String) {
         _registerViewState.value = Loading
         viewModelScope.launch {

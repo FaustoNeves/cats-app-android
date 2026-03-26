@@ -4,29 +4,35 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
+import com.fausto.texts.R
 import com.fausto.designsystem.theme.CatsAppTheme
-import java.lang.Error
 
 /**
  * @param onSearch callback to search breed based on the input
  * @param userInput users search text input
- * @param updateUserInput callback to hold the search text input
+ * @param onValueChange callback to hold the search text input
  * */
 
 @Composable
 fun RegularOutlinedTextField(
     modifier: Modifier = Modifier,
-    onSearch: () -> Unit,
+    onSearch: (() -> Unit)? = null,
     userInput: String,
-    updateUserInput: ((String) -> Unit)? = null,
+    onValueChange: ((String) -> Unit)? = null,
     label: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
@@ -36,8 +42,8 @@ fun RegularOutlinedTextField(
         modifier = modifier.fillMaxWidth(),
         value = userInput,
         onValueChange = {
-            updateUserInput?.let { updatedUserInput -> updatedUserInput(it) }
-            onSearch.invoke()
+            onValueChange?.let { updatedUserInput -> updatedUserInput(it) }
+            onSearch?.invoke()
         },
         label = label,
         singleLine = true,
@@ -49,11 +55,54 @@ fun RegularOutlinedTextField(
     )
 }
 
+@Composable
+fun PasswordOutlinedTextField(
+    modifier: Modifier = Modifier,
+    userInput: String,
+    onValueChange: (String) -> Unit,
+    label: @Composable (() -> Unit)? = null,
+    isError: Boolean = false,
+    errorMessage: String? = null,
+    passwordVisible: Boolean,
+    onPasswordVisibilityChange: () -> Unit,
+) {
+    OutlinedTextField(
+        value = userInput,
+        onValueChange = { onValueChange.invoke(it) },
+        modifier = modifier,
+        label = label,
+        singleLine = true,
+        isError = isError,
+        visualTransformation = if (passwordVisible) {
+            VisualTransformation.None
+        } else {
+            PasswordVisualTransformation()
+        },
+        trailingIcon = {
+            IconButton(onClick = onPasswordVisibilityChange) {
+                Icon(
+                    imageVector = if (passwordVisible) Icons.Default.Visibility
+                    else Icons.Default.VisibilityOff,
+                    contentDescription = if (passwordVisible) stringResource(R.string.text_field_component_content_description_hide_password)
+                    else stringResource(R.string.text_field_component_content_description_show_password)
+                )
+            }
+        },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password, imeAction = ImeAction.Done
+        ),
+        supportingText = {
+            if (isError && errorMessage != null) {
+                Text(text = errorMessage)
+            }
+        })
+}
+
 @Preview(name = "light mode")
 @Preview(name = "dark mode", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 fun SearchTextFieldPreview() {
     CatsAppTheme {
-        RegularOutlinedTextField(onSearch = {}, userInput = "", updateUserInput = { _ -> })
+        RegularOutlinedTextField(onSearch = {}, userInput = "", onValueChange = { _ -> })
     }
 }

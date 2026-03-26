@@ -38,6 +38,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidx-activity" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material3-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 androidx-compose-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundation-android-version" }
@@ -57,8 +58,8 @@ dagger-hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compi
 material = { module = "com.google.android.material:material", version.ref = "material-version" }
 
 #Coil
-coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil-version"}
-coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil-version"}
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil-version" }
+coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil-version" }
 
 #Tests
 junit = { group = "junit", name = "junit", version.ref = "junit-version" }

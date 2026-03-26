@@ -63,8 +63,8 @@ fun CatalogRouteContent(
             onBreedClick = onBreedClick,
             onError = breedsViewModel::getBreeds,
             onSearch = breedsViewModel::getBreeds,
-            userInput = breedsViewModel.userInput,
-            updateUserInput = breedsViewModel::updateUserInput,
+            userInput = breedsViewModel.searchInput,
+            updateUserInput = breedsViewModel::updateSearchInput,
             snackbarHostState = snackbarHostState,
             bottomNavigationBarPadding = bottomNavigationBarPadding,
         )

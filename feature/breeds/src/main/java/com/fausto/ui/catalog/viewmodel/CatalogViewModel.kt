@@ -23,11 +23,11 @@ class CatalogViewModel @Inject constructor(
     private val getBreedBySearchUseCase: GetBreedsBySearchUseCase,
 ) : ViewModel() {
 
-    var userInput by mutableStateOf("")
+    var searchInput by mutableStateOf("")
         private set
 
-    fun updateUserInput(input: String) {
-        userInput = input
+    fun updateSearchInput(input: String) {
+        searchInput = input
     }
 
     private var searchBreedJob: Job? = null
@@ -61,13 +61,13 @@ class CatalogViewModel @Inject constructor(
         if (searchBreedJob?.isActive == true) searchBreedJob?.cancel()
         searchBreedJob = viewModelScope.launch {
             _breedsViewState.value = CatalogViewState.Loading
-            if (userInput.isNotBlank()) {
-                when (val response = getBreedBySearchUseCase.getBreedsBySearch(userInput)) {
+            if (searchInput.isNotBlank()) {
+                when (val response = getBreedBySearchUseCase.getBreedsBySearch(searchInput)) {
                     is ResultWrapper.Success -> {
                         if (response.data.isNotEmpty()) {
                             val sectionModelsList =
                                 SectionModel(breedsList = response.data).buildAllSections(
-                                    userInput
+                                    searchInput
                                 )
                             _breedsViewState.value = CatalogViewState.Success(sectionModelsList)
                         } else {

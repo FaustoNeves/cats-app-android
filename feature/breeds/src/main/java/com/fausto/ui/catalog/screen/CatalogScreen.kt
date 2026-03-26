@@ -6,8 +6,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -18,7 +22,7 @@ import com.fausto.ui.catalog.viewmodel.viewstate.CatalogViewState
 import com.fausto.designsystem.components.BreedCard
 import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
-import com.fausto.designsystem.components.SearchTextField
+import com.fausto.designsystem.components.RegularOutlinedTextField
 import com.fausto.domain.model.SectionModel
 import com.fausto.texts.R
 
@@ -36,11 +40,17 @@ internal fun CatalogScreen(
     Column(
         modifier = modifier.fillMaxSize()
     ) {
-        SearchTextField(
+        RegularOutlinedTextField(
             modifier = Modifier.padding(start = 8.dp, end = 8.dp),
             onSearch = onSearch,
             userInput = userInput,
-            updateUserInput = updateUserInput
+            updateUserInput = updateUserInput,
+            label = { Text(stringResource(R.string.text_field_component_label)) },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Default.Search, contentDescription = "", modifier = Modifier
+                )
+            },
         )
 
         when (breedsViewState) {
@@ -59,7 +69,7 @@ internal fun CatalogScreen(
                     errorMessage = breedsViewState.errorMessage,
                     retryAction = onError,
                 )
-        }
+            }
 
             is CatalogViewState.Success -> {
                 SuccessState(
@@ -68,7 +78,7 @@ internal fun CatalogScreen(
                     sectionModelList = breedsViewState.breedsList,
                     onBreedClick = onBreedClick
                 )
-        }
+            }
 
             is CatalogViewState.NoResultsFound -> {
                 EmptyResultState(

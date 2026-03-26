@@ -118,7 +118,7 @@ class CatalogViewModelTest {
         val observer = Observer<CatalogViewState> { capturedStates.add(it) }
         viewModel.breedsViewState.observeForever(observer)
         viewModel.getBreeds()
-        viewModel.updateUserInput(mockUserInput)
+        viewModel.updateSearchInput(mockUserInput)
         testDispatcher.scheduler.advanceUntilIdle()
         val expectedSuccess = CatalogViewState.Success(
             mockSectionModel
@@ -141,7 +141,7 @@ class CatalogViewModelTest {
         val capturedStates = mutableListOf<CatalogViewState>()
         val observer = Observer<CatalogViewState> { capturedStates.add(it) }
         viewModel.breedsViewState.observeForever(observer)
-        viewModel.updateUserInput(mockUserInput)
+        viewModel.updateSearchInput(mockUserInput)
         viewModel.getBreeds()
         testDispatcher.scheduler.advanceUntilIdle()
 

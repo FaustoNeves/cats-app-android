@@ -1,6 +1,8 @@
 package com.fausto.authentication.route
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
@@ -20,8 +22,16 @@ fun NavGraphBuilder.registerScreen(modifier: Modifier) {
 
 @Composable
 fun RegisterRouteContent(
-    modifier: Modifier,
-    registerViewModel: RegisterViewModel = hiltViewModel()
+    modifier: Modifier, registerViewModel: RegisterViewModel = hiltViewModel()
 ) {
-    RegisterScreen(modifier = modifier, registerUserAction = )
+    val registerViewState by registerViewModel.registerViewState.collectAsState()
+    RegisterScreen(
+        modifier = modifier,
+        registerViewState = registerViewState,
+        onConfirmRegister = registerViewModel::register,
+        emailInput = registerViewModel.emailInput,
+        updateEmailInput = registerViewModel::updateEmailInput,
+        passwordInput = registerViewModel.passwordInput,
+        updatePasswordInput = registerViewModel::updatePasswordInput,
+    )
 }

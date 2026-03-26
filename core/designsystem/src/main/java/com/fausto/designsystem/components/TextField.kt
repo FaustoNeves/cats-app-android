@@ -2,16 +2,18 @@ package com.fausto.designsystem.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import com.fausto.designsystem.theme.CatsAppTheme
+import java.lang.Error
 
 /**
  * @param onSearch callback to search breed based on the input
@@ -20,29 +22,30 @@ import com.fausto.designsystem.theme.CatsAppTheme
  * */
 
 @Composable
-fun SearchTextField(
+fun RegularOutlinedTextField(
     modifier: Modifier = Modifier,
     onSearch: () -> Unit,
     userInput: String,
-    updateUserInput: (String) -> Unit
+    updateUserInput: ((String) -> Unit)? = null,
+    label: @Composable (() -> Unit)? = null,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    isError: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
 ) {
     OutlinedTextField(
         modifier = modifier.fillMaxWidth(),
         value = userInput,
         onValueChange = {
-            updateUserInput(it)
+            updateUserInput?.let { updatedUserInput -> updatedUserInput(it) }
             onSearch.invoke()
         },
-        label = { Text(stringResource(com.fausto.texts.R.string.text_field_component_label)) },
+        label = label,
         singleLine = true,
         maxLines = 1,
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = "",
-                modifier = Modifier
-            )
-        },
+        leadingIcon = leadingIcon,
+        trailingIcon = null,
+        isError = isError,
+        keyboardOptions = keyboardOptions,
     )
 }
 
@@ -51,10 +54,6 @@ fun SearchTextField(
 @Composable
 fun SearchTextFieldPreview() {
     CatsAppTheme {
-        SearchTextField(
-            onSearch = {},
-            userInput = "",
-            updateUserInput = { _ -> }
-        )
+        RegularOutlinedTextField(onSearch = {}, userInput = "", updateUserInput = { _ -> })
     }
 }

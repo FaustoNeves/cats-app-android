@@ -59,7 +59,7 @@ fun Project.configureAndroidFlavors() {
             create("local") {
                 dimension = "environment"
                 if (project.path == ":core:network") {
-                    buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080/api/v1/\"")
+                    buildConfigField("String", "BASE_URL", "\"https://earthily-nonsubtle-julio.ngrok-free.dev/api/v1/\"")
                 }
             }
             create("prod") {

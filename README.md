@@ -1,184 +1,281 @@
-# 🐱 Cats App — Android (Kotlin + Jetpack Compose)
+# 🐱 Cats API — Backend (Kotlin + Spring Boot)
 
 ## 🚀 Overview
 
-Cats App is a modern Android application built using **Kotlin** and **Jetpack Compose**, designed with a **modular and scalable architecture**.
+Cats API is a backend application built with **Kotlin** and **Spring Boot**, designed using a **modular monolith architecture**.
 
-The app consumes a custom backend API to:
+The system provides:
 
-* Browse cat breeds
-* View breed details and images
-* Handle user authentication (registration, login, etc.)
+* Authentication (JWT-based)
+* Email verification & password recovery
+* Public API for cat breeds and details
+
+It is fully containerized and supports both **development** and **production** environments.
 
 ---
 
 ## 🧱 Architecture
 
-The project follows a **multi-module Clean Architecture approach**, separating responsibilities into clear layers and features.
+This project follows a **modular monolith** approach:
 
-### 📦 Modules
+* **Feature modules**: `auth`, `cats`
+* **Shared modules**: `common`, `security`
+
+### Structure
 
 ```
-app/                → Application entry point
-
-core/
-├── common          → Shared utilities (ResultWrapper, helpers)
-├── network         → API setup, Retrofit, interceptors
-├── designsystem    → UI components, theming
-├── texts           → String resources & text handling
-├── tracking        → Analytics / logging (if applicable)
-
-feature/
-├── authentication  → User authentication flows
-└── breeds          → Cat breeds feature
+com.catsapi
+├── auth        → Authentication & user flows
+├── cats        → Domain-specific (cats data)
+├── common      → Shared utilities & configs
+├── security    → JWT + Spring Security
+└── Application → Entry point
 ```
+
+### Design Principles
+
+* Separation of concerns (controller → service → DTO)
+* Feature-based modularization
+* Centralized cross-cutting concerns (security, errors)
+* Avoids premature microservices complexity
 
 ---
 
-## 🔀 Feature Structure
+## 🔌 API
 
-Each feature follows a **layered structure**:
+### Base URL
 
 ```
-feature/<feature-name>/
-├── data/
-│   ├── dto         → API request/response models
-│   ├── mapper      → DTO → Domain mapping
-│   ├── repository  → Repository implementations
-│   └── service     → Retrofit API interfaces
-│
-├── domain/
-│   ├── model       → Business models
-│   ├── repository  → Repository contracts
-│   └── usecase     → Business logic
-│
-├── ui/
-│   ├── screens     → Compose screens
-│   └── components  → UI components
-│
-└── di              → Dependency injection setup
+/api/v1
 ```
 
 ---
 
-## 🎨 UI
+### 🔐 Auth (`/auth`)
 
-* Built entirely with **Jetpack Compose**
-* Uses a custom **design system module**
-* Follows a **state-driven UI approach**
+| Method | Endpoint               | Description                  |
+| ------ | ---------------------- | ---------------------------- |
+| POST   | `/register`            | Register new user            |
+| POST   | `/login`               | Authenticate and receive JWT |
+| GET    | `/verify`              | Verify email via token       |
+| POST   | `/resend-verification` | Resend verification email    |
+| POST   | `/forgot-password`     | Request password reset       |
+| POST   | `/reset-password`      | Reset password               |
 
 ---
 
-## 🔌 Networking
+### 🐱 Cats (`/cats`)
 
-* **Retrofit** for API communication
-* **KotlinX Serialization** for JSON parsing
-* Centralized error handling using `safeApiCall`
+| Method | Endpoint                    | Description                |
+| ------ | --------------------------- | -------------------------- |
+| GET    | `/breeds`                   | Get all breeds             |
+| GET    | `/breeds/search?name=`      | Search breed by name       |
+| GET    | `/breeds/details/{breedId}` | Get breed details + images |
 
-### Example
+---
 
-```kotlin
-safeApiCall {
-    api.getBreeds().requireBody()
-}
+## 🔒 Security
+
+* **JWT-based authentication**
+* **Stateless architecture**
+* Custom `JwtAuthenticationFilter`
+
+### Public Endpoints
+
+```
+/api/v1/auth/**
+/api/v1/cats/**
+/actuator/health
+```
+
+### Protected Endpoints
+
+All other routes require a valid JWT:
+
+```
+Authorization: Bearer <token>
 ```
 
 ---
 
-## 🧠 Data Handling Strategy
+### 🔁 Authentication Flow
 
-### 🐱 Data-driven features (e.g., breeds)
-
-* DTO → Domain mapping
-* Used for UI rendering
-* Strong separation between layers
-
-### 🔐 Action-driven features (e.g., authentication)
-
-* Minimal abstraction
-* No unnecessary domain models
-* Focus on success/failure handling
+1. User registers
+2. Email verification token is sent
+3. User verifies email
+4. User logs in → receives JWT
+5. JWT used for authenticated requests
 
 ---
 
-## 🔐 Authentication
+## ⚙️ Environments
 
-The app integrates with a backend that provides:
+The application uses **Spring Profiles**:
 
-* User registration
+| Profile | Purpose           |
+| ------- | ----------------- |
+| `dev`   | Local development |
+| `prod`  | Production        |
+
+---
+
+## 🧪 Development Environment
+
+* In-memory **H2 database**
+* Hibernate auto schema update
+* Flyway disabled
+* H2 console enabled (`/h2-console`)
+
+### Run
+
+```bash
+docker-compose -f docker-compose.dev.yml up --build
+```
+
+---
+
+## 🚀 Production Environment
+
+Includes:
+
+* **PostgreSQL**
+* **Flyway migrations**
+* **Nginx reverse proxy**
+
+### Run
+
+```bash
+docker-compose -f docker-compose.prod.yml up --build
+```
+
+### Services
+
+* `catsapi` → Backend
+* `postgres` → Database
+* `nginx` → Reverse proxy (port 80)
+
+---
+
+## 🗄️ Database
+
+### Technology
+
+* PostgreSQL (prod)
+* H2 (dev)
+* Flyway for migrations
+
+---
+
+### Migration History
+
+#### V1 — Users Table
+
+* id, email, password
+
+#### V2 — Email Verification
+
+* verified
+* verification_token
+* verification_token_expires_at
+
+#### V3 — Password Reset
+
+* reset_password_token
+* reset_password_token_expires_at
+
+---
+
+## 🔐 Configuration
+
+### Files
+
+* `application.properties` → base config
+* `application-dev.properties`
+* `application-prod.properties`
+
+---
+
+### Strategy
+
+* Dev → flexible, fast iteration
+* Prod → strict, controlled, secure
+
+---
+
+### Environment Variables
+
+```
+POSTGRES_PASSWORD=
+JWT_SECRET=
+MAIL_USERNAME=
+MAIL_PASSWORD=
+```
+
+---
+
+## 🐳 Docker
+
+### Dev
+
+* Single container (app)
+* Exposes port 8080
+
+### Prod
+
+* Multi-container:
+
+    * App
+    * PostgreSQL
+    * Nginx
+
+---
+
+## 🌐 Reverse Proxy
+
+Production uses **Nginx** to:
+
+* Route HTTP traffic
+* Expose port 80
+* Forward requests to backend
+
+---
+
+## ✉️ Email
+
+SMTP (Gmail) is used for:
+
 * Email verification
-* Login (JWT-based, upcoming)
-
-### Register Flow
-
-1. User enters email and password
-2. Request sent to backend
-3. Backend sends verification email
-4. App displays success message
-
-👉 No user data is returned at this stage (by design)
+* Password reset
 
 ---
 
-## ⚙️ Tech Stack
+## 🧠 Key Engineering Decisions
 
-* Kotlin
-* Jetpack Compose
-* Coroutines
-* Retrofit
-* KotlinX Serialization
-* Dependency Injection (Hilt/Dagger)
-* Modular architecture
-
----
-
-## 🧪 Error Handling
-
-A custom `ResultWrapper` is used to handle:
-
-* Success
-* API errors
-* Network errors
-
----
-
-## 📌 Key Engineering Decisions
-
-* Multi-module architecture for scalability
-* Clean Architecture principles (when meaningful)
-* Avoid over-engineering for simple flows
-* Separation between data-driven and action-driven features
-* Centralized networking and error handling
+* Modular monolith over microservices (simplicity + scalability)
+* JWT stateless auth (industry standard)
+* Flyway for safe DB evolution
+* Environment-based configuration
+* Dockerized deployment
 
 ---
 
 ## ⚠️ Notes
 
-* DTOs are only used in the data layer
-* Domain models are only used when they add value
-* Authentication flows are intentionally kept simple
-* The app is designed to evolve with backend features (e.g., JWT handling)
-
----
-
-## 🔮 Future Improvements
-
-* JWT token storage & interceptor
-* Offline caching
-* Pagination for breeds
-* UI state optimization
-* Improved error messaging
+* Do not commit real `.env` values
+* Use `.env.example` for sharing config
+* Rotate secrets regularly
 
 ---
 
 ## 📌 Context Summary (For AI / Quick Understanding)
 
-* Android app built with Kotlin + Jetpack Compose
-* Multi-module Clean Architecture
-* Features: authentication, cat breeds
-* Uses Retrofit + KotlinX Serialization
-* Data-driven (breeds) vs action-driven (auth) separation
-* Backend-driven app (custom API)
-* Scalable and production-oriented structure
+* Kotlin + Spring Boot backend
+* Modular monolith (auth, cats, security, common)
+* JWT authentication (stateless)
+* Email verification + password reset flows
+* Dev: H2, no Flyway
+* Prod: PostgreSQL + Flyway + Nginx
+* Dockerized (dev & prod)
+* REST API under `/api/v1`
 
 ---

@@ -21,6 +21,7 @@
             android:name=".ui.MainActivity"
             android:windowSoftInputMode="adjustResize"
             android:exported="true"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.Cats">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -33,11 +34,7 @@
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <!-- cats://catsapp/details -->
-                <data
-                    android:host="catsapp"
-                    android:pathPrefix="/details"
-                    android:scheme="cats" />
+                <data android:scheme="catsapp" />
             </intent-filter>
         </activity>
     </application>

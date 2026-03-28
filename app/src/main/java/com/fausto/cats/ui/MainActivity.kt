@@ -23,9 +23,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             CatsAppTheme {
                 CatsMainContainer(
-                    deepLink = deepLink,
-                    onDeepLinkConsumed = { deepLink = null }
-                )
+                    deepLink = deepLink, onDeepLinkConsumed = { deepLink = null })
             }
         }
     }

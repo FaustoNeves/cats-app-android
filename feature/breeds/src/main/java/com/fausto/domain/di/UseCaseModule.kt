@@ -19,7 +19,7 @@ abstract class UseCaseModule {
     abstract fun bindsGetBreedsUseCase(useCase: GetBreedsUseCaseImpl): GetBreedsUseCase
 
     @Binds
-    abstract fun bindGetBreedsBySearchUseCase(useCaseImpl: GetBreedsBySearchUseCaseImpl): GetBreedsBySearchUseCase
+    abstract fun bindsGetBreedsBySearchUseCase(useCaseImpl: GetBreedsBySearchUseCaseImpl): GetBreedsBySearchUseCase
 
     @Binds
     abstract fun bindsGetBreedDetailsUseCase(getBreedDetailsUseCaseImpl: GetBreedDetailsUseCaseImpl): GetBreedDetailsUseCase

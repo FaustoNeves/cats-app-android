@@ -1,6 +1,10 @@
 package com.fausto.authentication.data.mapper
 
-import com.fausto.authentication.data.dto.response.RegisterResponseDTO
-import com.fausto.authentication.domain.model.RegisterModel
+import com.fausto.authentication.data.dto.response.LoginResponseDTO
+import com.fausto.authentication.data.dto.response.VerificationResponseDTO
+import com.fausto.authentication.domain.model.LoginModel
+import com.fausto.authentication.domain.model.VerificationModel
 
-fun RegisterResponseDTO.toModel(): RegisterModel = RegisterModel(message = message)
+fun VerificationResponseDTO.toModel(): VerificationModel = VerificationModel(message = message)
+
+fun LoginResponseDTO.toModel(): LoginModel = LoginModel(accessToken = accessToken)

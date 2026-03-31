@@ -25,9 +25,11 @@ fun RegisterRouteContent(
     modifier: Modifier, registerViewModel: RegisterViewModel = hiltViewModel()
 ) {
     val registerViewState by registerViewModel.registerViewState.collectAsState()
+    val formState by registerViewModel.formState.collectAsState()
     RegisterScreen(
         modifier = modifier,
         registerViewState = registerViewState,
+        formState = formState,
         onConfirmRegister = registerViewModel::register,
         emailInput = registerViewModel.emailInput,
         updateEmailInput = registerViewModel::updateEmailInput,

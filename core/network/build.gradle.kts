@@ -53,4 +53,4 @@ dependencies {
     testImplementation(libs.assertj)
 
     implementation(project(":core:common"))
-}
+    implementation(project(":core:texts")) }

@@ -1,5 +1,6 @@
 package com.fausto.network.cats.apihelper
 
+import com.fausto.common.result.FormFieldErrorMessage
 import com.fausto.network.cats.exceptions.ApiErrorResponse
 import com.fausto.common.result.ResultWrapper
 import kotlinx.serialization.json.Json
@@ -14,19 +15,32 @@ suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
 
     } catch (e: Exception) {
 
-        val message = when (e) {
+        when (e) {
 
-            is UnknownHostException, is IOException -> "You're offline. Check your connection."
+            is UnknownHostException, is IOException -> {
+                ResultWrapper.Error(
+                    message = "You're offline. Check your connection.", code = null
+                )
+            }
 
             is HttpException -> {
                 val apiError = e.response()?.parseApiError()
-                apiError?.message ?: "Server error. Try again."
+
+                ResultWrapper.Error(
+                    message = apiError?.message ?: "Server error. Try again.",
+                    code = apiError?.code,
+                    formFieldErrorMessage = apiError?.errors?.map {
+                        FormFieldErrorMessage(it.field, it.description)
+                    } ?: emptyList()
+                )
             }
 
-            else -> "Something went wrong"
+            else -> {
+                ResultWrapper.Error(
+                    message = "Something went wrong", code = null
+                )
+            }
         }
-
-        ResultWrapper.Error(message)
     }
 }
 

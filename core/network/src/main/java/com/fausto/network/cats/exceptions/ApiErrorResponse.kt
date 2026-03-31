@@ -13,5 +13,5 @@ data class ApiErrorResponse(
 data class FieldError(
     val field: String,
     val reason: String,
-    val metadata: Map<String, String>? = null
+    val description: String
 )

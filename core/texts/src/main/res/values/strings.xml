@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- App -->
-    <!--<string name="app_name">Cats</string> -->
-
-    <!-- Breeds -->
     <!-- Catalog -->
     <string name="breeds_fragment_label">Cat Breeds</string>
     <string name="search_breed">Breed search</string>
@@ -33,8 +29,14 @@
     <string name="lifespan">Lifespan: %s years</string>
     <string name="description">Description: %s</string>
 
-    <!-- Dialog component-->
+    <!-- Dialog component -->
     <string name="try_again_button">Try Again</string>
     <string name="dismiss_button">Dismiss</string>
     <string name="error_dialog_title">Something went wrong</string>
+
+    <!-- Network -->
+    <string name="no_internet_connection">You\'re offline. Check your connection.</string>
+    <string name="server_error">Server error. Try again.</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="empty_response">Response body is null</string>
 </resources>

@@ -36,6 +36,7 @@ fun RegularOutlinedTextField(
     label: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
+    errorMessage: String? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
 ) {
     OutlinedTextField(
@@ -51,6 +52,11 @@ fun RegularOutlinedTextField(
         leadingIcon = leadingIcon,
         trailingIcon = null,
         isError = isError,
+        supportingText = {
+            if (isError && errorMessage != null) {
+                Text(text = errorMessage)
+            }
+        },
         keyboardOptions = keyboardOptions,
     )
 }
@@ -88,14 +94,15 @@ fun PasswordOutlinedTextField(
                 )
             }
         },
-        keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Password, imeAction = ImeAction.Done
-        ),
         supportingText = {
             if (isError && errorMessage != null) {
                 Text(text = errorMessage)
             }
-        })
+        },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password, imeAction = ImeAction.Done
+        ),
+    )
 }
 
 @Preview(name = "light mode")

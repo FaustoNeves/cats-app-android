@@ -51,6 +51,7 @@ internal fun RegisterScreen(
                 togglePasswordVisibility,
             )
         }
+        Spacer(modifier = Modifier.height(8.dp))
         registerViewState.error?.errorMessage?.let { errorMessage -> Text(errorMessage) }
         registerViewState.successMessage?.let { successMessage -> Text(successMessage) }
     }

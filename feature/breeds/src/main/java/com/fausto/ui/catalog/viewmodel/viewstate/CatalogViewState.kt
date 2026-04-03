@@ -1,14 +1,12 @@
 package com.fausto.ui.catalog.viewmodel.viewstate
 
+import com.fausto.common.result.ErrorEvent
 import com.fausto.domain.model.SectionModel
 
-sealed class CatalogViewState {
-    data object InitialState : CatalogViewState()
-    data object Loading : CatalogViewState()
-    data class Success(val breedsList: List<SectionModel>) : CatalogViewState()
-    data object NoResultsFound : CatalogViewState()
-    data class Error(
-        val errorMessage: String
-    ) :
-        CatalogViewState()
-}
+data class CatalogUIState(
+    val isLoading: Boolean = false,
+    val catalog: List<SectionModel>? = null,
+    val searchInput: String = "",
+    val errorEvent: ErrorEvent? = null,
+    val noResultsEventId: Long? = null,
+)

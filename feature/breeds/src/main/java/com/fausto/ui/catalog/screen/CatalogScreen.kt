@@ -18,24 +18,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.data.mapper.toUIModel
-import com.fausto.ui.catalog.viewmodel.viewstate.CatalogViewState
 import com.fausto.designsystem.components.BreedCard
 import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.RegularOutlinedTextField
 import com.fausto.domain.model.SectionModel
 import com.fausto.texts.R
+import com.fausto.ui.catalog.viewmodel.viewstate.CatalogUIState
 
 @Composable
 internal fun CatalogScreen(
-    modifier: Modifier = Modifier, breedsViewState: CatalogViewState, onInitialState: () -> Unit,
+    modifier: Modifier = Modifier,
+    uiState: CatalogUIState,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     onError: () -> Unit,
     onSearch: () -> Unit,
-    userInput: String,
     updateUserInput: (String) -> Unit,
     snackbarHostState: SnackbarHostState,
-    bottomNavigationBarPadding: PaddingValues
+    bottomNavigationBarPadding: PaddingValues,
+    notifyEmptyResults: () -> Unit,
 ) {
     Column(
         modifier = modifier.fillMaxSize()
@@ -43,7 +44,7 @@ internal fun CatalogScreen(
         RegularOutlinedTextField(
             modifier = Modifier.padding(start = 8.dp, end = 8.dp),
             onSearch = onSearch,
-            userInput = userInput,
+            userInput = uiState.searchInput,
             onValueChange = updateUserInput,
             label = { Text(stringResource(R.string.text_field_component_label)) },
             leadingIcon = {
@@ -53,38 +54,24 @@ internal fun CatalogScreen(
             },
         )
 
-        when (breedsViewState) {
-            is CatalogViewState.InitialState -> {
-                onInitialState.invoke()
-            }
-
-            is CatalogViewState.Loading -> {
-                LoadingState()
-            }
-
-
-            is CatalogViewState.Error -> {
-                ErrorState(
-                    modifier = Modifier.fillMaxSize(),
-                    errorMessage = breedsViewState.errorMessage,
-                    retryAction = onError,
-                )
-            }
-
-            is CatalogViewState.Success -> {
-                SuccessState(
-                    modifier = Modifier.weight(1f),
-                    bottomNavigationBarPadding = bottomNavigationBarPadding,
-                    sectionModelList = breedsViewState.breedsList,
-                    onBreedClick = onBreedClick
-                )
-            }
-
-            is CatalogViewState.NoResultsFound -> {
-                EmptyResultState(
-                    breedsViewState, snackbarHostState, R.string.no_breeds_found
-                )
-            }
+        if (uiState.isLoading) LoadingState()
+        else if (uiState.errorEvent != null) {
+            ErrorState(
+                modifier = Modifier.fillMaxSize(),
+                errorMessage = uiState.errorEvent.message,
+                retryAction = onError,
+            )
+        } else if (uiState.catalog != null) {
+            SuccessState(
+                modifier = Modifier.weight(1f),
+                bottomNavigationBarPadding = bottomNavigationBarPadding,
+                sectionModelList = uiState.catalog,
+                onBreedClick = onBreedClick
+            )
+        } else if (uiState.noResultsEventId != null) {
+            EmptyResultState(
+                uiState, snackbarHostState, R.string.no_breeds_found, notifyEmptyResults
+            )
         }
     }
 }
@@ -101,7 +88,7 @@ private fun ErrorState(
     retryAction: () -> Unit,
 ) {
     ErrorDialog(
-        modifier = modifier,
+        modifier = modifier.padding(top = 12.dp, bottom = 12.dp),
         confirmButtonAction = retryAction,
         errorMessage = errorMessage,
     )
@@ -133,18 +120,20 @@ private fun SuccessState(
 
 @Composable
 private fun EmptyResultState(
-    state: CatalogViewState, snackbarHostState: SnackbarHostState,
-    @StringRes
-    message: Int
+    state: CatalogUIState,
+    snackbarHostState: SnackbarHostState,
+    @StringRes message: Int,
+    notifyEmptyResults: () -> Unit,
 ) {
     val noFoundMessage = stringResource(message)
-    if (state is CatalogViewState.NoResultsFound) {
-        LaunchedEffect(state) {
+    LaunchedEffect(state.noResultsEventId) {
+        state.noResultsEventId.let {
             snackbarHostState.showSnackbar(
                 message = noFoundMessage,
                 withDismissAction = true,
                 duration = SnackbarDuration.Indefinite
             )
+            notifyEmptyResults()
         }
     }
 }

@@ -1,20 +1,19 @@
 package com.fausto.ui.catalog.viewmodel
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fausto.common.result.ErrorEvent
 import com.fausto.common.result.ResultWrapper
 import com.fausto.domain.model.SectionModel
 import com.fausto.domain.usecase.GetBreedsBySearchUseCase
 import com.fausto.domain.usecase.GetBreedsUseCase
-import com.fausto.ui.catalog.viewmodel.viewstate.CatalogViewState
+import com.fausto.ui.catalog.viewmodel.viewstate.CatalogUIState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import java.util.UUID
 import javax.inject.Inject
 
 @HiltViewModel
@@ -23,45 +22,51 @@ class CatalogViewModel @Inject constructor(
     private val getBreedBySearchUseCase: GetBreedsBySearchUseCase,
 ) : ViewModel() {
 
-    var searchInput by mutableStateOf("")
-        private set
+    private val _catalogUIState = MutableLiveData<CatalogUIState>()
+    val catalogUIState: LiveData<CatalogUIState> = _catalogUIState
+
+    init {
+        _catalogUIState.value = CatalogUIState()
+        getBreedsWithinCoroutines()
+    }
 
     fun updateSearchInput(input: String) {
-        searchInput = input
+        _catalogUIState.value = _catalogUIState.value?.copy(searchInput = input)
     }
 
     private var searchBreedJob: Job? = null
 
-    private val _breedsViewState = MutableLiveData<CatalogViewState>()
-    val breedsViewState: LiveData<CatalogViewState> get() = _breedsViewState
-
-    init {
-        _breedsViewState.value = CatalogViewState.InitialState
-    }
 
     internal fun getBreedsWithinCoroutines() {
         viewModelScope.launch {
-            _breedsViewState.value = CatalogViewState.Loading
+            _catalogUIState.value = _catalogUIState.value?.copy(isLoading = true)
             when (val response = getBreedsUseCase.getBreedsWithinCoroutines()) {
                 is ResultWrapper.Success -> {
                     val sectionModelsList =
                         SectionModel(breedsList = response.data).buildAllSections()
-                    _breedsViewState.value = CatalogViewState.Success(sectionModelsList)
+                    _catalogUIState.value =
+                        _catalogUIState.value?.copy(isLoading = false, catalog = sectionModelsList)
                 }
 
                 is ResultWrapper.Error -> {
-                    _breedsViewState.value =
-                        CatalogViewState.Error(response.message)
+                    _catalogUIState.value = _catalogUIState.value?.copy(
+                        isLoading = false, errorEvent = ErrorEvent(
+                            id = UUID.randomUUID().mostSignificantBits, message = response.message
+                        )
+                    )
                 }
             }
         }
     }
 
     internal fun getBreeds() {
+        val searchInput = _catalogUIState.value?.searchInput
         if (searchBreedJob?.isActive == true) searchBreedJob?.cancel()
         searchBreedJob = viewModelScope.launch {
-            _breedsViewState.value = CatalogViewState.Loading
-            if (searchInput.isNotBlank()) {
+            _catalogUIState.value = _catalogUIState.value?.copy(
+                isLoading = true, catalog = null, errorEvent = null, noResultsEventId = null
+            )
+            if (searchInput?.isNotBlank() == true) {
                 when (val response = getBreedBySearchUseCase.getBreedsBySearch(searchInput)) {
                     is ResultWrapper.Success -> {
                         if (response.data.isNotEmpty()) {
@@ -69,18 +74,33 @@ class CatalogViewModel @Inject constructor(
                                 SectionModel(breedsList = response.data).buildAllSections(
                                     searchInput
                                 )
-                            _breedsViewState.value = CatalogViewState.Success(sectionModelsList)
+                            _catalogUIState.value = _catalogUIState.value?.copy(
+                                isLoading = false, catalog = sectionModelsList
+                            )
                         } else {
-                            _breedsViewState.value = CatalogViewState.NoResultsFound
+                            _catalogUIState.value = _catalogUIState.value?.copy(
+                                isLoading = false,
+                                catalog = null,
+                                noResultsEventId = UUID.randomUUID().mostSignificantBits
+                            )
                         }
                     }
 
-                    is ResultWrapper.Error -> _breedsViewState.value =
-                        CatalogViewState.Error(response.message)
+                    is ResultWrapper.Error -> _catalogUIState.value = _catalogUIState.value?.copy(
+                        isLoading = false, catalog = null, errorEvent = ErrorEvent(
+                            id = UUID.randomUUID().mostSignificantBits, message = response.message
+                        )
+                    )
                 }
             } else {
                 getBreedsWithinCoroutines()
             }
         }
+    }
+
+    fun clearStateForNoResults() {
+        _catalogUIState.value = _catalogUIState.value?.copy(
+            isLoading = false, catalog = null, noResultsEventId = null
+        )
     }
 }

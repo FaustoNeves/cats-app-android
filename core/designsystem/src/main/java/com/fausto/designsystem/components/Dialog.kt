@@ -1,6 +1,7 @@
 package com.fausto.designsystem.components
 
 import android.content.res.Configuration
+import android.util.Log
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -44,48 +45,48 @@ fun ErrorDialog(
     errorMessage: String,
     buttonText: String? = null,
 ) {
-    val errorKey = UUID.randomUUID().toString()
+    val errorKey = UUID.randomUUID().mostSignificantBits
     key(errorKey) {
         AlertDialog(
-        modifier = modifier,
-        text = {
-            Text(
-                text = errorMessage
-            )
-        },
-        onDismissRequest = {
-            onDismissRequest?.invoke()
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                confirmButtonAction?.invoke()
-            }, content = {
+            modifier = modifier,
+            text = {
                 Text(
-                    text = buttonText ?: stringResource(textModule.string.try_again_button)
+                    text = errorMessage
                 )
-            })
-        },
-        dismissButton = {
-            dismissButtonAction?.let { dismissAction ->
+            },
+            onDismissRequest = {
+                onDismissRequest?.invoke()
+            },
+            confirmButton = {
                 TextButton(onClick = {
-                    dismissAction.invoke()
+                    confirmButtonAction?.invoke()
                 }, content = {
-                    Text(text = stringResource(textModule.string.dismiss_button))
+                    Text(
+                        text = buttonText ?: stringResource(textModule.string.try_again_button)
+                    )
                 })
+            },
+            dismissButton = {
+                dismissButtonAction?.let { dismissAction ->
+                    TextButton(onClick = {
+                        dismissAction.invoke()
+                    }, content = {
+                        Text(text = stringResource(textModule.string.dismiss_button))
+                    })
                 }
-        },
-        icon = {
-            Icon(
-                painter = painterResource(R.drawable.baseline_error_24),
-                contentDescription = contentDescriptionIcon,
-                tint = MaterialTheme.colorScheme.error
-            )
-        },
-        title = {
-            Text(text = title ?: stringResource(textModule.string.error_dialog_title))
-        },
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
-    )
+            },
+            icon = {
+                Icon(
+                    painter = painterResource(R.drawable.baseline_error_24),
+                    contentDescription = contentDescriptionIcon,
+                    tint = MaterialTheme.colorScheme.error
+                )
+            },
+            title = {
+                Text(text = title ?: stringResource(textModule.string.error_dialog_title))
+            },
+            properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+        )
     }
 }
 
@@ -95,7 +96,9 @@ fun ErrorDialog(
 fun ErrorScreenPreview() {
     CatsAppTheme {
         ErrorDialog(
-            onDismissRequest = {}, confirmButtonAction = {}, dismissButtonAction = {},
+            onDismissRequest = {},
+            confirmButtonAction = {},
+            dismissButtonAction = {},
             title = "Error title",
             errorMessage = "Failed to retrieve cats",
             buttonText = "Try again"

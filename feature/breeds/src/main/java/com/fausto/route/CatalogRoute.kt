@@ -42,7 +42,7 @@ fun NavGraphBuilder.catalogScreen(
             bottomNavigationBarPadding = bottomNavigationBarPadding,
             onBreedClick = { breedId: String, referenceImageId: String ->
                 onBreedClick(breedId, referenceImageId)
-        })
+            })
     })
 }
 
@@ -50,22 +50,21 @@ fun NavGraphBuilder.catalogScreen(
 fun CatalogRouteContent(
     modifier: Modifier,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
-    breedsViewModel: CatalogViewModel = hiltViewModel(),
+    catalogViewModel: CatalogViewModel = hiltViewModel(),
     snackbarHostState: SnackbarHostState,
     bottomNavigationBarPadding: PaddingValues,
 ) {
-    val breedsViewState by breedsViewModel.breedsViewState.observeAsState()
-    breedsViewState?.let { screenState ->
+    val catalogViewState by catalogViewModel.catalogUIState.observeAsState()
+    catalogViewState?.let { screenState ->
         CatalogScreen(
             modifier = modifier,
-            breedsViewState = screenState,
-            onInitialState = breedsViewModel::getBreedsWithinCoroutines,
+            uiState = screenState,
             onBreedClick = onBreedClick,
-            onError = breedsViewModel::getBreeds,
-            onSearch = breedsViewModel::getBreeds,
-            userInput = breedsViewModel.searchInput,
-            updateUserInput = breedsViewModel::updateSearchInput,
+            onError = { catalogViewModel.getBreeds() },
+            onSearch = { catalogViewModel.getBreeds() },
+            updateUserInput = { userInput -> catalogViewModel.updateSearchInput(userInput) },
             snackbarHostState = snackbarHostState,
+            notifyEmptyResults = { catalogViewModel.clearStateForNoResults() },
             bottomNavigationBarPadding = bottomNavigationBarPadding,
         )
     }

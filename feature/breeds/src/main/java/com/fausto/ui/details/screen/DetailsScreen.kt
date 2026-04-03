@@ -41,7 +41,7 @@ internal fun DetailsScreen(
         modifier = modifier.padding(start = 8.dp, end = 8.dp)
     ) {
         IconButton(onClick = {
-            backButtonAction.invoke()
+            backButtonAction()
         }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Default.ArrowBack,
@@ -51,7 +51,7 @@ internal fun DetailsScreen(
 
         when (breedDetailViewState) {
             is DetailsViewState.InitialState -> {
-                getBreedDetail.invoke()
+                getBreedDetail()
             }
 
             is DetailsViewState.Loading -> {

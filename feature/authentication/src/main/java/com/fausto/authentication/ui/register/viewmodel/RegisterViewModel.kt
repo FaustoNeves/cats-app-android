@@ -57,6 +57,7 @@ class RegisterViewModel @Inject constructor(private val registerUseCase: Registe
 
     private fun clearFormError(field: String) {
         _formState.update { FormState(it.formFieldErrors.filter { formFieldError -> formFieldError.key != field }) }
+        _registerViewState.update { it.copy(error = null) }
     }
 
     fun register(email: String, password: String) {

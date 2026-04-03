@@ -2,6 +2,7 @@ package com.fausto.designsystem.components
 
 import android.content.res.Configuration
 import android.util.Log
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -13,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.fausto.designsystem.R
 import com.fausto.designsystem.theme.CatsAppTheme
@@ -48,7 +50,7 @@ fun ErrorDialog(
     val errorKey = UUID.randomUUID().mostSignificantBits
     key(errorKey) {
         AlertDialog(
-            modifier = modifier,
+            modifier = modifier.padding(top = 12.dp, bottom = 12.dp),
             text = {
                 Text(
                     text = errorMessage

@@ -22,11 +22,10 @@ class CatalogViewModel @Inject constructor(
     private val getBreedBySearchUseCase: GetBreedsBySearchUseCase,
 ) : ViewModel() {
 
-    private val _catalogUIState = MutableLiveData<CatalogUIState>()
+    private val _catalogUIState = MutableLiveData(CatalogUIState())
     val catalogUIState: LiveData<CatalogUIState> = _catalogUIState
 
     init {
-        _catalogUIState.value = CatalogUIState()
         getBreedsWithinCoroutines()
     }
 

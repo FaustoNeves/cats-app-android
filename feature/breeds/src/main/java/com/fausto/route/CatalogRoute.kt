@@ -54,13 +54,13 @@ fun CatalogRouteContent(
     snackbarHostState: SnackbarHostState,
     bottomNavigationBarPadding: PaddingValues,
 ) {
-    val catalogViewState by catalogViewModel.catalogUIState.observeAsState()
-    catalogViewState?.let { screenState ->
+    val catalogUIState by catalogViewModel.catalogUIState.observeAsState()
+    catalogUIState?.let { screenState ->
         CatalogScreen(
             modifier = modifier,
             uiState = screenState,
             onBreedClick = onBreedClick,
-            onError = { catalogViewModel.getBreeds() },
+            onErrorRetryAction = { catalogViewModel.getBreeds() },
             onSearch = { catalogViewModel.getBreeds() },
             updateUserInput = { userInput -> catalogViewModel.updateSearchInput(userInput) },
             snackbarHostState = snackbarHostState,

@@ -1,7 +1,6 @@
 package com.fausto.ui.details.screen
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -27,14 +26,14 @@ import com.fausto.designsystem.components.GalleryHorizontalPager
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.domain.model.BreedImageModel
 import com.fausto.domain.model.BreedModel
-import com.fausto.ui.details.viewmodel.viewstate.DetailsViewState
 import com.fausto.texts.R
+import com.fausto.ui.details.viewmodel.viewstate.DetailsUIState
 
 @Composable
 internal fun DetailsScreen(
     modifier: Modifier = Modifier,
-    breedDetailViewState: DetailsViewState,
-    getBreedDetail: () -> Unit,
+    breedDetailViewState: DetailsUIState,
+    onErrorRetryAction: () -> Unit,
     backButtonAction: () -> Unit,
 ) {
     Column(
@@ -48,33 +47,20 @@ internal fun DetailsScreen(
                 contentDescription = iconBackButtonContentDescription
             )
         }
-
-        when (breedDetailViewState) {
-            is DetailsViewState.InitialState -> {
-                getBreedDetail()
-            }
-
-            is DetailsViewState.Loading -> {
-                LoadingState()
-            }
-
-            is DetailsViewState.Error -> {
-                ErrorState(
-                    modifier = modifier.fillMaxSize(),
-                    errorMessage = breedDetailViewState.errorMessage,
-                    backButtonAction = backButtonAction,
-                    retryAction = getBreedDetail,
-                )
-            }
-
-            is DetailsViewState.Success -> {
-                SuccessState(
-                    modifier = modifier,
-                    breedModel = breedDetailViewState.breedsDetailsAndImagesModel.breedModel,
-                    breedImages = breedDetailViewState.breedsDetailsAndImagesModel.breedImageModel,
-                )
-            }
-        }
+        if (breedDetailViewState.isLoading) LoadingState()
+        else if (breedDetailViewState.errorEvent != null)
+            ErrorState(
+                modifier = modifier.fillMaxSize(),
+                errorMessage = breedDetailViewState.errorEvent.message,
+                backButtonAction = backButtonAction,
+                retryAction = onErrorRetryAction,
+            )
+        else if (breedDetailViewState.details != null)
+            SuccessState(
+                modifier = modifier,
+                breedModel = breedDetailViewState.details.breedModel,
+                breedImages = breedDetailViewState.details.breedImageModel,
+            )
     }
 }
 

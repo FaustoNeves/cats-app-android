@@ -31,7 +31,7 @@ internal fun CatalogScreen(
     modifier: Modifier = Modifier,
     uiState: CatalogUIState,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
-    onError: () -> Unit,
+    onErrorRetryAction: () -> Unit,
     onSearch: () -> Unit,
     updateUserInput: (String) -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -53,26 +53,21 @@ internal fun CatalogScreen(
                 )
             },
         )
-
         if (uiState.isLoading) LoadingState()
-        else if (uiState.errorEvent != null) {
-            ErrorState(
-                modifier = Modifier.fillMaxSize(),
-                errorMessage = uiState.errorEvent.message,
-                retryAction = onError,
-            )
-        } else if (uiState.catalog != null) {
-            SuccessState(
-                modifier = Modifier.weight(1f),
-                bottomNavigationBarPadding = bottomNavigationBarPadding,
-                sectionModelList = uiState.catalog,
-                onBreedClick = onBreedClick
-            )
-        } else if (uiState.noResultsEventId != null) {
-            EmptyResultState(
-                uiState, snackbarHostState, R.string.no_breeds_found, notifyEmptyResults
-            )
-        }
+        else if (uiState.errorEvent != null) ErrorState(
+            modifier = Modifier.fillMaxSize(),
+            errorMessage = uiState.errorEvent.message,
+            retryAction = onErrorRetryAction,
+        )
+        else if (uiState.catalog != null) SuccessState(
+            modifier = Modifier.weight(1f),
+            bottomNavigationBarPadding = bottomNavigationBarPadding,
+            sectionModelList = uiState.catalog,
+            onBreedClick = onBreedClick
+        )
+        else if (uiState.noResultsEventId != null) EmptyResultState(
+            uiState, snackbarHostState, R.string.no_breeds_found, notifyEmptyResults
+        )
     }
 }
 
@@ -88,7 +83,7 @@ private fun ErrorState(
     retryAction: () -> Unit,
 ) {
     ErrorDialog(
-        modifier = modifier.padding(top = 12.dp, bottom = 12.dp),
+        modifier = modifier,
         confirmButtonAction = retryAction,
         errorMessage = errorMessage,
     )

@@ -43,12 +43,17 @@ fun DetailsRouteContent(
     backButtonAction: () -> Unit,
     breedDetailsViewModel: DetailsViewModel = hiltViewModel(),
 ) {
-    val breedDetailViewState by breedDetailsViewModel.breedDetailViewState.observeAsState()
-    breedDetailViewState?.let { screenState ->
+    val detailsUIState by breedDetailsViewModel.detailsUIState.observeAsState()
+    detailsUIState?.let { screenState ->
         DetailsScreen(
             modifier = modifier,
             breedDetailViewState = screenState,
-            getBreedDetail = { breedDetailsViewModel.getBreedDetail(referenceImageId, breedId) },
+            onErrorRetryAction = {
+                breedDetailsViewModel.getBreedDetail(
+                    referenceImageId,
+                    breedId
+                )
+            },
             backButtonAction = {
                 breedDetailsViewModel.setStateToDismissed()
                 backButtonAction.invoke()

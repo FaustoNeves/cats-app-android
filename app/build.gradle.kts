@@ -93,8 +93,8 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.navigation.compose)
     debugImplementation(libs.androidx.compose.tooling)
+    implementation(project(":feature:catalog"))
 
-    implementation(project(":feature:breeds"))
     implementation(project(":feature:authentication"))
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))

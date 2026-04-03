@@ -24,18 +24,23 @@ fun NavGraphBuilder.registerScreen(modifier: Modifier) {
 fun RegisterRouteContent(
     modifier: Modifier, registerViewModel: RegisterViewModel = hiltViewModel()
 ) {
-    val registerViewState by registerViewModel.registerViewState.collectAsState()
+    val registerUIState by registerViewModel.registerViewState.collectAsState()
     val formState by registerViewModel.formState.collectAsState()
     RegisterScreen(
         modifier = modifier,
-        registerViewState = registerViewState,
+        uiState = registerUIState,
         formState = formState,
-        onConfirmRegister = registerViewModel::register,
-        emailInput = registerViewModel.emailInput,
-        updateEmailInput = registerViewModel::updateEmailInput,
-        passwordInput = registerViewModel.passwordInput,
-        updatePasswordInput = registerViewModel::updatePasswordInput,
-        passwordVisible = registerViewModel.passwordVisible,
-        togglePasswordVisibility = registerViewModel::togglePasswordVisibility
+        onConfirmRegister = { emailInput, passwordInput ->
+            registerViewModel.register(
+                emailInput, passwordInput
+            )
+        },
+        emailInput = registerUIState.emailInput,
+        updateEmailInput = { registerViewModel.updateEmailInput(it) },
+        passwordInput = registerUIState.passwordInput,
+        updatePasswordInput = { registerViewModel.updatePasswordInput(it) },
+        passwordVisible = registerUIState.isPasswordVisible,
+        togglePasswordVisibility = { registerViewModel.togglePasswordVisibility() },
+        isLoading = registerUIState.isLoading
     )
 }

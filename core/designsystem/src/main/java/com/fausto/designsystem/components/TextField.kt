@@ -33,6 +33,7 @@ fun RegularOutlinedTextField(
     onSearch: (() -> Unit)? = null,
     userInput: String,
     onValueChange: ((String) -> Unit)? = null,
+    enabled: Boolean = true,
     label: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
@@ -46,6 +47,7 @@ fun RegularOutlinedTextField(
             onValueChange?.let { updatedUserInput -> updatedUserInput(it) }
             onSearch?.invoke()
         },
+        enabled = enabled,
         label = label,
         singleLine = true,
         maxLines = 1,
@@ -66,6 +68,7 @@ fun PasswordOutlinedTextField(
     modifier: Modifier = Modifier,
     userInput: String,
     onValueChange: (String) -> Unit,
+    enabled: Boolean = true,
     label: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
     errorMessage: String? = null,
@@ -75,6 +78,7 @@ fun PasswordOutlinedTextField(
     OutlinedTextField(
         value = userInput,
         onValueChange = { onValueChange.invoke(it) },
+        enabled = enabled,
         modifier = modifier,
         label = label,
         singleLine = true,

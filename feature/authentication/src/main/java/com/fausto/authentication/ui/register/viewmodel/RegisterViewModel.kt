@@ -1,13 +1,10 @@
 package com.fausto.authentication.ui.register.viewmodel
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.RegisterUseCase
-import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterViewState
-import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterViewStateError
+import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
+import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIStateError
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.constants.VALIDATION_ERROR
@@ -24,35 +21,26 @@ import javax.inject.Inject
 class RegisterViewModel @Inject constructor(private val registerUseCase: RegisterUseCase) :
     ViewModel() {
 
-    private val _registerViewState: MutableStateFlow<RegisterViewState> = MutableStateFlow(
-        RegisterViewState()
+    private val _registerViewState: MutableStateFlow<RegisterUIState> = MutableStateFlow(
+        RegisterUIState()
     )
-    val registerViewState: StateFlow<RegisterViewState> = _registerViewState
+    val registerViewState: StateFlow<RegisterUIState> = _registerViewState
 
     private val _formState: MutableStateFlow<FormState> = MutableStateFlow(FormState())
     val formState: StateFlow<FormState> = _formState
 
-    var emailInput by mutableStateOf("")
-        private set
-
     fun updateEmailInput(input: String) {
         clearFormError(EMAIL_FIELD)
-        emailInput = input
+        _registerViewState.update { it.copy(emailInput = input) }
     }
-
-    var passwordInput by mutableStateOf("")
-        private set
 
     fun updatePasswordInput(input: String) {
         clearFormError(PASSWORD_FIELD)
-        passwordInput = input
+        _registerViewState.update { it.copy(passwordInput = input) }
     }
 
-    var passwordVisible by mutableStateOf(false)
-        private set
-
-    fun togglePasswordVisibility(isPasswordVisible: Boolean) {
-        passwordVisible = !isPasswordVisible
+    fun togglePasswordVisibility() {
+        _registerViewState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
     }
 
     private fun clearFormError(field: String) {
@@ -67,7 +55,10 @@ class RegisterViewModel @Inject constructor(private val registerUseCase: Registe
                 is ResultWrapper.Success -> {
                     _registerViewState.update {
                         it.copy(
-                            isLoading = false, successMessage = response.data.message, error = null
+                            isLoading = false,
+                            successMessage = response.data.message,
+                            isRegisteredSuccessfully = true,
+                            error = null
                         )
                     }
                 }
@@ -77,7 +68,8 @@ class RegisterViewModel @Inject constructor(private val registerUseCase: Registe
                         it.copy(
                             isLoading = false,
                             successMessage = null,
-                            error = RegisterViewStateError(
+                            isRegisteredSuccessfully = false,
+                            error = RegisterUIStateError(
                                 response.code, response.message
                             )
                         )

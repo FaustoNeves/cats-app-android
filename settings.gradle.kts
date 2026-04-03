@@ -17,7 +17,7 @@ rootProject.name = "Cats"
 include(":app")
 include(":core:network")
 include(":core:designsystem")
-include(":feature:catalog")
+include(":feature:breeds")
 include(":core:tracking")
 include(":core:texts")
 include(":core:common")

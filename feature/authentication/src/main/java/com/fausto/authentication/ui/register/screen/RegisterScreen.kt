@@ -17,6 +17,7 @@ import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularOutlinedTextField
 
@@ -34,36 +35,38 @@ internal fun RegisterScreen(
     togglePasswordVisibility: () -> Unit,
     isLoading: Boolean,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(12.dp)
-    ) {
-        Text("Register Screen")
-        Spacer(modifier = Modifier.height(18.dp))
-        if (!uiState.isRegisteredSuccessfully) {
-            SetForms(
-                formState,
-                onConfirmRegister,
-                emailInput,
-                updateEmailInput,
-                passwordInput,
-                updatePasswordInput,
-                passwordVisible,
-                togglePasswordVisibility,
-                isLoading
-            )
-        }
-        if (uiState.isLoading) IndeterminateCircularIndicator()
-        if (uiState.error != null) Text(uiState.error.errorMessage)
-        else {
-            uiState.successMessage?.let { successMessage ->
-                Text(
-                    successMessage
+    LoadingOverlay(isLoading = isLoading, content = {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(12.dp)
+        ) {
+            Text("Register Screen")
+            Spacer(modifier = Modifier.height(18.dp))
+            if (!uiState.isRegisteredSuccessfully) {
+                SetForms(
+                    formState,
+                    onConfirmRegister,
+                    emailInput,
+                    updateEmailInput,
+                    passwordInput,
+                    updatePasswordInput,
+                    passwordVisible,
+                    togglePasswordVisibility,
+                    isLoading
                 )
             }
+            if (uiState.isLoading) IndeterminateCircularIndicator()
+            if (uiState.error != null) Text(uiState.error.errorMessage)
+            else {
+                uiState.successMessage?.let { successMessage ->
+                    Text(
+                        successMessage
+                    )
+                }
+            }
         }
-    }
+    })
 }
 
 @Composable
@@ -88,7 +91,7 @@ private fun SetForms(
         RegularOutlinedTextField(
             userInput = emailInput,
             onValueChange = { updateEmailInput(it) },
-            enabled = isLoading,
+            enabled = !isLoading,
             isError = emailErrorState,
             errorMessage = emailErrorMessage,
         )
@@ -97,7 +100,7 @@ private fun SetForms(
         PasswordOutlinedTextField(
             userInput = passwordInput,
             onValueChange = { updatePasswordInput(it) },
-            enabled = isLoading,
+            enabled = !isLoading,
             passwordVisible = passwordVisible,
             onPasswordVisibilityChange = {
                 togglePasswordVisibility()
@@ -110,6 +113,6 @@ private fun SetForms(
             onConfirmRegister(emailInput, passwordInput)
         }, content = {
             Text(stringResource(R.string.register_confirm_button))
-        }, enabled = isLoading)
+        }, enabled = !isLoading)
     }
 }

@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.texts.R
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
+import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
@@ -35,8 +36,8 @@ internal fun RegisterScreen(
     passwordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
     isLoading: Boolean,
-    resendEmailCooldown: Int,
-    onResendVerification: (String) -> Unit,
+    resendVerificationState: ResendVerificationUIState,
+    onResendVerification: () -> Unit,
 ) {
     LoadingOverlay(isLoading = isLoading, content = {
         Column(
@@ -62,9 +63,7 @@ internal fun RegisterScreen(
             if (uiState.isLoading) IndeterminateCircularIndicator()
             if (uiState.error != null) Text(uiState.error.errorMessage)
             else if (uiState.successMessage != null) {
-                SuccessState(uiState.successMessage, resendEmailCooldown)
-            } else {
-
+                SuccessState(uiState.successMessage, resendVerificationState, onResendVerification)
             }
         }
     })
@@ -115,16 +114,24 @@ private fun SetForms(
 }
 
 @Composable
-fun SuccessState(successMessage: String, resendEmailCooldown: Int) {
+fun SuccessState(
+    successMessage: String,
+    resendVerificationUIState: ResendVerificationUIState?,
+    onResendVerification: () -> Unit
+) {
     Column {
         Text(
             successMessage
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text("Didn't receive an email?")
-        Text("You can request another email in $resendEmailCooldown seconds")
-        CooldownButton(cooldown = resendEmailCooldown, onClick = {
-
+        if (resendVerificationUIState?.resendVerificationCooldown != resendVerificationUIState?.resendVerificationStartsAt) {
+            Text("You can request another email in ${resendVerificationUIState?.resendVerificationCooldown} seconds")
+        } else {
+            Text("You may request another verification")
+        }
+        CooldownButton(cooldown = resendVerificationUIState?.resendVerificationCooldown, onClick = {
+            onResendVerification()
         }, content = {
             Text("Request")
         })

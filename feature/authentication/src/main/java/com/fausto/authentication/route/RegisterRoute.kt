@@ -35,7 +35,7 @@ fun RegisterRouteContent(
                 emailInput, passwordInput
             )
         },
-        onResendVerification = { registerViewModel.resendVerificationEmail(it)
+        onResendVerification = { registerViewModel.resendVerificationEmail()
         },
         emailInput = registerUIState.emailInput,
         updateEmailInput = { registerViewModel.updateEmailInput(it) },
@@ -44,6 +44,6 @@ fun RegisterRouteContent(
         passwordVisible = registerUIState.isPasswordVisible,
         togglePasswordVisibility = { registerViewModel.togglePasswordVisibility() },
         isLoading = registerUIState.isLoading,
-        resendEmailCooldown = registerUIState.resendEmailCooldown
+        resendVerificationState = registerUIState.resendVerificationUIState
     )
 }

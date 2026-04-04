@@ -7,6 +7,7 @@ import com.fausto.authentication.domain.usecase.RegisterUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIStateError
+import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.constants.VALIDATION_ERROR
@@ -55,19 +56,21 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun startCooldown() {
-        var cooldown = _registerViewState.value.resendEmailCooldown
+        var cooldown = _registerViewState.value.resendVerificationUIState.resendVerificationCooldown
         viewModelScope.launch {
-            while (cooldown >= 0) {
+            while (cooldown >= _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt) {
                 async {
-                    Log.e("cooldown", "$cooldown")
                     delay(1000)
                     _registerViewState.update {
-                        it.copy(resendEmailCooldown = cooldown)
+                        it.copy(
+                            resendVerificationUIState = ResendVerificationUIState(
+                                resendVerificationCooldown = cooldown
+                            )
+                        )
                     }
                     cooldown--
                 }.await()
             }
-            Log.e("cooldown", "finish")
         }
     }
 
@@ -112,14 +115,15 @@ class RegisterViewModel @Inject constructor(
         }
     }
 
-    fun resendVerificationEmail(email: String) {
+    fun resendVerificationEmail() {
         _registerViewState.update {
             it.copy(
                 isLoading = true, successMessage = null, error = null
             )
         }
         viewModelScope.launch {
-            when (val response = resendVerificationUseCase.resendVerification((email))) {
+            when (val response =
+                resendVerificationUseCase.resendVerification((_registerViewState.value.emailInput))) {
                 is ResultWrapper.Success -> {
                     _registerViewState.update {
                         it.copy(
@@ -128,6 +132,7 @@ class RegisterViewModel @Inject constructor(
                             isResendVerificationSuccess = false,
                         )
                     }
+                    startCooldown()
                 }
 
                 is ResultWrapper.Error -> {

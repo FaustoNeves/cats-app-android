@@ -9,7 +9,11 @@ data class RegisterUIState(
     val emailInput: String = "",
     val passwordInput: String = "",
     val isPasswordVisible: Boolean = false,
-    val resendEmailCooldown: Int = 3,
+    val resendVerificationUIState: ResendVerificationUIState = ResendVerificationUIState(),
 )
 
 data class RegisterUIStateError(val code: String?, val errorMessage: String)
+data class ResendVerificationUIState(
+    val resendVerificationCooldown: Int = 5,
+    val resendVerificationStartsAt: Int = 0
+)

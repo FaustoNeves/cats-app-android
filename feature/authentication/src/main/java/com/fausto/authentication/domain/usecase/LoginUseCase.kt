@@ -5,13 +5,7 @@ import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import javax.inject.Inject
 
-fun interface LoginUseCase {
-    suspend fun login(email: String, password: String): ResultWrapper<LoginModel>
-}
-
-class LoginUseCaseImpl @Inject constructor(private val authenticationRepository: AuthenticationRepository) :
-    LoginUseCase {
-
-    override suspend fun login(email: String, password: String): ResultWrapper<LoginModel> =
+class LoginUseCase @Inject constructor(private val authenticationRepository: AuthenticationRepository) {
+    suspend fun login(email: String, password: String): ResultWrapper<LoginModel> =
         authenticationRepository.login(email, password)
 }

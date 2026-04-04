@@ -16,6 +16,7 @@ import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
+import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
@@ -34,6 +35,8 @@ internal fun RegisterScreen(
     passwordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
     isLoading: Boolean,
+    resendEmailCooldown: Int,
+    onResendVerification: (String) -> Unit,
 ) {
     LoadingOverlay(isLoading = isLoading, content = {
         Column(
@@ -43,7 +46,7 @@ internal fun RegisterScreen(
         ) {
             Text("Register Screen")
             Spacer(modifier = Modifier.height(18.dp))
-            if (!uiState.isRegisteredSuccessfully) {
+            if (!uiState.isRegisteredSuccess) {
                 SetForms(
                     formState,
                     onConfirmRegister,
@@ -58,12 +61,10 @@ internal fun RegisterScreen(
             }
             if (uiState.isLoading) IndeterminateCircularIndicator()
             if (uiState.error != null) Text(uiState.error.errorMessage)
-            else {
-                uiState.successMessage?.let { successMessage ->
-                    Text(
-                        successMessage
-                    )
-                }
+            else if (uiState.successMessage != null) {
+                SuccessState(uiState.successMessage, resendEmailCooldown)
+            } else {
+
             }
         }
     })
@@ -81,19 +82,14 @@ private fun SetForms(
     togglePasswordVisibility: () -> Unit,
     isLoading: Boolean,
 ) {
-
-    val emailErrorState = formState.hasError(EMAIL_FIELD)
-    val emailErrorMessage = formState.getErrorMessage(EMAIL_FIELD)
-    val passwordErrorState = formState.hasError(PASSWORD_FIELD)
-    val passwordErrorMessage = formState.getErrorMessage(PASSWORD_FIELD)
     Column {
         Text(stringResource(R.string.email_text_field_label))
         RegularOutlinedTextField(
             userInput = emailInput,
             onValueChange = { updateEmailInput(it) },
             enabled = !isLoading,
-            isError = emailErrorState,
-            errorMessage = emailErrorMessage,
+            isError = formState.hasError(EMAIL_FIELD),
+            errorMessage = formState.getErrorMessage(EMAIL_FIELD),
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(stringResource(R.string.password_text_field_label))
@@ -105,8 +101,8 @@ private fun SetForms(
             onPasswordVisibilityChange = {
                 togglePasswordVisibility()
             },
-            isError = passwordErrorState,
-            errorMessage = passwordErrorMessage
+            isError = formState.hasError(PASSWORD_FIELD),
+            errorMessage = formState.getErrorMessage(PASSWORD_FIELD)
         )
         Spacer(modifier = Modifier.height(18.dp))
         Button(onClick = {
@@ -114,5 +110,23 @@ private fun SetForms(
         }, content = {
             Text(stringResource(R.string.register_confirm_button))
         }, enabled = !isLoading)
+    }
+
+}
+
+@Composable
+fun SuccessState(successMessage: String, resendEmailCooldown: Int) {
+    Column {
+        Text(
+            successMessage
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text("Didn't receive an email?")
+        Text("You can request another email in $resendEmailCooldown seconds")
+        CooldownButton(cooldown = resendEmailCooldown, onClick = {
+
+        }, content = {
+            Text("Request")
+        })
     }
 }

@@ -60,11 +60,11 @@ internal fun RegisterScreen(
                     isLoading
                 )
             }
-            if (uiState.isLoading) IndeterminateCircularIndicator()
             if (uiState.error != null) Text(uiState.error.errorMessage)
-            else if (uiState.successMessage != null) {
+            if (uiState.successMessage != null) {
                 SuccessState(uiState.successMessage, resendVerificationState, onResendVerification)
             }
+            if (uiState.isLoading) IndeterminateCircularIndicator()
         }
     })
 }
@@ -116,7 +116,7 @@ private fun SetForms(
 @Composable
 fun SuccessState(
     successMessage: String,
-    resendVerificationUIState: ResendVerificationUIState?,
+    resendVerificationUIState: ResendVerificationUIState,
     onResendVerification: () -> Unit
 ) {
     Column {
@@ -125,12 +125,12 @@ fun SuccessState(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text("Didn't receive an email?")
-        if (resendVerificationUIState?.resendVerificationCooldown != resendVerificationUIState?.resendVerificationStartsAt) {
-            Text("You can request another email in ${resendVerificationUIState?.resendVerificationCooldown} seconds")
+        if (resendVerificationUIState.isResendingInProgress) {
+            Text("You can request another email in ${resendVerificationUIState.resendVerificationCooldown} seconds")
         } else {
             Text("You may request another verification")
         }
-        CooldownButton(cooldown = resendVerificationUIState?.resendVerificationCooldown, onClick = {
+        CooldownButton(enabled = !resendVerificationUIState.isResendingInProgress, onClick = {
             onResendVerification()
         }, content = {
             Text("Request")

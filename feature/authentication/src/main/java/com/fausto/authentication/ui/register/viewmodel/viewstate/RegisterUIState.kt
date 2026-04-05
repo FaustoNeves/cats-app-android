@@ -3,7 +3,6 @@ package com.fausto.authentication.ui.register.viewmodel.viewstate
 data class RegisterUIState(
     val isLoading: Boolean = false,
     val isRegisteredSuccess: Boolean = false,
-    val isResendVerificationSuccess: Boolean = false,
     val successMessage: String? = null,
     val error: RegisterUIStateError? = null,
     val emailInput: String = "",
@@ -13,7 +12,12 @@ data class RegisterUIState(
 )
 
 data class RegisterUIStateError(val code: String?, val errorMessage: String)
+
 data class ResendVerificationUIState(
-    val resendVerificationCooldown: Int = 5,
-    val resendVerificationStartsAt: Int = 0
+    val isResendingInProgress: Boolean = true,
+    val resendVerificationCooldown: Int = RESEND_VERIFICATION_COOLDOWN,
+    val resendVerificationStartsAt: Int = RESEND_VERIFICATION_STARTS_AT
 )
+
+const val RESEND_VERIFICATION_COOLDOWN = 5
+const val RESEND_VERIFICATION_STARTS_AT = 0

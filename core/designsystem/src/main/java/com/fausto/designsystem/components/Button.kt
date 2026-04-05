@@ -6,9 +6,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun CooldownButton(cooldown: Int?, onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
-    val cooldownResetsAt = 0
-    Button(modifier = Modifier, enabled = cooldown == cooldownResetsAt, onClick = {
+fun CooldownButton(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    content: @Composable() (RowScope.() -> Unit),
+) {
+    Button(modifier = Modifier, enabled = enabled, onClick = {
         onClick()
     }, content = {
         content()

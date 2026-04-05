@@ -1,10 +1,11 @@
 package com.fausto.authentication.ui.register.viewmodel
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.RegisterUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
+import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_COOLDOWN
+import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_STARTS_AT
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIStateError
 import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
@@ -14,7 +15,6 @@ import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -56,20 +56,32 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun startCooldown() {
+        _registerViewState.update {
+            it.copy(
+                resendVerificationUIState = it.resendVerificationUIState.copy(
+                    isResendingInProgress = true
+                )
+            )
+        }
         var cooldown = _registerViewState.value.resendVerificationUIState.resendVerificationCooldown
         viewModelScope.launch {
             while (cooldown >= _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt) {
-                async {
-                    delay(1000)
-                    _registerViewState.update {
-                        it.copy(
-                            resendVerificationUIState = ResendVerificationUIState(
-                                resendVerificationCooldown = cooldown
-                            )
+                _registerViewState.update {
+                    it.copy(
+                        resendVerificationUIState = ResendVerificationUIState(
+                            resendVerificationCooldown = cooldown
                         )
-                    }
-                    cooldown--
-                }.await()
+                    )
+                }
+                cooldown--
+                delay(1000)
+            }
+            _registerViewState.update {
+                it.copy(
+                    resendVerificationUIState = it.resendVerificationUIState.copy(
+                        isResendingInProgress = false
+                    )
+                )
             }
         }
     }
@@ -118,7 +130,12 @@ class RegisterViewModel @Inject constructor(
     fun resendVerificationEmail() {
         _registerViewState.update {
             it.copy(
-                isLoading = true, successMessage = null, error = null
+                isLoading = true,
+                error = null,
+                resendVerificationUIState = it.resendVerificationUIState.copy(
+                    resendVerificationCooldown = RESEND_VERIFICATION_COOLDOWN,
+                    resendVerificationStartsAt = RESEND_VERIFICATION_STARTS_AT
+                )
             )
         }
         viewModelScope.launch {
@@ -129,7 +146,6 @@ class RegisterViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             successMessage = response.data.message,
-                            isResendVerificationSuccess = false,
                         )
                     }
                     startCooldown()
@@ -139,7 +155,7 @@ class RegisterViewModel @Inject constructor(
                     _registerViewState.update {
                         it.copy(
                             isLoading = false,
-                            isResendVerificationSuccess = false,
+                            successMessage = null,
                             error = RegisterUIStateError(response.code, response.message)
                         )
                     }

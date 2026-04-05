@@ -1,5 +1,6 @@
 package com.fausto.authentication.data.repository
 
+import com.fausto.authentication.data.dto.request.ResetPasswordDTO
 import com.fausto.authentication.data.dto.request.UserDTO
 import com.fausto.authentication.data.mapper.toModel
 import com.fausto.authentication.data.service.AuthenticationService
@@ -42,6 +43,18 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
     override suspend fun forgotPassword(email: String): ResultWrapper<VerificationModel> {
         return safeApiCall(apiCall = {
             authenticationService.forgotPassword(UserDTO(email = email)).requireBody().toModel()
+        })
+    }
+
+    override suspend fun resetPassword(
+        token: String, newPassword: String
+    ): ResultWrapper<VerificationModel> {
+        return safeApiCall(apiCall = {
+            authenticationService.resetPassword(
+                ResetPasswordDTO(
+                    token = token, newPassword = newPassword
+                )
+            ).requireBody().toModel()
         })
     }
 }

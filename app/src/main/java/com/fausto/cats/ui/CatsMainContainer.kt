@@ -1,6 +1,7 @@
 package com.fausto.cats.ui
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Scaffold
@@ -15,6 +16,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.fausto.authentication.route.LoginRoute
 import com.fausto.authentication.route.RegisterRoute
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
@@ -53,10 +55,16 @@ fun CatsMainContainer(
         BottomBarItem(
             id = HomeId, label = HomeLabel, icon = Icons.Default.Home, route = CatalogRoute
         ), BottomBarItem(
-            id = RegisterId,
-            label = RegisterLabel,
+            id = AccountId,
+            label = AccountLabel,
             icon = Icons.Default.Person,
             route = RegisterRoute
+        ),
+        BottomBarItem(
+            id = LoginId,
+            label = LoginLabel,
+            icon = Icons.Default.AccountBox,
+            route = LoginRoute
         )
     )
 
@@ -121,5 +129,7 @@ fun HandleDeepLink(
 
 const val HomeLabel = "Home"
 const val HomeId = "home"
-const val RegisterLabel = "Register"
-const val RegisterId = "register"
+const val AccountLabel = "Account"
+const val AccountId = "account"
+const val LoginLabel = "Login"
+const val LoginId = "login"

@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.fausto.authentication.route.loginScreen
+import com.fausto.authentication.route.navigateToRegisterScreen
 import com.fausto.authentication.route.registerScreen
 import com.fausto.route.CatalogRoute
 import com.fausto.route.catalogScreen
@@ -33,7 +34,7 @@ fun CatsNavHost(
         detailsScreen(modifier = modifier, backButtonAction = {
             navController.navigateUp()
         })
-        loginScreen(modifier = modifier)
+        loginScreen(modifier = modifier, onRegister = { navController.navigateToRegisterScreen() })
         registerScreen(modifier = modifier)
     }
 }

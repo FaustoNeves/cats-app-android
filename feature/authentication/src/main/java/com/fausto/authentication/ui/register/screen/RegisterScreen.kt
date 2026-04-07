@@ -28,7 +28,7 @@ internal fun RegisterScreen(
     modifier: Modifier = Modifier,
     uiState: RegisterUIState,
     formState: FormState,
-    onConfirmRegister: (String, String) -> Unit,
+    onConfirmRegister: () -> Unit,
     emailInput: String,
     passwordInput: String,
     updateEmailInput: (String) -> Unit,
@@ -72,7 +72,7 @@ internal fun RegisterScreen(
 @Composable
 private fun SetForms(
     formState: FormState,
-    onConfirmRegister: (String, String) -> Unit,
+    onConfirmRegister: () -> Unit,
     emailInput: String,
     updateEmailInput: (String) -> Unit,
     passwordInput: String,
@@ -105,7 +105,7 @@ private fun SetForms(
         )
         Spacer(modifier = Modifier.height(18.dp))
         Button(onClick = {
-            onConfirmRegister(emailInput, passwordInput)
+            onConfirmRegister()
         }, content = {
             Text(stringResource(R.string.register_confirm_button))
         }, enabled = !isLoading)

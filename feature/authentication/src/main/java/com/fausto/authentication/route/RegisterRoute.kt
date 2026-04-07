@@ -1,10 +1,10 @@
 package com.fausto.authentication.route
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.fausto.authentication.ui.register.screen.RegisterScreen
@@ -24,18 +24,17 @@ fun NavGraphBuilder.registerScreen(modifier: Modifier) {
 fun RegisterRouteContent(
     modifier: Modifier, registerViewModel: RegisterViewModel = hiltViewModel()
 ) {
-    val registerUIState by registerViewModel.registerViewState.collectAsState()
-    val formState by registerViewModel.formState.collectAsState()
+    val registerUIState by registerViewModel.registerViewState.collectAsStateWithLifecycle()
+    val formState by registerViewModel.formState.collectAsStateWithLifecycle()
     RegisterScreen(
         modifier = modifier,
         uiState = registerUIState,
         formState = formState,
-        onConfirmRegister = { emailInput, passwordInput ->
-            registerViewModel.register(
-                emailInput, passwordInput
-            )
+        onConfirmRegister = {
+            registerViewModel.register()
         },
-        onResendVerification = { registerViewModel.resendVerificationEmail()
+        onResendVerification = {
+            registerViewModel.resendVerificationEmail()
         },
         emailInput = registerUIState.emailInput,
         updateEmailInput = { registerViewModel.updateEmailInput(it) },

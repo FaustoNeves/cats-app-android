@@ -1,5 +1,6 @@
 package com.fausto.cats.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.material.icons.filled.Home
@@ -55,16 +56,9 @@ fun CatsMainContainer(
         BottomBarItem(
             id = HomeId, label = HomeLabel, icon = Icons.Default.Home, route = CatalogRoute
         ), BottomBarItem(
-            id = AccountId,
-            label = AccountLabel,
-            icon = Icons.Default.Person,
-            route = RegisterRoute
-        ),
-        BottomBarItem(
-            id = LoginId,
-            label = LoginLabel,
-            icon = Icons.Default.AccountBox,
-            route = LoginRoute
+            id = AccountId, label = AccountLabel, icon = Icons.Default.Person, route = RegisterRoute
+        ), BottomBarItem(
+            id = LoginId, label = LoginLabel, icon = Icons.Default.AccountBox, route = LoginRoute
         )
     )
 
@@ -75,7 +69,7 @@ fun CatsMainContainer(
     }, bottomBar = {
         if (shouldShowBottomBar) {
             CatsBottomBar(items = bottomNavigationEntries, isSelected = { item ->
-                currentDestination?.hasRoute(item.route::class) == true
+                currentDestination.hasRoute(item.route::class)
             }, onItemClick = { item ->
                 navController.navigate(item.route) {
                     popUpTo(navController.graph.findStartDestination().id) {
@@ -86,14 +80,13 @@ fun CatsMainContainer(
                 }
             })
         }
-    }) { paddingValues ->
+    }, content = { paddingValues ->
         CatsNavHost(
-            modifier = Modifier,
-            bottomNavigationBarPadding = paddingValues,
+            modifier = Modifier.padding(paddingValues),
             navController = navController,
             snackbarHostState = snackbarHostState,
         )
-    }
+    })
 }
 
 @Composable

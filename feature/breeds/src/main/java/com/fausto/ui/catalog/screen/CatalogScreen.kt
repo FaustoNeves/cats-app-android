@@ -2,7 +2,6 @@ package com.fausto.ui.catalog.screen
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -35,11 +34,10 @@ internal fun CatalogScreen(
     onSearch: () -> Unit,
     updateUserInput: (String) -> Unit,
     snackbarHostState: SnackbarHostState,
-    bottomNavigationBarPadding: PaddingValues,
     notifyEmptyResults: () -> Unit,
 ) {
     Column(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
     ) {
         RegularOutlinedTextField(
             modifier = Modifier.padding(start = 8.dp, end = 8.dp),
@@ -61,7 +59,6 @@ internal fun CatalogScreen(
         )
         else if (uiState.catalog != null) SuccessState(
             modifier = Modifier.weight(1f),
-            bottomNavigationBarPadding = bottomNavigationBarPadding,
             sectionModelList = uiState.catalog,
             onBreedClick = onBreedClick
         )
@@ -94,11 +91,9 @@ private fun SuccessState(
     modifier: Modifier = Modifier,
     sectionModelList: List<SectionModel>,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
-    bottomNavigationBarPadding: PaddingValues,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = bottomNavigationBarPadding,
     ) {
         sectionModelList.forEach { currentSection ->
             item {

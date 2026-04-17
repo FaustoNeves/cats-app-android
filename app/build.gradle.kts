@@ -92,9 +92,10 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)
     implementation(libs.navigation.compose)
+    implementation(libs.androidx.compose.material3.icons.extended)
     debugImplementation(libs.androidx.compose.tooling)
-    implementation(project(":feature:breeds"))
 
+    implementation(project(":feature:breeds"))
     implementation(project(":feature:authentication"))
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))

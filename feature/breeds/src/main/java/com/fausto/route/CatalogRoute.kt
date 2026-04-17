@@ -1,6 +1,5 @@
 package com.fausto.route
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,7 +25,6 @@ fun NavGraphBuilder.catalogScreen(
     modifier: Modifier,
     snackbarHostState: SnackbarHostState,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
-    bottomNavigationBarPadding: PaddingValues,
 ) {
     /**
      * Creating a screen of CatalogRoute type. That means, when CatalogRoute is asked, it will provide the content (which must be a
@@ -39,7 +37,6 @@ fun NavGraphBuilder.catalogScreen(
         CatalogRouteContent(
             modifier = modifier,
             snackbarHostState = snackbarHostState,
-            bottomNavigationBarPadding = bottomNavigationBarPadding,
             onBreedClick = { breedId: String, referenceImageId: String ->
                 onBreedClick(breedId, referenceImageId)
             })
@@ -52,7 +49,6 @@ fun CatalogRouteContent(
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     catalogViewModel: CatalogViewModel = hiltViewModel(),
     snackbarHostState: SnackbarHostState,
-    bottomNavigationBarPadding: PaddingValues,
 ) {
     val catalogUIState by catalogViewModel.catalogUIState.observeAsState()
     catalogUIState?.let { screenState ->
@@ -65,7 +61,6 @@ fun CatalogRouteContent(
             updateUserInput = { userInput -> catalogViewModel.updateSearchInput(userInput) },
             snackbarHostState = snackbarHostState,
             notifyEmptyResults = { catalogViewModel.clearStateForNoResults() },
-            bottomNavigationBarPadding = bottomNavigationBarPadding,
         )
     }
 }

@@ -18,6 +18,7 @@ import com.fausto.designsystem.components.RegularOutlinedTextField
 fun LoginScreen(
     modifier: Modifier = Modifier,
     loginUIState: LoginUIState,
+    onLogin: () -> Unit,
     onRegister: () -> Unit,
     emailInput: String,
     updateEmailInput: (String) -> Unit,
@@ -25,7 +26,6 @@ fun LoginScreen(
     updatePasswordInput: (String) -> Unit,
     passwordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
-    onLogin: () -> Unit,
 ) {
     Column(
         modifier = modifier

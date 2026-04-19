@@ -32,7 +32,8 @@ fun LoginContent(
     val loginUIState by loginViewModel.loginUIState.collectAsStateWithLifecycle()
     LoginScreen(
         modifier = modifier,
-        loginUIState = loginUIState,
+        uiState = loginUIState,
+        isLoading = loginUIState.isLoading,
         onLogin = { loginViewModel.login() },
         onRegister = onRegister,
         emailInput = loginUIState.emailInput,

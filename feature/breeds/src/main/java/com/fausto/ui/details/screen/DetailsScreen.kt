@@ -32,7 +32,7 @@ import com.fausto.ui.details.viewmodel.viewstate.DetailsUIState
 @Composable
 internal fun DetailsScreen(
     modifier: Modifier = Modifier,
-    breedDetailViewState: DetailsUIState,
+    uiState: DetailsUIState,
     onErrorRetryAction: () -> Unit,
     backButtonAction: () -> Unit,
 ) {
@@ -44,20 +44,20 @@ internal fun DetailsScreen(
         }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = iconBackButtonContentDescription
+                contentDescription = stringResource(R.string.back_button_content_description)
             )
         }
-        if (breedDetailViewState.isLoading) LoadingState()
-        else if (breedDetailViewState.errorEvent != null) ErrorState(
+        if (uiState.isLoading) LoadingState()
+        else if (uiState.errorEvent != null) ErrorState(
             modifier = modifier.fillMaxSize(),
-            errorMessage = breedDetailViewState.errorEvent.message,
+            errorMessage = uiState.errorEvent.message,
             backButtonAction = backButtonAction,
             retryAction = onErrorRetryAction,
         )
-        else if (breedDetailViewState.details != null) SuccessState(
+        else if (uiState.details != null) SuccessState(
             modifier = modifier,
-            breedModel = breedDetailViewState.details.breedModel,
-            breedImages = breedDetailViewState.details.breedImageModel,
+            breedModel = uiState.details.breedModel,
+            breedImages = uiState.details.breedImageModel,
         )
     }
 }
@@ -132,5 +132,3 @@ private fun DisplayGallery(modifier: Modifier = Modifier, breedImages: List<Bree
         it.url
     })
 }
-
-const val iconBackButtonContentDescription = "back button"

@@ -5,7 +5,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,6 +42,7 @@ internal fun RegisterScreen(
     isLoading: Boolean,
     resendVerificationState: ResendVerificationUIState,
     onResendVerification: () -> Unit,
+    backButtonAction: () -> Unit,
 ) {
     LoadingOverlay(isLoading = isLoading, content = {
         Column(
@@ -45,6 +50,14 @@ internal fun RegisterScreen(
                 .fillMaxSize()
                 .padding(12.dp)
         ) {
+            IconButton(onClick = {
+                backButtonAction()
+            }) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                    contentDescription = stringResource(R.string.back_button_content_description)
+                )
+            }
             Text("Register Screen")
             Spacer(modifier = Modifier.height(18.dp))
             if (!uiState.isRegisteredSuccess) {

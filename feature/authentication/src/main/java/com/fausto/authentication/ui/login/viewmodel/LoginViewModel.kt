@@ -2,7 +2,6 @@ package com.fausto.authentication.ui.login.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fausto.authentication.domain.usecase.LoginUseCase
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
 import com.fausto.common.result.ResultWrapper
@@ -40,7 +39,7 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase)
                 is ResultWrapper.Success -> {
                     _loginUIState.update {
                         it.copy(
-                            isLoading = false, successMessage = response.data.accessToken
+                            isLoading = false, successMessage = response.data.token
                         )
                     }
                 }

@@ -39,4 +39,7 @@
     <string name="server_error">Server error. Try again.</string>
     <string name="something_went_wrong">Something went wrong</string>
     <string name="empty_response">Response body is null</string>
+
+    <!-- Back button arrow -->
+    <string name="back_button_content_description">Clicking in this button takes you to the previous screen</string>
 </resources>

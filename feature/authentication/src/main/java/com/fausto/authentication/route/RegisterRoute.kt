@@ -14,15 +14,17 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object RegisterRoute
 
-fun NavGraphBuilder.registerScreen(modifier: Modifier) {
+fun NavGraphBuilder.registerScreen(modifier: Modifier, backButtonAction: () -> Unit) {
     composable<RegisterRoute>(content = {
-        RegisterRouteContent(modifier = modifier)
+        RegisterRouteContent(modifier = modifier, backButtonAction = backButtonAction)
     })
 }
 
 @Composable
 fun RegisterRouteContent(
-    modifier: Modifier, registerViewModel: RegisterViewModel = hiltViewModel()
+    modifier: Modifier,
+    backButtonAction: () -> Unit,
+    registerViewModel: RegisterViewModel = hiltViewModel()
 ) {
     val registerUIState by registerViewModel.registerViewState.collectAsStateWithLifecycle()
     val formState by registerViewModel.formState.collectAsStateWithLifecycle()
@@ -43,6 +45,6 @@ fun RegisterRouteContent(
         passwordVisible = registerUIState.isPasswordVisible,
         togglePasswordVisibility = { registerViewModel.togglePasswordVisibility() },
         isLoading = registerUIState.isLoading,
-        resendVerificationState = registerUIState.resendVerificationUIState
-    )
+        resendVerificationState = registerUIState.resendVerificationUIState,
+        backButtonAction = { backButtonAction() })
 }

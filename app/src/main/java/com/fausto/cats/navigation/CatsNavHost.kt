@@ -31,7 +31,11 @@ fun CatsNavHost(
         detailsScreen(modifier = modifier, backButtonAction = {
             navController.navigateUp()
         })
-        loginScreen(modifier = modifier, onRegister = { navController.navigateToRegisterScreen() })
-        registerScreen(modifier = modifier)
+        loginScreen(modifier = modifier, onRegister = {
+            navController.navigateToRegisterScreen()
+        })
+        registerScreen(modifier = modifier, backButtonAction = {
+            navController.navigateUp()
+        })
     }
 }

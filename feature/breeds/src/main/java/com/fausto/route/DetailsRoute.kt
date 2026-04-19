@@ -47,16 +47,15 @@ fun DetailsRouteContent(
     detailsUIState?.let { screenState ->
         DetailsScreen(
             modifier = modifier,
-            breedDetailViewState = screenState,
+            uiState = screenState,
             onErrorRetryAction = {
                 breedDetailsViewModel.getBreedDetail(
-                    referenceImageId,
-                    breedId
+                    referenceImageId, breedId
                 )
             },
             backButtonAction = {
                 breedDetailsViewModel.setStateToDismissed()
-                backButtonAction.invoke()
+                backButtonAction()
             },
         )
     }

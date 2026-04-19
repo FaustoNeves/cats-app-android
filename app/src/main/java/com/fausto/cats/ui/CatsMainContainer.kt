@@ -2,7 +2,6 @@ package com.fausto.cats.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Scaffold
@@ -43,7 +42,7 @@ fun CatsMainContainer(
 
     val topLevelRoutes = setOf(
         CatalogRoute::class,
-        RegisterRoute::class,
+        LoginRoute::class,
     )
 
     val shouldShowBottomBar = currentDestination?.let { destination ->
@@ -56,9 +55,7 @@ fun CatsMainContainer(
         BottomBarItem(
             id = HomeId, label = HomeLabel, icon = Icons.Default.Home, route = CatalogRoute
         ), BottomBarItem(
-            id = AccountId, label = AccountLabel, icon = Icons.Default.Person, route = RegisterRoute
-        ), BottomBarItem(
-            id = LoginId, label = LoginLabel, icon = Icons.Default.AccountBox, route = LoginRoute
+            id = AccountId, label = AccountLabel, icon = Icons.Default.Person, route = LoginRoute
         )
     )
 
@@ -124,5 +121,3 @@ const val HomeLabel = "Home"
 const val HomeId = "home"
 const val AccountLabel = "Account"
 const val AccountId = "account"
-const val LoginLabel = "Login"
-const val LoginId = "login"

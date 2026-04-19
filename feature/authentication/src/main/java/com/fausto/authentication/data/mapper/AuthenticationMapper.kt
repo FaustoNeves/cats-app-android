@@ -9,7 +9,7 @@ import com.fausto.authentication.domain.model.VerificationModel
 
 fun VerificationResponseDTO.toModel(): VerificationModel = VerificationModel(message = message)
 
-fun LoginResponseDTO.toModel(): LoginModel = LoginModel(accessToken = accessToken)
+fun LoginResponseDTO.toModel(): LoginModel = LoginModel(token = token)
 
 fun ResetPasswordDTO.toModel(): ResetPasswordModel =
     ResetPasswordModel(token = token, newPassword = newPassword)

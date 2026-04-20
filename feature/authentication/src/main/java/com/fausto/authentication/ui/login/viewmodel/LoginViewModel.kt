@@ -38,6 +38,7 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase)
             when (val response = loginUseCase.login(email, password)) {
                 is ResultWrapper.Success -> {
                     _loginUIState.update {
+                        /** Encrypt token with Tink library and save it in Preferences DataStore*/
                         it.copy(
                             isLoading = false, successMessage = response.data.token
                         )

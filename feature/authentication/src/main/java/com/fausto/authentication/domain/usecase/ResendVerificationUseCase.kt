@@ -5,7 +5,12 @@ import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import javax.inject.Inject
 
-class ResendVerificationUseCase @Inject constructor(private val authenticationRepository: AuthenticationRepository) {
-    suspend fun resendVerification(email: String): ResultWrapper<VerificationModel> =
+fun interface ResendVerificationUseCase {
+    suspend fun resendVerification(email: String): ResultWrapper<VerificationModel>
+}
+
+class ResendVerificationUseCaseImpl @Inject constructor(private val authenticationRepository: AuthenticationRepository) :
+    ResendVerificationUseCase {
+    override suspend fun resendVerification(email: String): ResultWrapper<VerificationModel> =
         authenticationRepository.resendVerification(email)
 }

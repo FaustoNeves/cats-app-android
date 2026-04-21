@@ -5,7 +5,13 @@ import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import javax.inject.Inject
 
-class RegisterUseCase @Inject constructor(private val authenticationRepository: AuthenticationRepository) {
-    suspend fun register(email: String, password: String): ResultWrapper<VerificationModel> =
-        authenticationRepository.register(email, password)
+fun interface RegisterUseCase {
+    suspend fun register(email: String, password: String): ResultWrapper<VerificationModel>
+}
+
+class RegisterUseCaseImpl @Inject constructor(private val authenticationRepository: AuthenticationRepository) :
+    RegisterUseCase {
+    override suspend fun register(
+        email: String, password: String
+    ): ResultWrapper<VerificationModel> = authenticationRepository.register(email, password)
 }

@@ -73,9 +73,15 @@ dependencies {
     implementation(libs.coil.network)
     debugImplementation(libs.androidx.compose.tooling)
 
+    //DataStore
+    implementation(libs.androidx.datastore.core)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.datastore.preferences.core)
+
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:tracking"))
     implementation(project(":core:texts"))
     implementation(project(":core:common"))
+    implementation(project(":core:persistence"))
 }

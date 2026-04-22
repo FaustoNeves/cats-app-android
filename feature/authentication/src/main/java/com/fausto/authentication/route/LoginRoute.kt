@@ -42,5 +42,6 @@ fun LoginContent(
         updatePasswordInput = { loginViewModel.updatePasswordInput(it) },
         passwordVisible = loginUIState.isPasswordVisible,
         togglePasswordVisibility = { loginViewModel.togglePasswordVisibility() },
+        displayToken = { loginViewModel.getToken() }
     )
 }

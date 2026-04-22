@@ -10,6 +10,7 @@ import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCaseImpl
 import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
 import com.fausto.authentication.domain.usecase.ResetPasswordUseCaseImpl
+import com.fausto.persistence.repository.TokenRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

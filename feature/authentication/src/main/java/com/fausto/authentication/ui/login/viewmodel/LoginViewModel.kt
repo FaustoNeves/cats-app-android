@@ -38,9 +38,8 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase)
             when (val response = loginUseCase.login(email, password)) {
                 is ResultWrapper.Success -> {
                     _loginUIState.update {
-                        /** Encrypt token with Tink library and save it in Preferences DataStore*/
                         it.copy(
-                            isLoading = false, successMessage = response.data.token
+                            isLoading = false,
                         )
                     }
                 }
@@ -53,6 +52,17 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase)
                             errorMessage = response.message
                         )
                     }
+                }
+            }
+        }
+    }
+
+    /**Method to validate token, remove later*/
+    fun getToken() {
+        viewModelScope.launch {
+            loginUseCase.displayAccessToken().collect { accessToken ->
+                _loginUIState.update {
+                    it.copy(successMessage = accessToken)
                 }
             }
         }

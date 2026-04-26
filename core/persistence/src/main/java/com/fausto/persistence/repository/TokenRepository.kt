@@ -21,10 +21,12 @@ class TokenRepository @Inject constructor(
         val ACCESS_TOKEN_KEY = stringPreferencesKey("access_token")
     }
 
-    val accessToken: Flow<String> =
+    val accessToken: Flow<String?> =
         dataStore.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }
             .map { prefs ->
-                prefs[ACCESS_TOKEN_KEY].let { encryption.decrypt(it ?: "") }
+                prefs[ACCESS_TOKEN_KEY]?.let { accessToken ->
+                    encryption.decrypt(accessToken)
+                }
             }
 
     suspend fun saveToken(token: String) {

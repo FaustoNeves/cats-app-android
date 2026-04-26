@@ -5,7 +5,10 @@ object DeepLinkParser {
         if (uri == null) return null
 
         return when {
-            uri == "${appScheme}://${authContext}/verification-success" -> DeepLink.VerificationSuccess
+            uri.startsWith("${appScheme}://${authContext}/verification-success") -> {
+                val token = extractTokenFromUri(uri)
+                token?.let { DeepLink.VerificationSuccess(it) }
+            }
 
             uri == "${appScheme}://${authContext}/verification-expired" -> DeepLink.VerificationExpired
 
@@ -14,14 +17,17 @@ object DeepLinkParser {
             uri == "${appScheme}://${authContext}/verification-error" -> DeepLink.VerificationError
 
             uri.startsWith("${appScheme}://${authContext}reset-password") -> {
-                val token = uri.substringAfter("token=", "")
-                if (token.isNotEmpty()) {
-                    DeepLink.ResetPassword(token)
-                } else null
+                val token = extractTokenFromUri(uri)
+                token?.let { DeepLink.ResetPassword(token) }
             }
 
             else -> null
         }
+    }
+
+    fun extractTokenFromUri(uri: String): String? {
+        val token = uri.substringAfter(delimiter = "token", missingDelimiterValue = "")
+        return token.ifEmpty { null }
     }
 }
 

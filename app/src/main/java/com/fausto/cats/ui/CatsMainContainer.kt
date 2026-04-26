@@ -93,19 +93,31 @@ fun HandleDeepLink(
     val parsedDeepLink = DeepLinkParser.parse(deepLink)
     LaunchedEffect(parsedDeepLink) {
         when (parsedDeepLink) {
-            DeepLink.VerificationSuccess -> {
-                snackbarHostState.showSnackbar("Email verified!")
+            is DeepLink.VerificationSuccess -> {
+                /**
+                 * UI/UX improvement: backend must return an access token after validating
+                 * */
+                snackbarHostState.showSnackbar("Email verified! And here is your token ${parsedDeepLink.token}")
             }
 
             DeepLink.VerificationExpired -> {
+                /**
+                 * Expired, verify again
+                 * */
                 snackbarHostState.showSnackbar("Verification expired")
             }
 
             DeepLink.VerificationInvalid -> {
+                /**
+                 * Already verified
+                 * */
                 snackbarHostState.showSnackbar("Invalid link")
             }
 
             DeepLink.VerificationError -> {
+                /**
+                 * Server error
+                 * */
                 snackbarHostState.showSnackbar("Something went wrong")
             }
 

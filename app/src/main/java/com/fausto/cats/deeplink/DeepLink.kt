@@ -2,7 +2,7 @@ package com.fausto.cats.deeplink
 
 sealed class DeepLink {
 
-    data object VerificationSuccess : DeepLink()
+    data class VerificationSuccess(val token: String) : DeepLink()
     data object VerificationExpired : DeepLink()
     data object VerificationInvalid : DeepLink()
     data object VerificationError : DeepLink()

@@ -9,7 +9,7 @@ import javax.inject.Inject
 
 interface LoginUseCase {
     suspend fun login(email: String, password: String): ResultWrapper<LoginModel>
-    suspend fun displayAccessToken(): Flow<String>
+    suspend fun displayAccessToken(): Flow<String?>
 }
 
 class LoginUseCaseImpl @Inject constructor(
@@ -24,7 +24,7 @@ class LoginUseCaseImpl @Inject constructor(
         return loginResult
     }
 
-    override suspend fun displayAccessToken(): Flow<String> {
+    override suspend fun displayAccessToken(): Flow<String?> {
         return tokenRepository.accessToken
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.navDeepLink
 import com.fausto.data.mapper.toUIModel
 import com.fausto.designsystem.components.BreedCard
 import com.fausto.designsystem.components.ErrorDialog

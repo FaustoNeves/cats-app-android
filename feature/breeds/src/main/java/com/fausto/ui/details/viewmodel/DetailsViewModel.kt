@@ -2,37 +2,38 @@ package com.fausto.ui.details.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.common.result.ErrorEvent
 import com.fausto.common.result.ResultWrapper
 import com.fausto.domain.usecase.GetBreedDetailsUseCase
+import com.fausto.route.DetailsKey
 import com.fausto.ui.details.viewmodel.viewstate.DetailsUIState
-import com.fausto.ui.details.viewmodel.viewstate.DetailsViewState
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.util.UUID
-import javax.inject.Inject
 
-@HiltViewModel
-class DetailsViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = DetailsViewModel.Factory::class)
+class DetailsViewModel @AssistedInject constructor(
+    @Assisted val navKey: DetailsKey,
     private val getBreedByIdUseCase: GetBreedDetailsUseCase,
-    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
+
+    @AssistedFactory
+    interface Factory {
+        fun create(navKey: DetailsKey): DetailsViewModel
+    }
 
     private val _detailsUIState = MutableLiveData(DetailsUIState())
     val detailsUIState: LiveData<DetailsUIState> = _detailsUIState
 
     init {
-        if (savedStateHandle.contains(breedIdEntry) && savedStateHandle.contains(
-                referenceImageIdEntry
-            )
-        ) {
-            val breedId = checkNotNull(savedStateHandle.get<String>(breedIdEntry))
-            val referenceImageId = checkNotNull(savedStateHandle.get<String>(referenceImageIdEntry))
-            getBreedDetail(referenceImageId, breedId)
-        }
+        val breedId = checkNotNull(navKey.breedId)
+        val referenceImageId = checkNotNull(navKey.referenceImageId)
+        getBreedDetail(referenceImageId, breedId)
     }
 
     fun getBreedDetail(referenceImageId: String, breedId: String) {

@@ -80,6 +80,10 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics-ktx")
     implementation(libs.kotlinx.serialization.json)
 
+    //Hilt
+    implementation(libs.dagger.hilt)
+    kapt(libs.dagger.hilt.compiler)
+
     //Compose
     val composeBom = platform(libs.compose.bom)
     implementation(libs.androidx.foundation.android)
@@ -92,8 +96,13 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)
     implementation(libs.navigation.compose)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.navigation3.viewmodel)
+    implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.compose.material3.icons.extended)
     debugImplementation(libs.androidx.compose.tooling)
+
 
     implementation(project(":feature:breeds"))
     implementation(project(":feature:authentication"))

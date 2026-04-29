@@ -3,6 +3,7 @@ package com.fausto.cats.ui
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocalBar
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -17,7 +18,6 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.fausto.authentication.route.LoginRoute
-import com.fausto.authentication.route.RegisterRoute
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
 import com.fausto.route.CatalogRoute
@@ -25,6 +25,7 @@ import com.fausto.cats.navigation.CatsNavHost
 import com.fausto.designsystem.components.BottomBarItem
 import com.fausto.designsystem.components.CatsBottomBar
 import com.fausto.designsystem.components.CatsSnackbar
+import com.fausto.authentication.route.AccountRoute
 
 @Composable
 fun CatsMainContainer(
@@ -43,6 +44,7 @@ fun CatsMainContainer(
     val topLevelRoutes = setOf(
         CatalogRoute::class,
         LoginRoute::class,
+        AccountRoute::class
     )
 
     val shouldShowBottomBar = currentDestination?.let { destination ->
@@ -56,6 +58,11 @@ fun CatsMainContainer(
             id = HomeId, label = HomeLabel, icon = Icons.Default.Home, route = CatalogRoute
         ), BottomBarItem(
             id = AccountId, label = AccountLabel, icon = Icons.Default.Person, route = LoginRoute
+        ), BottomBarItem(
+            id = LoggedSessionId,
+            label = LoggedSessionLabel,
+            icon = Icons.Default.LocalBar,
+            route = AccountRoute
         )
     )
 
@@ -95,9 +102,9 @@ fun HandleDeepLink(
         when (parsedDeepLink) {
             is DeepLink.VerificationSuccess -> {
                 /**
-                 * UI/UX improvement: backend must return an access token after validating
+                 * Save access token
                  * */
-                snackbarHostState.showSnackbar("Email verified! And here is your token ${parsedDeepLink.token}")
+                snackbarHostState.showSnackbar("Email verified!")
             }
 
             DeepLink.VerificationExpired -> {
@@ -133,3 +140,5 @@ const val HomeLabel = "Home"
 const val HomeId = "home"
 const val AccountLabel = "Account"
 const val AccountId = "account"
+const val LoggedSessionLabel = "Private"
+const val LoggedSessionId = "private"

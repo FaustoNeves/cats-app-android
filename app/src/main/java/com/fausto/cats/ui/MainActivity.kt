@@ -18,8 +18,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        deepLink = intent?.data?.toString()
-
         setContent {
             CatsAppTheme {
                 CatsMainContainer(

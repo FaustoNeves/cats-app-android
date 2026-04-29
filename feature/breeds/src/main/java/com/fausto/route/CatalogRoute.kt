@@ -8,9 +8,27 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import androidx.navigation3.runtime.NavKey
 import com.fausto.ui.catalog.screen.CatalogScreen
 import com.fausto.ui.catalog.viewmodel.CatalogViewModel
 import kotlinx.serialization.Serializable
+
+@Serializable
+data object CatalogKey : NavKey
+
+@Composable
+fun catalogScreenRoute(
+    modifier: Modifier,
+    snackbarHostState: SnackbarHostState,
+    onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
+) {
+    CatalogRouteContent(
+        modifier = modifier,
+        snackbarHostState = snackbarHostState,
+        onBreedClick = { breedId: String, referenceImageId: String ->
+            onBreedClick(breedId, referenceImageId)
+        })
+}
 
 @Serializable
 data object CatalogRoute

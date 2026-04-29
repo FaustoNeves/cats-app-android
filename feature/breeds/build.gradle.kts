@@ -75,6 +75,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)
     implementation(libs.navigation.compose)
+    implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
@@ -86,4 +87,5 @@ dependencies {
     implementation(project(":core:tracking"))
     implementation(project(":core:texts"))
     implementation(project(":core:common"))
+    implementation(project(":core:persistence"))
 }

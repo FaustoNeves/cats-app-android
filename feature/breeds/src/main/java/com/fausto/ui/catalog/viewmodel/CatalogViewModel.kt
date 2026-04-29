@@ -12,6 +12,7 @@ import com.fausto.domain.usecase.GetBreedsUseCase
 import com.fausto.ui.catalog.viewmodel.viewstate.CatalogUIState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
@@ -62,6 +63,7 @@ class CatalogViewModel @Inject constructor(
         val searchInput = _catalogUIState.value?.searchInput
         if (searchBreedJob?.isActive == true) searchBreedJob?.cancel()
         searchBreedJob = viewModelScope.launch {
+            delay(500)
             _catalogUIState.value = _catalogUIState.value?.copy(
                 isLoading = true, catalog = null, errorEvent = null, noResultsEventId = null
             )

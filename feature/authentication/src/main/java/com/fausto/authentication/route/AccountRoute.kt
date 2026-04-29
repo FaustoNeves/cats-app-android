@@ -25,11 +25,11 @@ import javax.inject.Inject
 @Serializable
 data object AccountRoute
 
-fun NavGraphBuilder.accountScreen() {
-    composable<AccountRoute> {
-        AccountContent()
-    }
-}
+//fun NavGraphBuilder.accountScreen() {
+//    composable<AccountRoute> {
+//        AccountContent()
+//    }
+//}
 
 @Composable
 fun AccountContent(viewModel: AccountViewModel = hiltViewModel()) {

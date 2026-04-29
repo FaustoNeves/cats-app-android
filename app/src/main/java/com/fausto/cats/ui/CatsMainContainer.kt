@@ -15,8 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
 import com.fausto.authentication.route.LoginRoute
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
@@ -31,10 +29,10 @@ import com.fausto.authentication.route.AccountRoute
 fun CatsMainContainer(
     deepLink: String?, onDeepLinkConsumed: () -> Unit
 ) {
-    val navController = rememberNavController()
+//    val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = navBackStackEntry?.destination
+//    val navBackStackEntry by navController.currentBackStackEntryAsState()
+//    val currentDestination = navBackStackEntry?.destination
     deepLink?.let {
         HandleDeepLink(
             it, snackbarHostState, onConsumed = onDeepLinkConsumed
@@ -47,11 +45,11 @@ fun CatsMainContainer(
         AccountRoute::class
     )
 
-    val shouldShowBottomBar = currentDestination?.let { destination ->
-        topLevelRoutes.any { route ->
-            destination.hasRoute(route)
-        }
-    } == true
+//    val shouldShowBottomBar = currentDestination?.let { destination ->
+//        topLevelRoutes.any { route ->
+//            destination.hasRoute(route)
+//        }
+//    } == true
 
     val bottomNavigationEntries = listOf(
         BottomBarItem(
@@ -71,23 +69,23 @@ fun CatsMainContainer(
             CatsSnackbar(snackbarData = data)
         }
     }, bottomBar = {
-        if (shouldShowBottomBar) {
-            CatsBottomBar(items = bottomNavigationEntries, isSelected = { item ->
-                currentDestination.hasRoute(item.route::class)
-            }, onItemClick = { item ->
-                navController.navigate(item.route) {
-                    popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
-                    }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-            })
-        }
+//        if (shouldShowBottomBar) {
+//            CatsBottomBar(items = bottomNavigationEntries, isSelected = { item ->
+//                currentDestination.hasRoute(item.route::class)
+//            }, onItemClick = { item ->
+//                navController.navigate(item.route) {
+//                    popUpTo(navController.graph.findStartDestination().id) {
+//                        saveState = true
+//                    }
+//                    launchSingleTop = true
+//                    restoreState = true
+//                }
+//            })
+//        }
     }, content = { paddingValues ->
         CatsNavHost(
             modifier = Modifier.padding(paddingValues),
-            navController = navController,
+//            navController = navController,
             snackbarHostState = snackbarHostState,
         )
     })

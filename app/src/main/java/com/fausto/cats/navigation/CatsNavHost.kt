@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
-import androidx.navigation.NavHostController
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -19,7 +18,6 @@ import com.fausto.ui.details.viewmodel.DetailsViewModel
 @Composable
 fun CatsNavHost(
     modifier: Modifier = Modifier,
-    navController: NavHostController,
     snackbarHostState: SnackbarHostState,
 ) {
     val navBackStack = rememberNavBackStack(CatalogKey)
@@ -59,24 +57,4 @@ fun CatsNavHost(
             }
         },
     )
-//    NavHost(
-//        navController = navController, startDestination = CatalogRoute
-//    ) {
-//        catalogScreen(
-//            modifier = modifier,
-//            snackbarHostState = snackbarHostState,
-//            onBreedClick = { breedId, referenceImageId ->
-//                navController.navigateToDetailsScreen(breedId, referenceImageId)
-//            })
-//        detailsScreen(modifier = modifier, backButtonAction = {
-//            navController.navigateUp()
-//        })
-////        accountScreen(modifier = modifier, )
-//        loginScreen(modifier = modifier, onRegister = {
-//            navController.navigateToRegisterScreen()
-//        })
-//        registerScreen(modifier = modifier, backButtonAction = {
-//            navController.navigateUp()
-//        })
-//    }
 }

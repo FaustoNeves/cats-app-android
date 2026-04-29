@@ -56,6 +56,3 @@ class DetailsViewModel @AssistedInject constructor(
         _detailsUIState.value = null
     }
 }
-
-const val breedIdEntry = "breedId"
-const val referenceImageIdEntry = "referenceImageId"

@@ -12,7 +12,6 @@ google-services-version = "4.4.1"
 foundation-android-version = "1.7.6"
 lifecycle-viewmodel-compose = "2.6.1"
 androidx-activity = "1.9.3"
-compose-navigation = "2.9.7"
 serialization = "1.7.3"
 serialization-converter = "1.0.0"
 parcelize = "2.2.0"
@@ -48,7 +47,6 @@ androidx-compose-tooling = { group = "androidx.compose.ui", name = "ui-tooling" 
 androidx-foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundation-android-version" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout" }
 androidx-compose-runtime-livedata = { group = "androidx.compose.runtime", name = "runtime-livedata", version.ref = "foundation-android-version" }
-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "compose-navigation" }
 androidx-hilt-viewmodel-compose = { group = "androidx.hilt", name = "hilt-lifecycle-viewmodel-compose", version.ref = "navigation-compose" }
 
 #Retrofit, OkHttp

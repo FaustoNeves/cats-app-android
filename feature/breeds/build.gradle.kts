@@ -74,7 +74,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.navigation.compose)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.coil.compose)

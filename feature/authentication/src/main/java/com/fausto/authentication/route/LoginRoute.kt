@@ -5,9 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import com.fausto.authentication.ui.login.screen.LoginScreen
 import com.fausto.authentication.ui.login.viewmodel.LoginViewModel
 import kotlinx.serialization.Serializable
@@ -15,15 +12,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object LoginRoute
 
-fun NavController.navigateToRegisterScreen() {
-    navigate(route = RegisterRoute)
-}
-
-fun NavGraphBuilder.loginScreen(modifier: Modifier, onRegister: () -> Unit) {
-    composable<LoginRoute> {
-        LoginContent(modifier, onRegister = onRegister)
-    }
-}
+//fun NavController.navigateToRegisterScreen() {
+//    navigate(route = RegisterRoute)
+//}
+//
+//fun NavGraphBuilder.loginScreen(modifier: Modifier, onRegister: () -> Unit) {
+//    composable<LoginRoute> {
+//        LoginContent(modifier, onRegister = onRegister)
+//    }
+//}
 
 @Composable
 fun LoginContent(

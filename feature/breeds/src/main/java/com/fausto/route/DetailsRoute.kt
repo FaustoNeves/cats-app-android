@@ -13,47 +13,7 @@ import kotlinx.serialization.Serializable
 data class DetailsKey(val breedId: String, val referenceImageId: String) : NavKey
 
 @Composable
-fun detailsScreenRoute(
-    modifier: Modifier,
-    breedDetailsViewModel: DetailsViewModel,
-    backButtonAction: () -> Unit,
-    breedId: String,
-    referenceImageId: String
-) {
-    DetailsRouteContent(
-        modifier = modifier,
-        breedDetailsViewModel = breedDetailsViewModel,
-        breedId = breedId,
-        referenceImageId = referenceImageId,
-        backButtonAction = backButtonAction,
-    )
-}
-
-
-@Serializable
-data class DetailsRoute(val breedId: String, val referenceImageId: String)
-
-//fun NavController.navigateToDetailsScreen(breedId: String, referenceImageId: String) {
-//    navigate(route = DetailsRoute(breedId = breedId, referenceImageId = referenceImageId))
-//}
-
-//fun NavGraphBuilder.detailsScreen(
-//    modifier: Modifier,
-//    backButtonAction: () -> Unit,
-//) {
-//    composable<DetailsRoute>(content = { backStackEntry ->
-//        val detailsRoute = backStackEntry.toRoute<DetailsRoute>()
-//        DetailsRouteContent(
-//            modifier = modifier,
-//            breedId = detailsRoute.breedId,
-//            referenceImageId = detailsRoute.referenceImageId,
-//            backButtonAction = backButtonAction,
-//        )
-//    })
-//}
-
-@Composable
-fun DetailsRouteContent(
+fun DetailsRoute(
     modifier: Modifier,
     breedDetailsViewModel: DetailsViewModel,
     breedId: String,

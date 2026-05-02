@@ -10,8 +10,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
+import androidx.navigation3.runtime.NavKey
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -23,16 +22,10 @@ import kotlinx.serialization.Serializable
 import javax.inject.Inject
 
 @Serializable
-data object AccountRoute
-
-//fun NavGraphBuilder.accountScreen() {
-//    composable<AccountRoute> {
-//        AccountContent()
-//    }
-//}
+data object AccountKey : NavKey
 
 @Composable
-fun AccountContent(viewModel: AccountViewModel = hiltViewModel()) {
+fun AccountRoute(viewModel: AccountViewModel = hiltViewModel()) {
     val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.padding(12.dp)) {

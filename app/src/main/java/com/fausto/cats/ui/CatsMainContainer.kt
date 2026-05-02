@@ -3,93 +3,80 @@ package com.fausto.cats.ui
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LocalBar
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import com.fausto.authentication.route.LoginRoute
+import androidx.navigation3.runtime.rememberNavBackStack
+import com.fausto.authentication.route.AccountKey
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
-import com.fausto.route.CatalogRoute
 import com.fausto.cats.navigation.CatsNavHost
 import com.fausto.designsystem.components.BottomBarItem
-import com.fausto.designsystem.components.CatsBottomBar
+import com.fausto.designsystem.components.BottomNavigationBar
 import com.fausto.designsystem.components.CatsSnackbar
-import com.fausto.authentication.route.AccountRoute
+import com.fausto.route.CatalogKey
 
 @Composable
 fun CatsMainContainer(
     deepLink: String?, onDeepLinkConsumed: () -> Unit
 ) {
-//    val navController = rememberNavController()
+    val navBackStack = rememberNavBackStack(CatalogKey)
     val snackbarHostState = remember { SnackbarHostState() }
-//    val navBackStackEntry by navController.currentBackStackEntryAsState()
-//    val currentDestination = navBackStackEntry?.destination
     deepLink?.let {
         HandleDeepLink(
             it, snackbarHostState, onConsumed = onDeepLinkConsumed
         )
     }
 
-    val topLevelRoutes = setOf(
-        CatalogRoute::class,
-        LoginRoute::class,
-        AccountRoute::class
-    )
-
-//    val shouldShowBottomBar = currentDestination?.let { destination ->
-//        topLevelRoutes.any { route ->
-//            destination.hasRoute(route)
-//        }
-//    } == true
-
-    val bottomNavigationEntries = listOf(
+    val availableNavigations = listOf(
         BottomBarItem(
-            id = HomeId, label = HomeLabel, icon = Icons.Default.Home, route = CatalogRoute
-        ), BottomBarItem(
-            id = AccountId, label = AccountLabel, icon = Icons.Default.Person, route = LoginRoute
-        ), BottomBarItem(
-            id = LoggedSessionId,
-            label = LoggedSessionLabel,
-            icon = Icons.Default.LocalBar,
-            route = AccountRoute
-        )
+            id = catalogId,
+            label = catalogLabel,
+            icon = Icons.Default.Home,
+            route = CatalogKey,
+            isSelected = navBackStack.contains(CatalogKey),
+            onItemClick = {
+                navBackStack.replaceAll { CatalogKey }
+            }), BottomBarItem(
+            id = accountId,
+            label = accountLabel,
+            icon = Icons.Default.Person,
+            route = AccountKey,
+            isSelected = navBackStack.contains(AccountKey),
+            onItemClick = { navBackStack.replaceAll({ AccountKey }) })
     )
+
+//    val topLevelNavigations = listOf(catalogId, accountId)
 
     Scaffold(snackbarHost = {
         SnackbarHost(hostState = snackbarHostState) { data ->
             CatsSnackbar(snackbarData = data)
         }
     }, bottomBar = {
-//        if (shouldShowBottomBar) {
-//            CatsBottomBar(items = bottomNavigationEntries, isSelected = { item ->
-//                currentDestination.hasRoute(item.route::class)
-//            }, onItemClick = { item ->
-//                navController.navigate(item.route) {
-//                    popUpTo(navController.graph.findStartDestination().id) {
-//                        saveState = true
-//                    }
-//                    launchSingleTop = true
-//                    restoreState = true
-//                }
-//            })
-//        }
+        if (navBackStack.last() == CatalogKey || navBackStack.last() == AccountKey) {
+            BottomNavigationBar(
+                availableRoutes = availableNavigations,
+            )
+        }
     }, content = { paddingValues ->
         CatsNavHost(
             modifier = Modifier.padding(paddingValues),
-//            navController = navController,
             snackbarHostState = snackbarHostState,
+            navBackStack = navBackStack
         )
     })
 }
+
+val catalogId = "catalogId"
+val catalogLabel = "Home"
+
+val accountId = "accountId"
+val accountLabel = "Account"
 
 @Composable
 fun HandleDeepLink(
@@ -133,10 +120,3 @@ fun HandleDeepLink(
         onConsumed()
     }
 }
-
-const val HomeLabel = "Home"
-const val HomeId = "home"
-const val AccountLabel = "Account"
-const val AccountId = "account"
-const val LoggedSessionLabel = "Private"
-const val LoggedSessionId = "private"

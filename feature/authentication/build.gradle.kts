@@ -71,6 +71,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
     debugImplementation(libs.androidx.compose.tooling)
+    implementation(libs.androidx.navigation3.runtime)
 
     //DataStore
     implementation(libs.androidx.datastore.core)

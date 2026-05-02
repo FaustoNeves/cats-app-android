@@ -15,39 +15,7 @@ import kotlinx.serialization.Serializable
 data object CatalogKey : NavKey
 
 @Composable
-fun catalogScreenRoute(
-    modifier: Modifier,
-    snackbarHostState: SnackbarHostState,
-    onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
-) {
-    CatalogRouteContent(
-        modifier = modifier,
-        snackbarHostState = snackbarHostState,
-        onBreedClick = { breedId: String, referenceImageId: String ->
-            onBreedClick(breedId, referenceImageId)
-        })
-}
-
-@Serializable
-data object CatalogRoute
-
-//fun NavGraphBuilder.catalogScreen(
-//    modifier: Modifier,
-//    snackbarHostState: SnackbarHostState,
-//    onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
-//) {
-//    composable<CatalogRoute>(content = {
-//        CatalogRouteContent(
-//            modifier = modifier,
-//            snackbarHostState = snackbarHostState,
-//            onBreedClick = { breedId: String, referenceImageId: String ->
-//                onBreedClick(breedId, referenceImageId)
-//            })
-//    })
-//}
-
-@Composable
-fun CatalogRouteContent(
+fun CatalogRoute(
     modifier: Modifier,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     catalogViewModel: CatalogViewModel = hiltViewModel(),

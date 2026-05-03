@@ -15,7 +15,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.authentication.route.AccountKey
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
-import com.fausto.cats.navigation.CatsNavHost
+import com.fausto.cats.navigation.MainNavHost
 import com.fausto.designsystem.components.BottomBarItem
 import com.fausto.designsystem.components.BottomNavigationBar
 import com.fausto.designsystem.components.CatsSnackbar
@@ -33,7 +33,7 @@ fun CatsMainContainer(
         )
     }
 
-    val availableNavigations = listOf(
+    val navigationBarAvailableDestinations = listOf(
         BottomBarItem(
             id = catalogId,
             label = catalogLabel,
@@ -48,10 +48,8 @@ fun CatsMainContainer(
             icon = Icons.Default.Person,
             route = AccountKey,
             isSelected = navBackStack.contains(AccountKey),
-            onItemClick = { navBackStack.replaceAll({ AccountKey }) })
+            onItemClick = { navBackStack.replaceAll { AccountKey } })
     )
-
-//    val topLevelNavigations = listOf(catalogId, accountId)
 
     Scaffold(snackbarHost = {
         SnackbarHost(hostState = snackbarHostState) { data ->
@@ -60,11 +58,11 @@ fun CatsMainContainer(
     }, bottomBar = {
         if (navBackStack.last() == CatalogKey || navBackStack.last() == AccountKey) {
             BottomNavigationBar(
-                availableRoutes = availableNavigations,
+                availableRoutes = navigationBarAvailableDestinations,
             )
         }
     }, content = { paddingValues ->
-        CatsNavHost(
+        MainNavHost(
             modifier = Modifier.padding(paddingValues),
             snackbarHostState = snackbarHostState,
             navBackStack = navBackStack

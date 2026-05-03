@@ -21,7 +21,7 @@ import com.fausto.ui.details.viewmodel.DetailsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CatsNavHost(
+fun MainNavHost(
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState,
     navBackStack: NavBackStack<NavKey>,
@@ -29,6 +29,7 @@ fun CatsNavHost(
     NavDisplay(
         modifier = modifier,
         backStack = navBackStack,
+        onBack = { navBackStack.removeLastOrNull() },
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()

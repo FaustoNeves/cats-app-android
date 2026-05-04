@@ -12,12 +12,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object RegisterRoute
 
-//fun NavGraphBuilder.registerScreen(modifier: Modifier, backButtonAction: () -> Unit) {
-//    composable<RegisterRoute>(content = {
-//        RegisterRouteContent(modifier = modifier, backButtonAction = backButtonAction)
-//    })
-//}
-
 @Composable
 fun RegisterRouteContent(
     modifier: Modifier,

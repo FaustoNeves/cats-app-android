@@ -39,16 +39,19 @@ fun CatsMainContainer(
             label = catalogLabel,
             icon = Icons.Default.Home,
             route = CatalogKey,
-            isSelected = navBackStack.contains(CatalogKey),
+            isSelected = navBackStack.last() == CatalogKey,
             onItemClick = {
-                navBackStack.replaceAll { CatalogKey }
+                if (!navBackStack.contains(CatalogKey)) navBackStack.add(CatalogKey)
+                else navBackStack.removeAll { navKey -> navKey != CatalogKey }
             }), BottomBarItem(
             id = accountId,
             label = accountLabel,
             icon = Icons.Default.Person,
             route = AccountKey,
-            isSelected = navBackStack.contains(AccountKey),
-            onItemClick = { navBackStack.replaceAll { AccountKey } })
+            isSelected = navBackStack.last() == AccountKey,
+            onItemClick = {
+                if (!navBackStack.contains(AccountKey)) navBackStack.add(AccountKey)
+            })
     )
 
     Scaffold(snackbarHost = {

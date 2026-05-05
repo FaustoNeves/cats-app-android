@@ -5,26 +5,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.ui.login.screen.LoginScreen
 import com.fausto.authentication.ui.login.viewmodel.LoginViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object LoginRoute
-
-//fun NavController.navigateToRegisterScreen() {
-//    navigate(route = RegisterRoute)
-//}
-//
-//fun NavGraphBuilder.loginScreen(modifier: Modifier, onRegister: () -> Unit) {
-//    composable<LoginRoute> {
-//        LoginContent(modifier, onRegister = onRegister)
-//    }
-//}
+data object LoginKey : NavKey
 
 @Composable
-fun LoginContent(
-    modifier: Modifier, loginViewModel: LoginViewModel = hiltViewModel(), onRegister: () -> Unit
+fun LoginRoute(
+    modifier: Modifier = Modifier,
+    loginViewModel: LoginViewModel = hiltViewModel(),
+    onRegister: () -> Unit,
+    backButtonAction: () -> Unit
 ) {
     val loginUIState by loginViewModel.loginUIState.collectAsStateWithLifecycle()
     LoginScreen(
@@ -39,6 +33,7 @@ fun LoginContent(
         updatePasswordInput = { loginViewModel.updatePasswordInput(it) },
         passwordVisible = loginUIState.isPasswordVisible,
         togglePasswordVisibility = { loginViewModel.togglePasswordVisibility() },
-        displayToken = { loginViewModel.getToken() }
+        displayToken = { loginViewModel.getToken() },
+        backButtonAction = { backButtonAction() }
     )
 }

@@ -13,6 +13,10 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.fausto.authentication.route.AccountKey
 import com.fausto.authentication.route.AccountRoute
+import com.fausto.authentication.route.LoginKey
+import com.fausto.authentication.route.LoginRoute
+import com.fausto.authentication.route.RegisterKey
+import com.fausto.authentication.route.RegisterRoute
 import com.fausto.route.CatalogKey
 import com.fausto.route.CatalogRoute
 import com.fausto.route.DetailsKey
@@ -37,7 +41,6 @@ fun MainNavHost(
         entryProvider = entryProvider {
             entry<CatalogKey> {
                 CatalogRoute(
-                    modifier = Modifier,
                     snackbarHostState = snackbarHostState,
                     onBreedClick = { breedId, referenceImageId ->
                         navBackStack.add(
@@ -52,7 +55,6 @@ fun MainNavHost(
                 val viewModel = hiltViewModel<DetailsViewModel, DetailsViewModel.Factory>(
                     creationCallback = { factory -> factory.create(detailsKey) })
                 DetailsRoute(
-                    modifier = Modifier,
                     breedDetailsViewModel = viewModel,
                     breedId = detailsKey.breedId,
                     referenceImageId = detailsKey.referenceImageId,
@@ -61,7 +63,28 @@ fun MainNavHost(
                     })
             }
             entry<AccountKey> {
-                AccountRoute()
+                AccountRoute(
+                    /** Redirecting test, remove this later
+                     * Suppose you are in a section that requires authentication to perform an action (favorite cats image, for example)
+                     * Then, you just pass the onLogin function and, after the account is created, user can be redirected and continue with its previous action
+                     * */
+                    onLogin = {
+                        navBackStack.add(LoginKey)
+                    })
+            }
+            entry<LoginKey> {
+                LoginRoute(
+                    onRegister = {
+                        navBackStack.add(RegisterKey)
+                    },
+                    backButtonAction = { navBackStack.removeLastOrNull() }
+                )
+            }
+            entry<RegisterKey> {
+                RegisterRoute(
+                    backButtonAction = {
+                        navBackStack.removeLastOrNull()
+                    })
             }
         },
     )

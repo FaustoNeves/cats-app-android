@@ -1,5 +1,6 @@
 package com.fausto.authentication.route
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -25,11 +26,19 @@ import javax.inject.Inject
 data object AccountKey : NavKey
 
 @Composable
-fun AccountRoute(viewModel: AccountViewModel = hiltViewModel()) {
+fun AccountRoute(
+    modifier: Modifier = Modifier,
+    viewModel: AccountViewModel = hiltViewModel(),
+    onLogin: () -> Unit
+) {
     val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
 
-    Column(modifier = Modifier.padding(12.dp)) {
-        if (!isLoggedIn) Text("To have access to this page, you need to be logged in")
+    Column(modifier = modifier.padding(12.dp)) {
+        if (!isLoggedIn) Text(
+            /** Redirecting test, remove this later*/
+            modifier = Modifier.clickable { onLogin() },
+            text = "To have access to this page, you need to be logged in"
+        )
         else Text("Welcome")
     }
 }

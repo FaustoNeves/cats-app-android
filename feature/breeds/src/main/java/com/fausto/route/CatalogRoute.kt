@@ -16,7 +16,7 @@ data object CatalogKey : NavKey
 
 @Composable
 fun CatalogRoute(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     catalogViewModel: CatalogViewModel = hiltViewModel(),
     snackbarHostState: SnackbarHostState,

@@ -2,6 +2,7 @@ package com.fausto.cats.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
@@ -17,7 +18,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        /**Works for fresh starts*/
+        deepLink = intent.data?.toString()
         setContent {
             CatsAppTheme {
                 CatsMainContainer(
@@ -26,6 +28,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**Works when the app is already running but not for fresh starts*/
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         deepLink = intent.data?.toString()

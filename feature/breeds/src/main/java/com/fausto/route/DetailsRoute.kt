@@ -14,7 +14,7 @@ data class DetailsKey(val breedId: String, val referenceImageId: String) : NavKe
 
 @Composable
 fun DetailsRoute(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     breedDetailsViewModel: DetailsViewModel,
     breedId: String,
     referenceImageId: String,

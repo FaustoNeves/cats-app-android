@@ -1,0 +1,8 @@
+package com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate
+
+data class ForgotPasswordUIState(
+    var isLoading: Boolean = false,
+    var emailUserInput: String = "",
+    var errorMessage: String? = null,
+    var successMessage: String? = null
+)

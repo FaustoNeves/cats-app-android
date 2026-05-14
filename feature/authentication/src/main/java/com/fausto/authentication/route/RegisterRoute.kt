@@ -35,8 +35,12 @@ fun RegisterRoute(
         updateEmailInput = { registerViewModel.updateEmailInput(it) },
         passwordInput = registerUIState.passwordInput,
         updatePasswordInput = { registerViewModel.updatePasswordInput(it) },
+        confirmPasswordInput = registerUIState.confirmPasswordInput,
+        updateConfirmPasswordInput = { registerViewModel.updateConfirmPasswordInput(it) },
         passwordVisible = registerUIState.isPasswordVisible,
+        confirmPasswordVisible = registerUIState.isConfirmPasswordVisible,
         togglePasswordVisibility = { registerViewModel.togglePasswordVisibility() },
+        toggleConfirmPasswordVisibility = { registerViewModel.toggleConfirmPasswordVisibility() },
         isLoading = registerUIState.isLoading,
         resendVerificationState = registerUIState.resendVerificationUIState,
         backButtonAction = { backButtonAction() })

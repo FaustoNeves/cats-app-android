@@ -13,6 +13,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.fausto.authentication.route.AccountKey
 import com.fausto.authentication.route.AccountRoute
+import com.fausto.authentication.route.ForgotPasswordKey
+import com.fausto.authentication.route.ForgotPasswordRoute
 import com.fausto.authentication.route.LoginKey
 import com.fausto.authentication.route.LoginRoute
 import com.fausto.authentication.route.RegisterKey
@@ -73,18 +75,20 @@ fun MainNavHost(
                     })
             }
             entry<LoginKey> {
-                LoginRoute(
-                    onRegister = {
-                        navBackStack.add(RegisterKey)
-                    },
-                    backButtonAction = { navBackStack.removeLastOrNull() }
-                )
+                LoginRoute(onRegister = {
+                    navBackStack.add(RegisterKey)
+                }, onForgotPassword = {
+                    navBackStack.add(ForgotPasswordKey)
+                }, backButtonAction = { navBackStack.removeLastOrNull() })
             }
             entry<RegisterKey> {
                 RegisterRoute(
                     backButtonAction = {
                         navBackStack.removeLastOrNull()
                     })
+            }
+            entry<ForgotPasswordKey> {
+                ForgotPasswordRoute(onBackAction = { navBackStack.removeLastOrNull() })
             }
         },
     )

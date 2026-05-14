@@ -30,14 +30,13 @@ fun LoginScreen(
     isLoading: Boolean,
     onLogin: () -> Unit,
     onRegister: () -> Unit,
+    onForgotPassword: () -> Unit,
     emailInput: String,
     updateEmailInput: (String) -> Unit,
     passwordInput: String,
     updatePasswordInput: (String) -> Unit,
     passwordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
-    /**Remove later*/
-    displayToken: () -> Unit,
     backButtonAction: () -> Unit,
 ) {
     LoadingOverlay(isLoading = isLoading, content = {
@@ -76,9 +75,10 @@ fun LoginScreen(
             Text(
                 modifier = Modifier.clickable { onRegister() }, text = "Don't have an account yet?"
             )
-            Button(onClick = { displayToken() }, content = {
-                Text("Display token")
-            })
+            Text(
+                modifier = Modifier.clickable { onForgotPassword() }, text = "Forgot your password?"
+            )
+            Spacer(modifier = Modifier.height(4.dp))
             if (uiState.errorMessage != null) Text(uiState.errorMessage)
             if (uiState.successMessage != null) Text(uiState.successMessage)
             if (uiState.isLoading) IndeterminateCircularIndicator()

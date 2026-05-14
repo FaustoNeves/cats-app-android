@@ -2,7 +2,6 @@ package com.fausto.cats.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
@@ -13,7 +12,14 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-
+    /** TODO LIST
+     * Refine all authentication screens (login, register, account)
+     * Create delete account endpoint
+     *
+     * Allow images to be favorited
+     * Add favorite section in navigation bar
+     * Only authenticated users can favorite
+     * */
     private var deepLink by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {

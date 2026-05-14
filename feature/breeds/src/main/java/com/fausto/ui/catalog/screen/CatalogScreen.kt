@@ -37,7 +37,7 @@ internal fun CatalogScreen(
     notifyEmptyResults: () -> Unit,
 ) {
     Column(
-        modifier = modifier
+        modifier = modifier.padding(start = 8.dp, end = 8.dp)
     ) {
         RegularOutlinedTextField(
             modifier = Modifier.padding(start = 8.dp, end = 8.dp),

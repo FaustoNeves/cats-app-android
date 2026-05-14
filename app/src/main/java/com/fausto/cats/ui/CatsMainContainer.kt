@@ -115,6 +115,7 @@ fun HandleDeepLink(
             }
 
             is DeepLink.ResetPassword -> snackbarHostState.showSnackbar("Choose a new password")
+            /**Opens screen to select and confirm new password*/
             null -> snackbarHostState.showSnackbar("Null")
 
         }

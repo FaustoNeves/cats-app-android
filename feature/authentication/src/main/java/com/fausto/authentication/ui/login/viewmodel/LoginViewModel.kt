@@ -2,6 +2,7 @@ package com.fausto.authentication.ui.login.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fausto.authentication.domain.usecase.ForgotPasswordUseCase
 import com.fausto.authentication.domain.usecase.LoginUseCase
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
 import com.fausto.common.result.ResultWrapper
@@ -13,7 +14,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase) : ViewModel() {
+class LoginViewModel @Inject constructor(
+    private val loginUseCase: LoginUseCase, private val forgotPasswordUseCase: ForgotPasswordUseCase
+) : ViewModel() {
 
     private val _loginUIState: MutableStateFlow<LoginUIState> = MutableStateFlow(LoginUIState())
     val loginUIState: StateFlow<LoginUIState> = _loginUIState
@@ -52,17 +55,6 @@ class LoginViewModel @Inject constructor(private val loginUseCase: LoginUseCase)
                             errorMessage = response.message
                         )
                     }
-                }
-            }
-        }
-    }
-
-    /**Method to validate token, remove later*/
-    fun getToken() {
-        viewModelScope.launch {
-            loginUseCase.displayAccessToken().collect { accessToken ->
-                _loginUIState.update {
-                    it.copy(successMessage = accessToken)
                 }
             }
         }

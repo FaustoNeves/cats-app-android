@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.fausto.texts.R
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
 import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
+import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
@@ -37,8 +38,12 @@ internal fun RegisterScreen(
     passwordInput: String,
     updateEmailInput: (String) -> Unit,
     updatePasswordInput: (String) -> Unit,
+    confirmPasswordInput: String,
+    updateConfirmPasswordInput: (String) -> Unit,
     passwordVisible: Boolean,
+    confirmPasswordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
+    toggleConfirmPasswordVisibility: () -> Unit,
     isLoading: Boolean,
     resendVerificationState: ResendVerificationUIState,
     onResendVerification: () -> Unit,
@@ -68,8 +73,12 @@ internal fun RegisterScreen(
                     updateEmailInput,
                     passwordInput,
                     updatePasswordInput,
+                    confirmPasswordInput,
+                    updateConfirmPasswordInput,
                     passwordVisible,
+                    confirmPasswordVisible,
                     togglePasswordVisibility,
+                    toggleConfirmPasswordVisibility,
                     isLoading
                 )
             }
@@ -90,8 +99,12 @@ private fun SetForms(
     updateEmailInput: (String) -> Unit,
     passwordInput: String,
     updatePasswordInput: (String) -> Unit,
+    confirmPasswordInput: String,
+    updateConfirmPasswordInput: (String) -> Unit,
     passwordVisible: Boolean,
+    confirmPasswordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
+    toggleConfirmPasswordVisibility: () -> Unit,
     isLoading: Boolean,
 ) {
     Column {
@@ -115,6 +128,19 @@ private fun SetForms(
             },
             isError = formState.hasError(PASSWORD_FIELD),
             errorMessage = formState.getErrorMessage(PASSWORD_FIELD)
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(stringResource(R.string.confirm_password_text_field_label))
+        PasswordOutlinedTextField(
+            userInput = confirmPasswordInput,
+            onValueChange = { updateConfirmPasswordInput(it) },
+            enabled = !isLoading,
+            passwordVisible = confirmPasswordVisible,
+            onPasswordVisibilityChange = {
+                toggleConfirmPasswordVisibility()
+            },
+            isError = formState.hasError(CONFIRM_PASSWORD_FIELD),
+            errorMessage = formState.getErrorMessage(CONFIRM_PASSWORD_FIELD)
         )
         Spacer(modifier = Modifier.height(18.dp))
         Button(onClick = {

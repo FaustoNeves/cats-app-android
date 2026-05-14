@@ -10,6 +10,7 @@ import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICA
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIStateError
 import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
+import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.constants.VALIDATION_ERROR
@@ -48,13 +49,22 @@ class RegisterViewModel @Inject constructor(
         _registerViewState.update { it.copy(passwordInput = input) }
     }
 
-    fun togglePasswordVisibility() {
-        _registerViewState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+    fun updateConfirmPasswordInput(input: String) {
+        clearFormError(CONFIRM_PASSWORD_FIELD)
+        _registerViewState.update { it.copy(confirmPasswordInput = input) }
     }
 
     private fun clearFormError(field: String) {
         _formState.update { FormState(it.formFieldErrors.filter { formFieldError -> formFieldError.key != field }) }
         _registerViewState.update { it.copy(error = null) }
+    }
+
+    fun togglePasswordVisibility() {
+        _registerViewState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+    }
+
+    fun toggleConfirmPasswordVisibility() {
+        _registerViewState.update { it.copy(isConfirmPasswordVisible = !it.isConfirmPasswordVisible) }
     }
 
     private fun startCooldown() {
@@ -91,13 +101,14 @@ class RegisterViewModel @Inject constructor(
     fun register() {
         val email = _registerViewState.value.emailInput
         val password = _registerViewState.value.passwordInput
+        val confirmPassword = _registerViewState.value.confirmPasswordInput
         _registerViewState.update {
             it.copy(
                 isLoading = true, successMessage = null, error = null
             )
         }
         viewModelScope.launch {
-            when (val response = registerUseCase.register(email, password)) {
+            when (val response = registerUseCase.register(email, password, confirmPassword)) {
                 is ResultWrapper.Success -> {
                     _registerViewState.update {
                         it.copy(

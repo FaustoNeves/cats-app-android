@@ -18,6 +18,7 @@ fun LoginRoute(
     modifier: Modifier = Modifier,
     loginViewModel: LoginViewModel = hiltViewModel(),
     onRegister: () -> Unit,
+    onForgotPassword: () -> Unit,
     backButtonAction: () -> Unit
 ) {
     val loginUIState by loginViewModel.loginUIState.collectAsStateWithLifecycle()
@@ -27,13 +28,12 @@ fun LoginRoute(
         isLoading = loginUIState.isLoading,
         onLogin = { loginViewModel.login() },
         onRegister = onRegister,
+        onForgotPassword = onForgotPassword,
         emailInput = loginUIState.emailInput,
         updateEmailInput = { loginViewModel.updateEmailInput(it) },
         passwordInput = loginUIState.passwordInput,
         updatePasswordInput = { loginViewModel.updatePasswordInput(it) },
         passwordVisible = loginUIState.isPasswordVisible,
         togglePasswordVisibility = { loginViewModel.togglePasswordVisibility() },
-        displayToken = { loginViewModel.getToken() },
-        backButtonAction = { backButtonAction() }
-    )
+        backButtonAction = { backButtonAction() })
 }

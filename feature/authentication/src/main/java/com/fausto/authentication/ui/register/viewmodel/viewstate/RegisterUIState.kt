@@ -7,7 +7,9 @@ data class RegisterUIState(
     val error: RegisterUIStateError? = null,
     val emailInput: String = "",
     val passwordInput: String = "",
+    val confirmPasswordInput: String = "",
     val isPasswordVisible: Boolean = false,
+    val isConfirmPasswordVisible: Boolean = false,
     val resendVerificationUIState: ResendVerificationUIState = ResendVerificationUIState(),
 )
 

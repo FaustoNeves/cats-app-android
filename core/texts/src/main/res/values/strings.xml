@@ -13,6 +13,7 @@
     <!-- Authentication -->
     <string name="email_text_field_label">Email</string>
     <string name="password_text_field_label">Password</string>
+    <string name="confirm_password_text_field_label">Confirm your password</string>
     <string name="register_confirm_button">Register</string>
 
     <!-- TextField component -->

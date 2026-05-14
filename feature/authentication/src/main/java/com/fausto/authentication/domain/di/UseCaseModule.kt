@@ -8,9 +8,8 @@ import com.fausto.authentication.domain.usecase.RegisterUseCase
 import com.fausto.authentication.domain.usecase.RegisterUseCaseImpl
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCaseImpl
-import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
-import com.fausto.authentication.domain.usecase.ResetPasswordUseCaseImpl
-import com.fausto.persistence.repository.TokenRepository
+import com.fausto.authentication.domain.usecase.UpdateCredentialsUseCase
+import com.fausto.authentication.domain.usecase.UpdateCredentialsUseCaseImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -18,20 +17,20 @@ import dagger.hilt.android.components.ViewModelComponent
 
 @Module
 @InstallIn(ViewModelComponent::class)
-abstract class UseCaseModule {
+interface UseCaseModule {
 
     @Binds
-    abstract fun bindsForgotPasswordUseCase(forgotPasswordUseCaseImpl: ForgotPasswordUseCaseImpl): ForgotPasswordUseCase
+    fun bindsForgotPasswordUseCase(forgotPasswordUseCaseImpl: ForgotPasswordUseCaseImpl): ForgotPasswordUseCase
 
     @Binds
-    abstract fun bindsLoginUseCase(loginUseCaseImpl: LoginUseCaseImpl): LoginUseCase
+    fun bindsLoginUseCase(loginUseCaseImpl: LoginUseCaseImpl): LoginUseCase
 
     @Binds
-    abstract fun bindsRegisterUseCase(registerUseCaseImpl: RegisterUseCaseImpl): RegisterUseCase
+    fun bindsRegisterUseCase(registerUseCaseImpl: RegisterUseCaseImpl): RegisterUseCase
 
     @Binds
-    abstract fun bindsResendVerificationUseCase(resendVerificationUseCaseImpl: ResendVerificationUseCaseImpl): ResendVerificationUseCase
+    fun bindsResendVerificationUseCase(resendVerificationUseCaseImpl: ResendVerificationUseCaseImpl): ResendVerificationUseCase
 
     @Binds
-    abstract fun bindsResetPasswordUseCase(resetPasswordUseCaseImpl: ResetPasswordUseCaseImpl): ResetPasswordUseCase
+    fun bindsUpdateCredentialsUseCase(updateCredentialsUseCaseImpl: UpdateCredentialsUseCaseImpl): UpdateCredentialsUseCase
 }

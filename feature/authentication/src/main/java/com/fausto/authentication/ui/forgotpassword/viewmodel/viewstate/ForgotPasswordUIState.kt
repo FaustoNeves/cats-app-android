@@ -4,5 +4,8 @@ data class ForgotPasswordUIState(
     var isLoading: Boolean = false,
     var emailUserInput: String = "",
     var errorMessage: String? = null,
-    var successMessage: String? = null
+    var successMessage: String? = null,
+    var cooldownLimit: Int = 5,
+    var cooldownReset: Int = 0,
+    var isSendPasswordResetEmailAvailable: Boolean = true,
 )

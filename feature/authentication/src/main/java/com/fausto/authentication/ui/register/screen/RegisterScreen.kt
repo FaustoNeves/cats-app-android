@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
@@ -14,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.fausto.texts.R
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
@@ -115,6 +117,7 @@ private fun SetForms(
             enabled = !isLoading,
             isError = formState.hasError(EMAIL_FIELD),
             errorMessage = formState.getErrorMessage(EMAIL_FIELD),
+            isEmailField = true,
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(stringResource(R.string.password_text_field_label))

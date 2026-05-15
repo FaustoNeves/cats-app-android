@@ -6,6 +6,7 @@ import com.fausto.authentication.domain.usecase.ForgotPasswordUseCase
 import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPasswordUIState
 import com.fausto.common.result.ResultWrapper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -24,6 +25,22 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
         }
     }
 
+    fun startCooldown() {
+        viewModelScope.launch {
+            var cooldown = _uiState.value.cooldownLimit
+            while (cooldown >= _uiState.value.cooldownReset) {
+                _uiState.update {
+                    it.copy(
+                        cooldownLimit = cooldown,
+                        isSendPasswordResetEmailAvailable = cooldown == _uiState.value.cooldownReset
+                    )
+                }
+                delay(1000)
+                cooldown--
+            }
+        }
+    }
+
     fun sendPasswordEmailVerification() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
@@ -36,11 +53,12 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
                 is ResultWrapper.Success -> {
                     _uiState.update {
                         it.copy(
-                            isLoading = true,
+                            isLoading = false,
                             errorMessage = null,
                             successMessage = response.data.message
                         )
                     }
+                    startCooldown()
                 }
             }
         }

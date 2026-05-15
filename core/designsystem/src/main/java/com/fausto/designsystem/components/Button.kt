@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 fun CooldownButton(
     enabled: Boolean,
     onClick: () -> Unit,
-    content: @Composable() (RowScope.() -> Unit),
+    content: @Composable (RowScope.() -> Unit),
 ) {
     Button(modifier = Modifier, enabled = enabled, onClick = {
         onClick()

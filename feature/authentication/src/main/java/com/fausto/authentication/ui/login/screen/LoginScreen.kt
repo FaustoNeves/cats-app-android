@@ -57,7 +57,9 @@ fun LoginScreen(
             RegularOutlinedTextField(
                 modifier = Modifier,
                 userInput = emailInput,
-                onValueChange = { updateEmailInput(it) })
+                onValueChange = { updateEmailInput(it) },
+                isEmailField = true,
+            )
             Spacer(modifier = Modifier.height(8.dp))
             PasswordOutlinedTextField(
                 modifier = Modifier,

@@ -16,23 +16,23 @@ import javax.inject.Inject
 @HiltViewModel
 class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseCase: ForgotPasswordUseCase) :
     ViewModel() {
-    private val _uiState = MutableStateFlow(ForgotPasswordUIState())
-    val uiState: StateFlow<ForgotPasswordUIState> = _uiState
+    private val _forgotPasswordUIState = MutableStateFlow(ForgotPasswordUIState())
+    val forgotPasswordUIState: StateFlow<ForgotPasswordUIState> = _forgotPasswordUIState
 
     fun updateUserEmailInput(input: String) {
-        _uiState.update {
+        _forgotPasswordUIState.update {
             it.copy(emailUserInput = input)
         }
     }
 
     fun startCooldown() {
         viewModelScope.launch {
-            var cooldown = _uiState.value.cooldownLimit
-            while (cooldown >= _uiState.value.cooldownReset) {
-                _uiState.update {
+            var cooldown = _forgotPasswordUIState.value.cooldownLimit
+            while (cooldown >= _forgotPasswordUIState.value.cooldownReset) {
+                _forgotPasswordUIState.update {
                     it.copy(
-                        cooldownLimit = cooldown,
-                        isSendPasswordResetEmailAvailable = cooldown == _uiState.value.cooldownReset
+                        currentCooldown = cooldown,
+                        isSendPasswordResetEmailEnabled = cooldown == _forgotPasswordUIState.value.cooldownReset
                     )
                 }
                 delay(1000)
@@ -43,15 +43,19 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
 
     fun sendPasswordEmailVerification() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
+            _forgotPasswordUIState.update { it.copy(isLoading = true) }
             when (val response =
-                forgotPasswordUseCase.forgotPassword(_uiState.value.emailUserInput)) {
+                forgotPasswordUseCase.forgotPassword(_forgotPasswordUIState.value.emailUserInput)) {
                 is ResultWrapper.Error -> {
-                    _uiState.update { it.copy(isLoading = false, errorMessage = response.message) }
+                    _forgotPasswordUIState.update {
+                        it.copy(
+                            isLoading = false, errorMessage = response.message
+                        )
+                    }
                 }
 
                 is ResultWrapper.Success -> {
-                    _uiState.update {
+                    _forgotPasswordUIState.update {
                         it.copy(
                             isLoading = false,
                             errorMessage = null,

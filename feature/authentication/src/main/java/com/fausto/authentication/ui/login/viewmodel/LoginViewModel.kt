@@ -2,7 +2,6 @@ package com.fausto.authentication.ui.login.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fausto.authentication.domain.usecase.ForgotPasswordUseCase
 import com.fausto.authentication.domain.usecase.LoginUseCase
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
 import com.fausto.common.result.ResultWrapper
@@ -15,7 +14,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val loginUseCase: LoginUseCase, private val forgotPasswordUseCase: ForgotPasswordUseCase
+    private val loginUseCase: LoginUseCase
 ) : ViewModel() {
 
     private val _loginUIState: MutableStateFlow<LoginUIState> = MutableStateFlow(LoginUIState())

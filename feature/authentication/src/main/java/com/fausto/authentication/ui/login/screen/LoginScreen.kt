@@ -39,11 +39,9 @@ fun LoginScreen(
     togglePasswordVisibility: () -> Unit,
     backButtonAction: () -> Unit,
 ) {
-    LoadingOverlay(isLoading = isLoading, content = {
+    LoadingOverlay(isContentEnabled = isLoading, content = {
         Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(12.dp)
+            modifier = modifier.padding(8.dp)
         ) {
             IconButton(onClick = {
                 backButtonAction()

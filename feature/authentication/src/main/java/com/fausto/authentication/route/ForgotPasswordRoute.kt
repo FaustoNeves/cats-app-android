@@ -13,17 +13,16 @@ data object ForgotPasswordKey : NavKey
 
 @Composable
 fun ForgotPasswordRoute(
-    viewModel: ForgotPasswordViewModel = hiltViewModel(), onBackAction: () -> Unit
+    modifier: Modifier = Modifier,
+    viewModel: ForgotPasswordViewModel = hiltViewModel(),
+    onBackAction: () -> Unit
 ) {
-    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val forgotPasswordUIState by viewModel.forgotPasswordUIState.collectAsStateWithLifecycle()
     ForgotPasswordScreen(
-        modifier = Modifier,
-        state = state,
-        isLoading = state.isLoading,
-        emailUserInput = state.emailUserInput,
+        modifier = modifier,
+        uiState = forgotPasswordUIState,
         onUpdateEmailUserInput = { viewModel.updateUserEmailInput(it) },
         onSendPasswordResetEmail = { viewModel.sendPasswordEmailVerification() },
         onBackAction = { onBackAction() },
-        isSendPasswordResetEmailAvailable = state.isSendPasswordResetEmailAvailable,
     )
 }

@@ -19,6 +19,8 @@ class MainActivity : ComponentActivity() {
      * Allow images to be favorited
      * Add favorite section in navigation bar
      * Only authenticated users can favorite
+     *
+     * Add fixed time for forgot password endpoint
      * */
     private var deepLink by mutableStateOf<String?>(null)
 

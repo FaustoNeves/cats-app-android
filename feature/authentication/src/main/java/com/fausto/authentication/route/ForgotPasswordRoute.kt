@@ -8,7 +8,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.ui.forgotpassword.screen.ForgotPasswordScreen
 import com.fausto.authentication.ui.forgotpassword.viewmodel.ForgotPasswordViewModel
+import kotlinx.serialization.Serializable
 
+@Serializable
 data object ForgotPasswordKey : NavKey
 
 @Composable

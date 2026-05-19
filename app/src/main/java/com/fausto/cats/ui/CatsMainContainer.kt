@@ -9,11 +9,9 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.authentication.route.AccountKey
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
@@ -91,13 +89,14 @@ fun HandleDeepLink(
 //    "catsapp:auth/verification-expired"
 //    "catsapp://auth/verification-invalid"
 //    "catsapp://auth/verification-error"
+//    "catsapp://auth/reset-password?token=abc123"
     LaunchedEffect(parsedDeepLink) {
         when (parsedDeepLink) {
             is DeepLink.VerificationSuccess -> {
                 /**
                  * Save access token
                  * */
-                snackbarHostState.showSnackbar("Email verified!")
+                snackbarHostState.showSnackbar("Email verified! ${parsedDeepLink.token}")
             }
 
             DeepLink.VerificationExpired -> {
@@ -121,7 +120,7 @@ fun HandleDeepLink(
                 snackbarHostState.showSnackbar("Something went wrong")
             }
 
-            is DeepLink.ResetPassword -> snackbarHostState.showSnackbar("Choose a new password")
+            is DeepLink.ResetPassword -> snackbarHostState.showSnackbar(parsedDeepLink.token)
             /**Opens screen to select and confirm new password*/
             null -> snackbarHostState.showSnackbar("Null")
 

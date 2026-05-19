@@ -1,5 +1,8 @@
 package com.fausto.cats.deeplink
 
+import android.net.Uri
+import androidx.core.net.toUri
+
 object DeepLinkParser {
     fun parse(uri: String?): DeepLink? {
         if (uri == null) return null
@@ -16,7 +19,7 @@ object DeepLinkParser {
 
             uri == "${appScheme}://${authContext}/verification-error" -> DeepLink.VerificationError
 
-            uri.startsWith("${appScheme}://${authContext}reset-password") -> {
+            uri.startsWith("${appScheme}://${authContext}/reset-password") -> {
                 val token = extractTokenFromUri(uri)
                 token?.let { DeepLink.ResetPassword(token) }
             }
@@ -26,8 +29,7 @@ object DeepLinkParser {
     }
 
     fun extractTokenFromUri(uri: String): String? {
-        val token = uri.substringAfter(delimiter = "token", missingDelimiterValue = "")
-        return token.ifEmpty { null }
+        return uri.toUri().getQueryParameter("token")
     }
 }
 

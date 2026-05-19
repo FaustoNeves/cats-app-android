@@ -84,4 +84,5 @@ dependencies {
     implementation(project(":core:texts"))
     implementation(project(":core:common"))
     implementation(project(":core:persistence"))
+    implementation(project(":core:deeplink"))
 }

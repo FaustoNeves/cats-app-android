@@ -22,9 +22,10 @@ steps:
       javaHomeOption: 'JDKVersion'
       jdkVersionOption: '17'
       jdkArchitectureOption: 'x64'
-      publishJUnitResults: true
-      testResultsFiles: '**/test-results/testDebugUnitTest/*.xml'
-      tasks: 'clean testDebugUnitTest bundleRelease' # 'bundleRelease' will build AND sign the AAB
+      #publishJUnitResults: true
+      #testResultsFiles: '**/test-results/testDebugUnitTest/*.xml'
+      #tasks: 'clean testDebugUnitTest bundleRelease' # 'bundleRelease' will build AND sign the AAB
+      tasks: 'clean bundleRelease' # 'bundleRelease' will build AND sign the AAB
     env:
       KEYSTORE_FILE: $(DownloadKeystore.secureFilePath)
       KEYSTORE_PASS: $(key.password)

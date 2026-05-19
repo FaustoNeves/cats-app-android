@@ -13,26 +13,26 @@ android {
     namespace = "com.fausto.cats"
     compileSdk = 36
 
-    buildFeatures {
-        buildConfig = true
-    }
-
     defaultConfig {
         applicationId = "com.fausto.cats"
         minSdk = 24
         targetSdk = 36
-        versionCode = 14
-        versionName = "1.4"
+        versionCode = 13
+        versionName = "10.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
         create("release") {
-            val storeFile = project.findProperty("RELEASE_STORE_FILE") as? String ?: System.getenv("KEYSTORE_FILE")
-            val storePassword = project.findProperty("RELEASE_STORE_PASSWORD") as? String ?: System.getenv("KEYSTORE_PASS")
-            val keyAlias = project.findProperty("RELEASE_KEY_ALIAS") as? String ?: System.getenv("ALIAS")
-            val keyPassword = project.findProperty("RELEASE_KEY_PASSWORD") as? String ?: System.getenv("KEY_PASS")
+            val storeFile = project.findProperty("RELEASE_STORE_FILE") as? String
+                ?: System.getenv("KEYSTORE_FILE")
+            val storePassword = project.findProperty("RELEASE_STORE_PASSWORD") as? String
+                ?: System.getenv("KEYSTORE_PASS")
+            val keyAlias =
+                project.findProperty("RELEASE_KEY_ALIAS") as? String ?: System.getenv("ALIAS")
+            val keyPassword =
+                project.findProperty("RELEASE_KEY_PASSWORD") as? String ?: System.getenv("KEY_PASS")
 
             if (storeFile != null) {
                 this.storeFile = file(storeFile)
@@ -57,16 +57,8 @@ android {
             signingConfig = signingConfigs.getByName("release")
             resValue("string", "app_name", "Cats")
         }
-
-        create("qa") {
-            initWith(getByName("debug"))
-            resValue("string", "app_name", "Cats QA")
-            /**
-             * If someone requests qa and qa can't be found, calls debug instead
-             * */
-            matchingFallbacks += listOf("debug")
-        }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -77,24 +69,24 @@ android {
         }
     }
     buildFeatures {
-        viewBinding = true
         compose = true
     }
 }
 
 dependencies {
-
     implementation(libs.androidx.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.navigation:navigation-fragment-ktx:2.8.1")
     implementation("androidx.navigation:navigation-ui-ktx:2.8.1")
     implementation(libs.dagger.hilt)
     kapt(libs.dagger.hilt.compiler)
     implementation(platform("com.google.firebase:firebase-bom:32.8.0"))
     implementation("com.google.firebase:firebase-analytics-ktx")
     implementation(libs.kotlinx.serialization.json)
+
+    //Hilt
+    implementation(libs.dagger.hilt)
+    kapt(libs.dagger.hilt.compiler)
 
     //Compose
     val composeBom = platform(libs.compose.bom)
@@ -107,14 +99,17 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.navigation.compose)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.navigation3.viewmodel)
+    implementation(libs.androidx.hilt.viewmodel.compose)
+    implementation(libs.androidx.compose.material3.icons.extended)
     debugImplementation(libs.androidx.compose.tooling)
 
+
     implementation(project(":feature:breeds"))
-    implementation(project(":feature:breeddetails"))
-    implementation(project(":core:model"))
-    implementation(project(":core:data"))
-    implementation(project(":core:domain"))
+    implementation(project(":feature:authentication"))
+    implementation(project(":core:network"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:texts"))
 }

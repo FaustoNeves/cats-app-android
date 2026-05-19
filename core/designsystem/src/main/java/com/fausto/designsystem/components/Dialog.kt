@@ -1,25 +1,25 @@
 package com.fausto.designsystem.components
 
 import android.content.res.Configuration
+import android.util.Log
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.fausto.designsystem.R
 import com.fausto.designsystem.theme.CatsAppTheme
 import java.util.UUID
+import com.fausto.texts.R as textModule
 
 /**
  * @param onDismissRequest called when the user tries to dismiss the Dialog by clicking outside or
@@ -47,52 +47,48 @@ fun ErrorDialog(
     errorMessage: String,
     buttonText: String? = null,
 ) {
-    val errorKey = UUID.randomUUID().toString()
+    val errorKey = UUID.randomUUID().mostSignificantBits
     key(errorKey) {
-    var openAlertDialog by remember { mutableStateOf(true) }
-    if (openAlertDialog) AlertDialog(
-        modifier = modifier,
-        text = {
-            Text(
-                text = errorMessage
-            )
-        },
-        onDismissRequest = {
-            onDismissRequest?.invoke()
-            openAlertDialog = false
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                confirmButtonAction?.invoke()
-                openAlertDialog = false
-            }, content = {
+        AlertDialog(
+            modifier = modifier.padding(top = 12.dp, bottom = 12.dp),
+            text = {
                 Text(
-                    text = buttonText ?: stringResource(R.string.try_again_button)
+                    text = errorMessage
                 )
-            })
-        },
-        dismissButton = {
-            dismissButtonAction?.let { dismissAction ->
+            },
+            onDismissRequest = {
+                onDismissRequest?.invoke()
+            },
+            confirmButton = {
                 TextButton(onClick = {
-                    dismissAction.invoke()
-                    openAlertDialog = false
+                    confirmButtonAction?.invoke()
                 }, content = {
-                    Text(text = stringResource(R.string.dismiss_button))
+                    Text(
+                        text = buttonText ?: stringResource(textModule.string.try_again_button)
+                    )
                 })
+            },
+            dismissButton = {
+                dismissButtonAction?.let { dismissAction ->
+                    TextButton(onClick = {
+                        dismissAction.invoke()
+                    }, content = {
+                        Text(text = stringResource(textModule.string.dismiss_button))
+                    })
                 }
-        },
-        icon = {
-            Icon(
-                painter = painterResource(R.drawable.baseline_error_24),
-                contentDescription = contentDescriptionIcon,
-                tint = MaterialTheme.colorScheme.error
-            )
-        },
-        title = {
-            Text(text = title ?: stringResource(R.string.error_dialog_title))
-        },
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
-    )
+            },
+            icon = {
+                Icon(
+                    painter = painterResource(R.drawable.baseline_error_24),
+                    contentDescription = contentDescriptionIcon,
+                    tint = MaterialTheme.colorScheme.error
+                )
+            },
+            title = {
+                Text(text = title ?: stringResource(textModule.string.error_dialog_title))
+            },
+            properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+        )
     }
 }
 
@@ -102,7 +98,9 @@ fun ErrorDialog(
 fun ErrorScreenPreview() {
     CatsAppTheme {
         ErrorDialog(
-            onDismissRequest = {}, confirmButtonAction = {}, dismissButtonAction = {},
+            onDismissRequest = {},
+            confirmButtonAction = {},
+            dismissButtonAction = {},
             title = "Error title",
             errorMessage = "Failed to retrieve cats",
             buttonText = "Try again"

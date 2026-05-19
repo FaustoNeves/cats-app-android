@@ -34,7 +34,6 @@ android {
         }
     }
     buildFeatures {
-        viewBinding = true
         compose = true
     }
 }
@@ -47,23 +46,22 @@ dependencies {
 
     //Compose, Material
     val composeBom = platform(libs.compose.bom)
+    implementation(composeBom)
+    androidTestImplementation(composeBom)
     implementation(libs.androidx.foundation.android)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.runtime.livedata)
-    implementation(composeBom)
-    androidTestImplementation(composeBom)
     implementation(libs.androidx.compose.tooling.preview)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.activity.compose)
     debugImplementation(libs.androidx.compose.tooling)
+    implementation(libs.androidx.compose.material3.icons.extended)
     implementation(libs.material)
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
-    
-    implementation("com.squareup.picasso:picasso:2.8")
-    val lottieVersion = "6.6.2"
-    implementation("com.airbnb.android:lottie:$lottieVersion")
+
     implementation(project(":core:texts"))
-    implementation(project(":core:model"))
 }

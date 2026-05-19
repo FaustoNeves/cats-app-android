@@ -4,19 +4,18 @@ espresso-core = "3.6.1"
 kotlin-version = "2.2.0"
 ktx = "1.13.1"
 appcompat = "1.7.0"
-compose-bom = "2024.11.00"
+compose-bom = "2026.03.01"
 dagger-hilt-version = "2.57"
 ksp-version = "1.9.22-1.0.17"
-material-version = "1.12.0"
+material-version = "1.13.0"
 google-services-version = "4.4.1"
 foundation-android-version = "1.7.6"
 lifecycle-viewmodel-compose = "2.6.1"
 androidx-activity = "1.9.3"
-compose-navigation = "2.8.0-alpha08"
 serialization = "1.7.3"
 serialization-converter = "1.0.0"
 parcelize = "2.2.0"
-navigation-compose = "1.2.0"
+navigation-compose = "1.3.0"
 coil-version = "3.3.0"
 retrofit-version = "3.0.0"
 okhttp-version = "5.1.0"
@@ -24,6 +23,11 @@ junit-version = "4.13.2"
 coroutines-test-version = "1.9.0"
 mockk-version = "1.13.10"
 assertj-version = "3.25.1"
+junit = "1.3.0"
+datastore = "1.2.1"
+navigation3 = "1.1.1"
+lifecycle-viewmodel-nav3 = "1.0.0-alpha02"
+nav3-material = "1.0.0-SNAPSHOT"
 
 [libraries]
 #Android, Kotlin
@@ -37,13 +41,13 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidx-activity" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material3-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 androidx-compose-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundation-android-version" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout" }
 androidx-compose-runtime-livedata = { group = "androidx.compose.runtime", name = "runtime-livedata", version.ref = "foundation-android-version" }
-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "compose-navigation" }
-androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "navigation-compose" }
+androidx-hilt-viewmodel-compose = { group = "androidx.hilt", name = "hilt-lifecycle-viewmodel-compose", version.ref = "navigation-compose" }
 
 #Retrofit, OkHttp
 squareup-retrofit2 = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit-version" }
@@ -55,15 +59,27 @@ dagger-hilt = { group = "com.google.dagger", name = "hilt-android", version.ref 
 dagger-hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "dagger-hilt-version" }
 material = { module = "com.google.android.material:material", version.ref = "material-version" }
 
+#DataStore
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+androidx-datastore-preferences-core = { group = "androidx.datastore", name = "datastore-preferences-core", version.ref = "datastore" }
+androidx-datastore-core = { group = "androidx.datastore", name = "datastore-core", version.ref = "datastore" }
+
 #Coil
-coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil-version"}
-coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil-version"}
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil-version" }
+coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil-version" }
+
+#Nav3
+androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation3" }
+androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "navigation3" }
+androidx-navigation3-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "lifecycle-viewmodel-nav3" }
+androidx-navigation3-adaptive = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation3", version.ref = "nav3-material" }
 
 #Tests
 junit = { group = "junit", name = "junit", version.ref = "junit-version" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines-test-version" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk-version" }
 assertj = { group = "org.assertj", name = "assertj-core", version.ref = "assertj-version" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-library = { id = "com.android.library", version.ref = "android-version" }

@@ -5,6 +5,7 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -15,11 +16,11 @@ dependencyResolutionManagement {
 
 rootProject.name = "Cats"
 include(":app")
-include(":core:model")
-include(":core:data")
-include(":core:domain")
-include(":feature:breeds")
+include(":core:network")
 include(":core:designsystem")
-include(":feature:breeddetails")
+include(":feature:breeds")
 include(":core:tracking")
 include(":core:texts")
+include(":core:common")
+include(":feature:authentication")
+include(":core:persistence")

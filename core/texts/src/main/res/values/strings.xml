@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- App -->
-    <!--<string name="app_name">Cats</string> -->
-
-    <!-- Breeds-->
+    <!-- Catalog -->
     <string name="breeds_fragment_label">Cat Breeds</string>
     <string name="search_breed">Breed search</string>
     <string name="no_breeds_found">No breeds found</string>
 
-    <!-- Breed Detail -->
+    <!-- Detail -->
     <string name="breed_detail_fragment_label">Breed Detail</string>
     <string name="info_tab_title">Details</string>
     <string name="gallery_tab_title">Gallery</string>
 
+    <!-- Authentication -->
+    <string name="email_text_field_label">Email</string>
+    <string name="password_text_field_label">Password</string>
+    <string name="confirm_password_text_field_label">Confirm your password</string>
+    <string name="register_confirm_button">Register</string>
+
     <!-- TextField component -->
     <string name="text_field_component_label">search breed</string>
+    <string name="text_field_component_content_description_show_password">Show password</string>
+    <string name="text_field_component_content_description_hide_password">Hide password</string>
 
     <!-- Card component -->
     <string name="weight">Weight:</string>
@@ -24,4 +29,18 @@
     <string name="weight_imperial">%s lbs</string>
     <string name="lifespan">Lifespan: %s years</string>
     <string name="description">Description: %s</string>
+
+    <!-- Dialog component -->
+    <string name="try_again_button">Try Again</string>
+    <string name="dismiss_button">Dismiss</string>
+    <string name="error_dialog_title">Something went wrong</string>
+
+    <!-- Network -->
+    <string name="no_internet_connection">You\'re offline. Check your connection.</string>
+    <string name="server_error">Server error. Try again.</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="empty_response">Response body is null</string>
+
+    <!-- Back button arrow -->
+    <string name="back_button_content_description">Clicking in this button takes you to the previous screen</string>
 </resources>

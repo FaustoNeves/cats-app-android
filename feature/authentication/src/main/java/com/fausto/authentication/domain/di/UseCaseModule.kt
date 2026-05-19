@@ -8,6 +8,8 @@ import com.fausto.authentication.domain.usecase.RegisterUseCase
 import com.fausto.authentication.domain.usecase.RegisterUseCaseImpl
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCaseImpl
+import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
+import com.fausto.authentication.domain.usecase.ResetPasswordUseCaseImpl
 import com.fausto.authentication.domain.usecase.UpdateCredentialsUseCase
 import com.fausto.authentication.domain.usecase.UpdateCredentialsUseCaseImpl
 import dagger.Binds
@@ -20,16 +22,19 @@ import dagger.hilt.android.components.ViewModelComponent
 interface UseCaseModule {
 
     @Binds
-    fun bindsForgotPasswordUseCase(forgotPasswordUseCaseImpl: ForgotPasswordUseCaseImpl): ForgotPasswordUseCase
+    fun bindsRegisterUseCase(registerUseCaseImpl: RegisterUseCaseImpl): RegisterUseCase
 
     @Binds
     fun bindsLoginUseCase(loginUseCaseImpl: LoginUseCaseImpl): LoginUseCase
 
     @Binds
-    fun bindsRegisterUseCase(registerUseCaseImpl: RegisterUseCaseImpl): RegisterUseCase
+    fun bindsResendVerificationUseCase(resendVerificationUseCaseImpl: ResendVerificationUseCaseImpl): ResendVerificationUseCase
 
     @Binds
-    fun bindsResendVerificationUseCase(resendVerificationUseCaseImpl: ResendVerificationUseCaseImpl): ResendVerificationUseCase
+    fun bindsForgotPasswordUseCase(forgotPasswordUseCaseImpl: ForgotPasswordUseCaseImpl): ForgotPasswordUseCase
+
+    @Binds
+    fun bindsResetPasswordUseCase(resetPasswordUseCaseImpl: ResetPasswordUseCaseImpl): ResetPasswordUseCase
 
     @Binds
     fun bindsUpdateCredentialsUseCase(updateCredentialsUseCaseImpl: UpdateCredentialsUseCaseImpl): UpdateCredentialsUseCase

@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.authentication.route.AccountKey
 import com.fausto.cats.deeplink.DeepLink
@@ -23,10 +25,11 @@ import com.fausto.route.CatalogKey
 
 @Composable
 fun CatsMainContainer(
-    deepLink: String?, onDeepLinkConsumed: () -> Unit
+    deepLink: String?,
+    onDeepLinkConsumed: () -> Unit,
+    navBackStack: NavBackStack<NavKey>,
+    snackbarHostState: SnackbarHostState
 ) {
-    val navBackStack = rememberNavBackStack(CatalogKey)
-    val snackbarHostState = remember { SnackbarHostState() }
     deepLink?.let {
         HandleDeepLink(
             it, snackbarHostState, onConsumed = onDeepLinkConsumed
@@ -84,6 +87,10 @@ fun HandleDeepLink(
     deepLink: String, snackbarHostState: SnackbarHostState, onConsumed: () -> Unit
 ) {
     val parsedDeepLink = DeepLinkParser.parse(deepLink)
+//    "catsapp://auth/verification-success/token=$token"
+//    "catsapp:auth/verification-expired"
+//    "catsapp://auth/verification-invalid"
+//    "catsapp://auth/verification-error"
     LaunchedEffect(parsedDeepLink) {
         when (parsedDeepLink) {
             is DeepLink.VerificationSuccess -> {

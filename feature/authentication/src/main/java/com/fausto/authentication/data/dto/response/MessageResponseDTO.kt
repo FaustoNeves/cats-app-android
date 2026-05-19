@@ -3,4 +3,4 @@ package com.fausto.authentication.data.dto.response
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class VerificationResponseDTO(val message: String)
+data class MessageResponseDTO(val message: String)

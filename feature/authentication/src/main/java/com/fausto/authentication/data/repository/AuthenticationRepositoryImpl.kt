@@ -1,12 +1,13 @@
 package com.fausto.authentication.data.repository
 
+import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.mapper.toModel
 import com.fausto.authentication.data.service.AuthenticationService
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.UpdateCredentialsModel
-import com.fausto.authentication.domain.model.VerificationModel
+import com.fausto.authentication.domain.model.MessageModel
 import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import com.fausto.network.cats.apihelper.requireBody
@@ -17,7 +18,7 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
     AuthenticationRepository {
     override suspend fun register(
         email: String, password: String, confirmPassword: String
-    ): ResultWrapper<VerificationModel> {
+    ): ResultWrapper<MessageModel> {
         return safeApiCall(apiCall = {
             authenticationService.register(
                 UserRequestDTO(
@@ -35,18 +36,31 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
         })
     }
 
-    override suspend fun resendVerification(email: String): ResultWrapper<VerificationModel> {
+    override suspend fun resendVerification(email: String): ResultWrapper<MessageModel> {
         return safeApiCall(apiCall = {
             authenticationService.resendVerification(UserRequestDTO(email = email)).requireBody()
                 .toModel()
         })
     }
 
-    override suspend fun forgotPassword(email: String): ResultWrapper<VerificationModel> {
+    override suspend fun forgotPassword(email: String): ResultWrapper<MessageModel> {
         return safeApiCall(apiCall = {
             authenticationService.forgotPassword(UserRequestDTO(email = email)).requireBody()
                 .toModel()
         })
+    }
+
+    override suspend fun resetPassword(
+        token: String, newPassword: String
+    ): ResultWrapper<MessageModel> {
+        return safeApiCall(
+            apiCall = {
+                authenticationService.resetPassword(
+                    ResetPasswordRequestDTO(
+                        token = token, newPassword = newPassword
+                    )
+                ).requireBody().toModel()
+            })
     }
 
     override suspend fun updateCredentials(

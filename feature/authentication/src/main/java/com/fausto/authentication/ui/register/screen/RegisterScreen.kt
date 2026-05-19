@@ -2,7 +2,6 @@ package com.fausto.authentication.ui.register.screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -51,8 +50,7 @@ internal fun RegisterScreen(
 ) {
     LoadingOverlay(isContentEnabled = isLoading, content = {
         Column(
-            modifier = modifier
-                .padding(8.dp)
+            modifier = modifier.padding(8.dp)
         ) {
             IconButton(onClick = {
                 backButtonAction()

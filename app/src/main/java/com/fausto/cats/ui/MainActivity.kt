@@ -4,10 +4,14 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.designsystem.theme.CatsAppTheme
+import com.fausto.route.CatalogKey
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -21,6 +25,7 @@ class MainActivity : ComponentActivity() {
      * Only authenticated users can favorite
      *
      * Add fixed time for forgot password endpoint
+     * Add success scree for user adding new password
      * */
     private var deepLink by mutableStateOf<String?>(null)
 
@@ -31,7 +36,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             CatsAppTheme {
                 CatsMainContainer(
-                    deepLink = deepLink, onDeepLinkConsumed = { deepLink = null })
+                    deepLink = deepLink,
+                    onDeepLinkConsumed = { deepLink = null },
+                    navBackStack = rememberNavBackStack(CatalogKey),
+                    snackbarHostState = remember { SnackbarHostState() })
             }
         }
     }

@@ -19,6 +19,8 @@ import com.fausto.authentication.route.LoginKey
 import com.fausto.authentication.route.LoginRoute
 import com.fausto.authentication.route.RegisterKey
 import com.fausto.authentication.route.RegisterRoute
+import com.fausto.authentication.route.ResetPasswordKey
+import com.fausto.authentication.route.ResetPasswordRoute
 import com.fausto.route.CatalogKey
 import com.fausto.route.CatalogRoute
 import com.fausto.route.DetailsKey
@@ -89,6 +91,9 @@ fun MainNavHost(
             }
             entry<ForgotPasswordKey> {
                 ForgotPasswordRoute(onBackAction = { navBackStack.removeLastOrNull() })
+            }
+            entry<ResetPasswordKey> {
+                ResetPasswordRoute()
             }
         },
     )

@@ -1,6 +1,7 @@
 package com.fausto.cats.ui
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -27,16 +28,16 @@ class MainActivity : ComponentActivity() {
      * Add fixed time for forgot password endpoint
      * Add success scree for user adding new password
      * */
-    private var deepLink by mutableStateOf<String?>(null)
+    private var deepLink by mutableStateOf<Uri?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         /**Works for fresh starts*/
-        deepLink = intent.data?.toString()
+        deepLink = intent.data
         setContent {
             CatsAppTheme {
                 CatsMainContainer(
-                    deepLink = deepLink,
+                    deepLinkUri = deepLink,
                     onDeepLinkConsumed = { deepLink = null },
                     navBackStack = rememberNavBackStack(CatalogKey),
                     snackbarHostState = remember { SnackbarHostState() })
@@ -47,6 +48,6 @@ class MainActivity : ComponentActivity() {
     /**Works when the app is already running but not for fresh starts*/
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        deepLink = intent.data?.toString()
+        deepLink = intent.data
     }
 }

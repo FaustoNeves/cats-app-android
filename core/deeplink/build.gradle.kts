@@ -43,4 +43,6 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 
     implementation(libs.androidx.navigation3.runtime)
+
+//    implementation(project(":feature:authentication"))
 }

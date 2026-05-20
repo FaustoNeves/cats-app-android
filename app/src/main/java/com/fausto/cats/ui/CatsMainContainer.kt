@@ -1,5 +1,6 @@
 package com.fausto.cats.ui
 
+import android.net.Uri
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -15,7 +16,11 @@ import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.route.AccountKey
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
+import com.fausto.cats.deeplink.deepLinkPatterns
 import com.fausto.cats.navigation.MainNavHost
+import com.fausto.deeplink.DeepLinkMatcher
+import com.fausto.deeplink.DeepLinkRequest
+import com.fausto.deeplink.KeyDecoder
 import com.fausto.designsystem.components.BottomBarItem
 import com.fausto.designsystem.components.BottomNavigationBar
 import com.fausto.designsystem.components.CatsSnackbar
@@ -23,15 +28,29 @@ import com.fausto.route.CatalogKey
 
 @Composable
 fun CatsMainContainer(
-    deepLink: String?,
+    deepLinkUri: Uri?,
     onDeepLinkConsumed: () -> Unit,
     navBackStack: NavBackStack<NavKey>,
     snackbarHostState: SnackbarHostState
 ) {
-    deepLink?.let {
-        HandleDeepLink(
-            it, snackbarHostState, onConsumed = onDeepLinkConsumed
-        )
+//    deepLink?.let {
+//        HandleDeepLink(
+//            it, snackbarHostState, onConsumed = onDeepLinkConsumed
+//        )
+//    }
+
+    val deepLinkNavKey = deepLinkUri?.let {
+        val request = DeepLinkRequest(it)
+        val match = deepLinkPatterns.firstNotNullOfOrNull { pattern ->
+            DeepLinkMatcher(request, pattern).match()
+        }
+        match?.let {
+            KeyDecoder(match.args).decodeSerializableValue(match.serializer)
+        }
+    } ?: CatalogKey
+
+    if (!navBackStack.contains(deepLinkNavKey)) {
+        navBackStack.add(deepLinkNavKey)
     }
 
     val navigationBarAvailableDestinations = listOf(

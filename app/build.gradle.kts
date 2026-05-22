@@ -82,6 +82,8 @@ dependencies {
     kapt(libs.dagger.hilt.compiler)
     implementation(platform("com.google.firebase:firebase-bom:32.8.0"))
     implementation("com.google.firebase:firebase-analytics-ktx")
+    //Kotlin Serialization
+    implementation(libs.kotlinx.serialization.core)
     implementation(libs.kotlinx.serialization.json)
 
     //Hilt
@@ -105,6 +107,7 @@ dependencies {
     implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.compose.material3.icons.extended)
     debugImplementation(libs.androidx.compose.tooling)
+
 
     implementation(project(":core:deeplink"))
     implementation(project(":feature:breeds"))

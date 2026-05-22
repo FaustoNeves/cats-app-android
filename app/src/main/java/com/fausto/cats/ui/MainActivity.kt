@@ -10,9 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.designsystem.theme.CatsAppTheme
-import com.fausto.route.CatalogKey
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -34,13 +32,19 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         /**Works for fresh starts*/
         deepLink = intent.data
+        val flags = intent.flags
+        val isNewTask =
+            flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0 && flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0
+
         setContent {
             CatsAppTheme {
                 CatsMainContainer(
                     deepLinkUri = deepLink,
                     onDeepLinkConsumed = { deepLink = null },
-                    navBackStack = rememberNavBackStack(CatalogKey),
-                    snackbarHostState = remember { SnackbarHostState() })
+                    snackbarHostState = remember { SnackbarHostState() },
+//                    navBackStack = rememberNavBackStack(CatalogKey),
+                    isNewTask = isNewTask,
+                )
             }
         }
     }

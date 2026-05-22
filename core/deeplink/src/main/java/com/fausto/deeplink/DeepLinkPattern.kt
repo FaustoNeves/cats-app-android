@@ -45,7 +45,6 @@ class DeepLinkPattern<T : NavKey>(
      */
     private val regexPatternFillIn = Regex("\\{(.+?)\\}")
 
-    // TODO make these lazy
     /**
      * parse the path into a list of [PathSegment]
      *

@@ -92,8 +92,14 @@ fun MainNavHost(
             entry<ForgotPasswordKey> {
                 ForgotPasswordRoute(onBackAction = { navBackStack.removeLastOrNull() })
             }
-            entry<ResetPasswordKey> {
-                ResetPasswordRoute()
+            entry<ResetPasswordKey> { resetPasswordKey ->
+                resetPasswordKey.token
+                /**
+                 * This screen is accessible only through a deep link
+                 * Its up button should return to the a screen within the app
+                 * Back button action should return to the previous activity/task
+                 * */
+                ResetPasswordRoute(accessToken = resetPasswordKey.token)
             }
         },
     )

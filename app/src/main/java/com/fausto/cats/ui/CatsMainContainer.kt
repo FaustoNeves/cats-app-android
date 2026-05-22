@@ -1,18 +1,22 @@
 package com.fausto.cats.ui
 
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.authentication.route.AccountKey
 import com.fausto.cats.deeplink.DeepLink
 import com.fausto.cats.deeplink.DeepLinkParser
@@ -21,24 +25,26 @@ import com.fausto.cats.navigation.MainNavHost
 import com.fausto.deeplink.DeepLinkMatcher
 import com.fausto.deeplink.DeepLinkRequest
 import com.fausto.deeplink.KeyDecoder
+import com.fausto.deeplink.buildBackStack
 import com.fausto.designsystem.components.BottomBarItem
 import com.fausto.designsystem.components.BottomNavigationBar
 import com.fausto.designsystem.components.CatsSnackbar
 import com.fausto.route.CatalogKey
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CatsMainContainer(
     deepLinkUri: Uri?,
     onDeepLinkConsumed: () -> Unit,
-    navBackStack: NavBackStack<NavKey>,
-    snackbarHostState: SnackbarHostState
+    snackbarHostState: SnackbarHostState,
+//    navBackStack: NavBackStack<NavKey>,
+    isNewTask: Boolean,
 ) {
 //    deepLink?.let {
 //        HandleDeepLink(
 //            it, snackbarHostState, onConsumed = onDeepLinkConsumed
 //        )
 //    }
-
     val deepLinkNavKey = deepLinkUri?.let {
         val request = DeepLinkRequest(it)
         val match = deepLinkPatterns.firstNotNullOfOrNull { pattern ->
@@ -49,10 +55,18 @@ fun CatsMainContainer(
         }
     } ?: CatalogKey
 
-    if (!navBackStack.contains(deepLinkNavKey)) {
-        navBackStack.add(deepLinkNavKey)
-    }
+    val syntheticBackStack = buildBackStack(
+        startKey = deepLinkNavKey, buildFullPath = isNewTask
+    )
 
+    val navBackStack: NavBackStack<NavKey> =
+        rememberNavBackStack(*(syntheticBackStack.toTypedArray()))
+
+//    if (!navBackStack.contains(deepLinkNavKey)) {
+//        navBackStack.add(deepLinkNavKey)
+//    }
+
+//    val navBackStack: NavBackStack<NavKey> = rememberNavBackStack(deepLinkNavKey)
     val navigationBarAvailableDestinations = listOf(
         BottomBarItem(
             id = catalogId,
@@ -73,24 +87,53 @@ fun CatsMainContainer(
                 if (!navBackStack.contains(AccountKey)) navBackStack.add(AccountKey)
             })
     )
-
-    Scaffold(snackbarHost = {
-        SnackbarHost(hostState = snackbarHostState) { data ->
-            CatsSnackbar(snackbarData = data)
-        }
-    }, bottomBar = {
-        if (navBackStack.last() == CatalogKey || navBackStack.last() == AccountKey) {
-            BottomNavigationBar(
-                availableRoutes = navigationBarAvailableDestinations,
+    val context = LocalContext.current
+    val activity = LocalActivity.current
+    Scaffold(
+//        topBar = {
+//            TopAppBar(
+//                colors = TopAppBarDefaults.topAppBarColors(
+//                    containerColor = MaterialTheme.colorScheme.primary,
+//                    titleContentColor = MaterialTheme.colorScheme.primary,
+//                ),
+//                title = { stringResource(R.string.app_name) },
+//                navigationIcon = {
+//                    /**
+//                     * Up button should never exit your app. Do not display it
+//                     * on the root Screen.
+//                     */
+//                    if (navBackStack.last() != CatalogKey) {
+//                        IconButton(onClick = {
+//                            navBackStack.navigateUp(
+//                                activity!!, context
+//                            )
+//                        }) {
+//                            Icon(
+//                                imageVector = Icons.AutoMirrored.Default.ArrowBack,
+//                                contentDescription = stringResource(R.string.back_button_content_description)
+//                            )
+//                        }
+//                    }
+//                },
+//            )
+//        },
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState) { data ->
+                CatsSnackbar(snackbarData = data)
+            }
+        }, bottomBar = {
+            if (navBackStack.last() == CatalogKey || navBackStack.last() == AccountKey) {
+                BottomNavigationBar(
+                    availableRoutes = navigationBarAvailableDestinations,
+                )
+            }
+        }, content = { paddingValues ->
+            MainNavHost(
+                modifier = Modifier.padding(paddingValues),
+                snackbarHostState = snackbarHostState,
+                navBackStack = navBackStack
             )
-        }
-    }, content = { paddingValues ->
-        MainNavHost(
-            modifier = Modifier.padding(paddingValues),
-            snackbarHostState = snackbarHostState,
-            navBackStack = navBackStack
-        )
-    })
+        })
 }
 
 val catalogId = "catalogId"

@@ -5,6 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun ResetPasswordScreen(modifier: Modifier = Modifier) {
-    Text("É isso mesmo, é loucura")
+fun ResetPasswordScreen(modifier: Modifier = Modifier, accessToken: String?) {
+    Text("É isso mesmo, é loucura $accessToken")
 }

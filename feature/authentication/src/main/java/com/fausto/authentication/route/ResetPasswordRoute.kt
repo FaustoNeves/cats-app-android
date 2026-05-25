@@ -12,7 +12,7 @@ val RESET_PASSWORD_DEEP_LINK_URL =
 @Serializable
 data class ResetPasswordKey(val token: String? = null) : NavDeepLinkRecipeKey {
     override val name: String = "reset-password"
-    override val parent: NavKey = AccountKey
+    override val parent: NavKey = LoginKey
     override val deeplinkUrl: String = RESET_PASSWORD_DEEP_LINK_URL
 }
 

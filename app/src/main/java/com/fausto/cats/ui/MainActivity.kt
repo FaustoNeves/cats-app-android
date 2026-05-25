@@ -40,7 +40,6 @@ class MainActivity : ComponentActivity() {
             CatsAppTheme {
                 CatsMainContainer(
                     deepLinkUri = deepLink,
-                    onDeepLinkConsumed = { deepLink = null },
                     snackbarHostState = remember { SnackbarHostState() },
 //                    navBackStack = rememberNavBackStack(CatalogKey),
                     isNewTask = isNewTask,

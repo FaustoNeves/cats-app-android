@@ -17,8 +17,8 @@ data object CatalogKey : NavKey
 @Composable
 fun CatalogRoute(
     modifier: Modifier = Modifier,
-    onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     catalogViewModel: CatalogViewModel = hiltViewModel(),
+    onBreedClick: (breedId: String, referenceImageId: String) -> Unit,
     snackbarHostState: SnackbarHostState,
 ) {
     val catalogUIState by catalogViewModel.catalogUIState.observeAsState()

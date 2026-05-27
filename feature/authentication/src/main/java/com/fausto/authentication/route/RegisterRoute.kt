@@ -16,8 +16,8 @@ data object RegisterKey : NavKey
 @Composable
 fun RegisterRoute(
     modifier: Modifier = Modifier,
+    registerViewModel: RegisterViewModel = hiltViewModel(),
     backButtonAction: () -> Unit,
-    registerViewModel: RegisterViewModel = hiltViewModel()
 ) {
     val registerUIState by registerViewModel.registerViewState.collectAsStateWithLifecycle()
     val formState by registerViewModel.formState.collectAsStateWithLifecycle()

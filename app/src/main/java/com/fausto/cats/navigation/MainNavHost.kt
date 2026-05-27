@@ -99,7 +99,7 @@ fun MainNavHost(
                  * Its up button should return to the a screen within the app
                  * Back button action should return to the previous activity/task
                  * */
-                ResetPasswordRoute(accessToken = resetPasswordKey.token)
+                ResetPasswordRoute()
             }
         },
     )

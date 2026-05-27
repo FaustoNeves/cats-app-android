@@ -1,0 +1,7 @@
+package com.fausto.authentication.ui.resetpassword.viewmodel.viewstate
+
+data class ResetPasswordUIState(
+    val isLoading: Boolean = false,
+    val passwordInput: String = "",
+    val confirmPasswordInput: String = "",
+)

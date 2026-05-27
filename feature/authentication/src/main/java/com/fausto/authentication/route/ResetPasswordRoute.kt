@@ -1,8 +1,13 @@
 package com.fausto.authentication.route
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.ui.resetpassword.screen.ResetPasswordScreen
+import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
 import com.fausto.deeplink.NavDeepLinkRecipeKey
 import kotlinx.serialization.Serializable
 
@@ -17,6 +22,9 @@ data class ResetPasswordKey(val token: String? = null) : NavDeepLinkRecipeKey {
 }
 
 @Composable
-fun ResetPasswordRoute(accessToken: String?) {
-    ResetPasswordScreen(accessToken = accessToken)
+fun ResetPasswordRoute(
+    modifier: Modifier = Modifier, resetPasswordViewModel: ResetPasswordViewModel = hiltViewModel()
+) {
+    val resetPasswordUIState by resetPasswordViewModel.resetPasswordUIState.collectAsStateWithLifecycle()
+    ResetPasswordScreen(modifier = modifier, uiState = resetPasswordUIState)
 }

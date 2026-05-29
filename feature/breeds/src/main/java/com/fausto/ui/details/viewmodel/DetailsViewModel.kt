@@ -31,17 +31,18 @@ class DetailsViewModel @AssistedInject constructor(
     val detailsUIState: LiveData<DetailsUIState> = _detailsUIState
 
     init {
-        val breedId = checkNotNull(navKey.breedId)
-        val referenceImageId = checkNotNull(navKey.referenceImageId)
-        getBreedDetail(referenceImageId, breedId)
+        getBreedDetail()
     }
 
-    fun getBreedDetail(referenceImageId: String, breedId: String) {
+    fun getBreedDetail(
+    ) {
         viewModelScope.launch {
             _detailsUIState.value = _detailsUIState.value?.copy(isLoading = true)
-            when (val response = getBreedByIdUseCase.getBreedById(breedId, referenceImageId)) {
-                is ResultWrapper.Success -> _detailsUIState.value =
-                    _detailsUIState.value?.copy(isLoading = false, details = response.data)
+            when (val response =
+                getBreedByIdUseCase.getBreedById(navKey.breedId, navKey.referenceImageId)) {
+                is ResultWrapper.Success -> _detailsUIState.value = _detailsUIState.value?.copy(
+                    isLoading = false, details = response.data, errorEvent = null
+                )
 
                 is ResultWrapper.Error -> _detailsUIState.value = _detailsUIState.value?.copy(
                     isLoading = false, details = null, errorEvent = ErrorEvent(

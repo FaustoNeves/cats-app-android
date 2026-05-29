@@ -23,8 +23,21 @@ data class ResetPasswordKey(val token: String? = null) : NavDeepLinkRecipeKey {
 
 @Composable
 fun ResetPasswordRoute(
-    modifier: Modifier = Modifier, resetPasswordViewModel: ResetPasswordViewModel = hiltViewModel()
+    modifier: Modifier = Modifier,
+    resetPasswordViewModel: ResetPasswordViewModel = hiltViewModel(),
+    resetPasswordToken: String?
 ) {
     val resetPasswordUIState by resetPasswordViewModel.resetPasswordUIState.collectAsStateWithLifecycle()
-    ResetPasswordScreen(modifier = modifier, uiState = resetPasswordUIState)
+    ResetPasswordScreen(
+        modifier = modifier,
+        uiState = resetPasswordUIState,
+        updatePasswordInput = { resetPasswordViewModel.updatePasswordInput(it) },
+        updateConfirmPasswordInput = { resetPasswordViewModel.updateConfirmPasswordInput(it) },
+        togglePasswordVisibility = { resetPasswordViewModel.togglePasswordVisibility() },
+        toggleConfirmPasswordVisibility = { resetPasswordViewModel.toggleConfirmPasswordVisibility() },
+        onConfirmResetPassword = {
+//            resetPasswordViewModel.resetPassword()
+        },
+//        resetPasswordToken = resetPasswordToken
+    )
 }

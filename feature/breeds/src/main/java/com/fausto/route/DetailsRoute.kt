@@ -16,8 +16,6 @@ data class DetailsKey(val breedId: String, val referenceImageId: String) : NavKe
 fun DetailsRoute(
     modifier: Modifier = Modifier,
     breedDetailsViewModel: DetailsViewModel,
-    breedId: String,
-    referenceImageId: String,
     backButtonAction: () -> Unit,
 ) {
     val detailsUIState by breedDetailsViewModel.detailsUIState.observeAsState()
@@ -26,9 +24,7 @@ fun DetailsRoute(
             modifier = modifier,
             uiState = screenState,
             onErrorRetryAction = {
-                breedDetailsViewModel.getBreedDetail(
-                    referenceImageId, breedId
-                )
+                breedDetailsViewModel.getBreedDetail()
             },
             backButtonAction = {
                 breedDetailsViewModel.setStateToDismissed()

@@ -4,5 +4,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ResetPasswordRequestDTO(
-    val token: String, val newPassword: String
+    val token: String, val newPassword: String, val confirmPassword: String
 )

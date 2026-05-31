@@ -4,7 +4,11 @@ data class LoginUIState(
     val isLoading: Boolean = false,
     val emailInput: String = "",
     val passwordInput: String = "",
-    val successMessage: String? = null,
+    val isAuthenticated: Boolean = false,
     val errorMessage: String? = null,
     val isPasswordVisible: Boolean = false,
 )
+
+sealed interface LoginRedirectionUIState {
+    object NavigateToAccountScreen : LoginRedirectionUIState
+}

@@ -6,4 +6,6 @@ data class ResetPasswordUIState(
     val confirmPasswordInput: String = "",
     val isPasswordVisible: Boolean = false,
     val isConfirmPasswordVisible: Boolean = false,
+    val successMessage: String? = null,
+    val errorMessage: String? = null,
 )

@@ -1,6 +1,5 @@
 package com.fausto.authentication.ui.forgotpassword.screen
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -42,7 +41,7 @@ fun ForgotPasswordScreen(
                     contentDescription = stringResource(R.string.back_button_content_description)
                 )
             }
-            if (uiState.successMessage.isNullOrEmpty()) setForms(
+            if (uiState.successMessage.isNullOrEmpty()) SetForms(
                 email = uiState.emailUserInput,
                 onUpdateEmail = onUpdateEmailUserInput,
                 onSendPasswordResetEmail = onSendPasswordResetEmail
@@ -64,7 +63,7 @@ fun ForgotPasswordScreen(
 }
 
 @Composable
-fun setForms(email: String, onUpdateEmail: (String) -> Unit, onSendPasswordResetEmail: () -> Unit) {
+private fun SetForms(email: String, onUpdateEmail: (String) -> Unit, onSendPasswordResetEmail: () -> Unit) {
     Text("Inform your registered email to reset your password")
     Spacer(modifier = Modifier.height(8.dp))
     RegularOutlinedTextField(
@@ -79,12 +78,17 @@ fun setForms(email: String, onUpdateEmail: (String) -> Unit, onSendPasswordReset
 }
 
 @Composable
-fun LoadingState() {
+private fun LoadingState() {
     IndeterminateCircularIndicator()
 }
 
 @Composable
-fun SuccessState(
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SuccessState(
     successMessage: String,
     isRequestButtonEnabled: Boolean,
     onSendPasswordResetEmail: () -> Unit,
@@ -102,7 +106,3 @@ fun SuccessState(
     })
 }
 
-@Composable
-fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
-}

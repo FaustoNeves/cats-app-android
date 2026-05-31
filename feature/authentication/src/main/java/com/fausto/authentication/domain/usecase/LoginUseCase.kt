@@ -4,12 +4,10 @@ import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import com.fausto.persistence.repository.TokenRepository
-import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 interface LoginUseCase {
     suspend fun login(email: String, password: String): ResultWrapper<LoginModel>
-    suspend fun displayAccessToken(): Flow<String?>
 }
 
 class LoginUseCaseImpl @Inject constructor(
@@ -22,9 +20,5 @@ class LoginUseCaseImpl @Inject constructor(
             tokenRepository.saveToken(loginResult.data.token)
         }
         return loginResult
-    }
-
-    override suspend fun displayAccessToken(): Flow<String?> {
-        return tokenRepository.accessToken
     }
 }

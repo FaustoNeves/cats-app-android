@@ -10,6 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIState
+import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.common.constants.PASSWORD_FIELD
+import com.fausto.common.state.FormState
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 
@@ -17,36 +20,72 @@ import com.fausto.designsystem.components.PasswordOutlinedTextField
 fun ResetPasswordScreen(
     modifier: Modifier = Modifier,
     uiState: ResetPasswordUIState,
+    formState: FormState,
     updatePasswordInput: (String) -> Unit,
     updateConfirmPasswordInput: (String) -> Unit,
     togglePasswordVisibility: () -> Unit,
     toggleConfirmPasswordVisibility: () -> Unit,
     onConfirmResetPassword: () -> Unit,
 ) {
-    Text("É isso mesmo, é tudo uma loucura")
-    /**
-     * Passar o token na requisição"
-     * */
     LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
-            PasswordOutlinedTextField(
-                modifier = Modifier,
-                userInput = uiState.passwordInput,
-                onValueChange = updatePasswordInput,
-                passwordVisible = uiState.isPasswordVisible,
-                onPasswordVisibilityChange = {
-                    togglePasswordVisibility()
-                })
-            Spacer(modifier = Modifier.height(8.dp))
-            PasswordOutlinedTextField(
-                modifier = Modifier,
-                userInput = uiState.confirmPasswordInput,
-                onValueChange = updateConfirmPasswordInput,
-                passwordVisible = uiState.isConfirmPasswordVisible,
-                onPasswordVisibilityChange = {
-                    toggleConfirmPasswordVisibility()
-                })
-            Button(onClick = { onConfirmResetPassword() }, content = { Text("Confirm") })
+            Text("Password reset")
+            if (uiState.successMessage == null) SetForms(
+                uiState = uiState, formState = formState,
+                updatePasswordInput = updatePasswordInput,
+                updateConfirmPasswordInput = updateConfirmPasswordInput,
+                togglePasswordVisibility = togglePasswordVisibility,
+                toggleConfirmPasswordVisibility = toggleConfirmPasswordVisibility,
+                onConfirmResetPassword = onConfirmResetPassword,
+            )
+            if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
+            if (uiState.successMessage != null) SuccessState(uiState.successMessage)
         }
     })
+}
+
+@Composable
+private fun SetForms(
+    uiState: ResetPasswordUIState,
+    formState: FormState,
+    updatePasswordInput: (String) -> Unit,
+    updateConfirmPasswordInput: (String) -> Unit,
+    togglePasswordVisibility: () -> Unit,
+    toggleConfirmPasswordVisibility: () -> Unit,
+    onConfirmResetPassword: () -> Unit,
+) {
+    PasswordOutlinedTextField(
+        modifier = Modifier,
+        userInput = uiState.passwordInput,
+        onValueChange = updatePasswordInput,
+        passwordVisible = uiState.isPasswordVisible,
+        onPasswordVisibilityChange = {
+            togglePasswordVisibility()
+        },
+        isError = formState.hasError(PASSWORD_FIELD),
+        errorMessage = formState.getErrorMessage(PASSWORD_FIELD),
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    PasswordOutlinedTextField(
+        modifier = Modifier,
+        userInput = uiState.confirmPasswordInput,
+        onValueChange = updateConfirmPasswordInput,
+        passwordVisible = uiState.isConfirmPasswordVisible,
+        onPasswordVisibilityChange = {
+            toggleConfirmPasswordVisibility()
+        },
+        isError = formState.hasError(CONFIRM_PASSWORD_FIELD),
+        errorMessage = formState.getErrorMessage(CONFIRM_PASSWORD_FIELD),
+    )
+    Button(onClick = { onConfirmResetPassword() }, content = { Text("Confirm") })
+}
+
+@Composable
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SuccessState(successMessage: String) {
+    Text(successMessage)
 }

@@ -53,8 +53,10 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun clearFormError(field: String) {
-        _formState.update { FormState(it.formFieldErrors.filter { formFieldError -> formFieldError.key != field }) }
-        _registerViewState.update { it.copy(error = null) }
+        if (_formState.value.hasError(field)) {
+            _formState.update { FormState(it.clearFormError(field)) }
+            _registerViewState.update { it.copy(error = null) }
+        }
     }
 
     fun togglePasswordVisibility() {

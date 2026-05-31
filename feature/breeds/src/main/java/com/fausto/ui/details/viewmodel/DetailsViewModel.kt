@@ -18,7 +18,7 @@ import java.util.UUID
 
 @HiltViewModel(assistedFactory = DetailsViewModel.Factory::class)
 class DetailsViewModel @AssistedInject constructor(
-    @Assisted val navKey: DetailsKey,
+    @Assisted private val navKey: DetailsKey,
     private val getBreedByIdUseCase: GetBreedDetailsUseCase,
 ) : ViewModel() {
 

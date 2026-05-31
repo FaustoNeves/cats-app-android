@@ -3,11 +3,14 @@ package com.fausto.authentication.ui.login.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.LoginUseCase
+import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginRedirectionUIState
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
 import com.fausto.common.result.ResultWrapper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -19,6 +22,9 @@ class LoginViewModel @Inject constructor(
 
     private val _loginUIState: MutableStateFlow<LoginUIState> = MutableStateFlow(LoginUIState())
     val loginUIState: StateFlow<LoginUIState> = _loginUIState
+
+    private val _loginRedirectionUIState = Channel<LoginRedirectionUIState>()
+    val loginRedirectionUIState = _loginRedirectionUIState.receiveAsFlow()
 
     fun updateEmailInput(input: String) {
         _loginUIState.update { it.copy(emailInput = input) }
@@ -33,25 +39,24 @@ class LoginViewModel @Inject constructor(
     }
 
     fun login() {
-        _loginUIState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
+            _loginUIState.update { it.copy(isLoading = true) }
             val email = _loginUIState.value.emailInput
             val password = _loginUIState.value.passwordInput
             when (val response = loginUseCase.login(email, password)) {
                 is ResultWrapper.Success -> {
                     _loginUIState.update {
                         it.copy(
-                            isLoading = false,
+                            isLoading = false, isAuthenticated = true, errorMessage = null
                         )
                     }
+                    _loginRedirectionUIState.send(LoginRedirectionUIState.NavigateToAccountScreen)
                 }
 
                 is ResultWrapper.Error -> {
                     _loginUIState.update {
                         it.copy(
-                            isLoading = false,
-                            successMessage = null,
-                            errorMessage = response.message
+                            isLoading = false, errorMessage = response.message
                         )
                     }
                 }

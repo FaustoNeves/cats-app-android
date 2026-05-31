@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun AccountScreen(modifier: Modifier = Modifier) {
-    Column(modifier = modifier.padding(start = 8.dp, end = 8.dp)) {
+    Column(modifier = modifier.padding(8.dp)) {
         Text("Edit my data")
         Spacer(modifier = Modifier.height(8.dp))
         Text("Delete account")

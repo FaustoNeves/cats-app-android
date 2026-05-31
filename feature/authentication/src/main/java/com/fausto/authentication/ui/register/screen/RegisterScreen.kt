@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.fausto.texts.R
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
 import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
@@ -26,6 +25,7 @@ import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularOutlinedTextField
+import com.fausto.texts.R
 
 @Composable
 internal fun RegisterScreen(
@@ -79,7 +79,7 @@ internal fun RegisterScreen(
                     isLoading
                 )
             }
-            if (uiState.error != null) Text(uiState.error.errorMessage)
+            if (uiState.error != null) ErrorState(uiState.error.errorMessage)
             if (uiState.successMessage != null) {
                 SuccessState(uiState.successMessage, resendVerificationState, onResendVerification)
             }
@@ -147,11 +147,15 @@ private fun SetForms(
             Text(stringResource(R.string.register_confirm_button))
         }, enabled = !isLoading)
     }
-
 }
 
 @Composable
-fun SuccessState(
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SuccessState(
     successMessage: String,
     resendVerificationUIState: ResendVerificationUIState,
     onResendVerification: () -> Unit

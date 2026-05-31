@@ -13,11 +13,8 @@ interface AuthenticationRepository {
     suspend fun login(email: String, password: String): ResultWrapper<LoginModel>
     suspend fun resendVerification(email: String): ResultWrapper<MessageModel>
     suspend fun forgotPassword(email: String): ResultWrapper<MessageModel>
-
     suspend fun resetPassword(
-        token: String,
-        newPassword: String,
-        confirmPassword: String
+        token: String, newPassword: String, confirmPassword: String
     ): ResultWrapper<MessageModel>
 
     suspend fun updateCredentials(

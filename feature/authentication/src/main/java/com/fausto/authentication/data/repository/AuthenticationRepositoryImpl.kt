@@ -57,7 +57,7 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
             apiCall = {
                 authenticationService.resetPassword(
                     ResetPasswordRequestDTO(
-                        token = token, newPassword = newPassword, confirmPassword = confirmPassword
+                        token = token, password = newPassword, confirmPassword = confirmPassword
                     )
                 ).requireBody().toModel()
             })

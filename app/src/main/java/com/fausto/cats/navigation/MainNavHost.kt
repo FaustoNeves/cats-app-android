@@ -21,6 +21,7 @@ import com.fausto.authentication.route.RegisterKey
 import com.fausto.authentication.route.RegisterRoute
 import com.fausto.authentication.route.ResetPasswordKey
 import com.fausto.authentication.route.ResetPasswordRoute
+import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
 import com.fausto.route.CatalogKey
 import com.fausto.route.CatalogRoute
 import com.fausto.route.DetailsKey
@@ -74,7 +75,7 @@ fun MainNavHost(
                     })
             }
             entry<LoginKey> {
-                LoginRoute(onRegister = {
+                LoginRoute(onLoginSuccess = { navBackStack.removeLastOrNull() }, onRegister = {
                     navBackStack.add(RegisterKey)
                 }, onForgotPassword = {
                     navBackStack.add(ForgotPasswordKey)
@@ -90,12 +91,15 @@ fun MainNavHost(
                 ForgotPasswordRoute(onBackAction = { navBackStack.removeLastOrNull() })
             }
             entry<ResetPasswordKey> { resetPasswordKey ->
+                val viewModel =
+                    hiltViewModel<ResetPasswordViewModel, ResetPasswordViewModel.Factory>(
+                        creationCallback = { factory -> factory.create(resetPasswordKey) })
                 /**
                  * This screen is accessible only through a deep link
                  * Its up button should return to the a screen within the app
                  * Back button action should return to the previous activity/task
                  * */
-                ResetPasswordRoute(resetPasswordToken = resetPasswordKey.token)
+                ResetPasswordRoute(resetPasswordViewModel = viewModel)
             }
         },
     )

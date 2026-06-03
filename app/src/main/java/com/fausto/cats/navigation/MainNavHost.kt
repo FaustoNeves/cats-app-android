@@ -66,10 +66,6 @@ fun MainNavHost(
             }
             entry<AccountKey> {
                 AccountRoute(
-                    /** Redirecting test, remove this later
-                     * Suppose you are in a section that requires authentication to perform an action (favorite cats image, for example)
-                     * Then, you just pass the onLogin function and, after the account is created, user can be redirected and continue with its previous action
-                     * */
                     onLogin = {
                         navBackStack.add(LoginKey)
                     })

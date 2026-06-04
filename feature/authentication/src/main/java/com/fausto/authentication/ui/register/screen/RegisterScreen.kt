@@ -79,7 +79,7 @@ internal fun RegisterScreen(
                     isLoading
                 )
             }
-            if (uiState.error != null) ErrorState(uiState.error.errorMessage)
+            if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
             if (uiState.successMessage != null) {
                 SuccessState(uiState.successMessage, resendVerificationState, onResendVerification)
             }
@@ -110,7 +110,6 @@ private fun SetForms(
             userInput = emailInput,
             onValueChange = { updateEmailInput(it) },
             enabled = !isLoading,
-            isError = formState.hasError(EMAIL_FIELD),
             errorMessage = formState.getErrorMessage(EMAIL_FIELD),
             isEmailField = true,
         )
@@ -124,7 +123,6 @@ private fun SetForms(
             onPasswordVisibilityChange = {
                 togglePasswordVisibility()
             },
-            isError = formState.hasError(PASSWORD_FIELD),
             errorMessage = formState.getErrorMessage(PASSWORD_FIELD)
         )
         Spacer(modifier = Modifier.height(6.dp))
@@ -137,7 +135,6 @@ private fun SetForms(
             onPasswordVisibilityChange = {
                 toggleConfirmPasswordVisibility()
             },
-            isError = formState.hasError(CONFIRM_PASSWORD_FIELD),
             errorMessage = formState.getErrorMessage(CONFIRM_PASSWORD_FIELD)
         )
         Spacer(modifier = Modifier.height(18.dp))

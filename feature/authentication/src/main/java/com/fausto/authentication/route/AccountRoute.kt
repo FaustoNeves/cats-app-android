@@ -18,7 +18,8 @@ data object AccountKey : NavKey
 fun AccountRoute(
     modifier: Modifier = Modifier,
     accountViewModel: AccountViewModel = hiltViewModel(),
-    onLogin: () -> Unit
+    onLogin: () -> Unit,
+    backButtonAction: () -> Unit
 ) {
     val accountUIState by accountViewModel.accountUIState.collectAsStateWithLifecycle()
     val accountRedirectionUIState = accountViewModel.accountRedirectionUIState
@@ -32,5 +33,7 @@ fun AccountRoute(
         onLogin = { onLogin() },
         onLogout = {
             accountViewModel.logout()
-        })
+        },
+        backButtonAction = { backButtonAction() }
+    )
 }

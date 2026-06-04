@@ -3,21 +3,26 @@
     <!-- App title -->
     <string name="app_name">Cats</string>
 
+    <!-- Breeds -->
     <!-- Catalog -->
-    <string name="breeds_fragment_label">Cat Breeds</string>
-    <string name="search_breed">Breed search</string>
     <string name="no_breeds_found">No breeds found</string>
 
-    <!-- Detail -->
-    <string name="breed_detail_fragment_label">Breed Detail</string>
+    <!-- Details -->
     <string name="info_tab_title">Details</string>
     <string name="gallery_tab_title">Gallery</string>
 
     <!-- Authentication -->
+    <!-- Register -->
     <string name="email_text_field_label">Email</string>
     <string name="password_text_field_label">Password</string>
     <string name="confirm_password_text_field_label">Confirm your password</string>
     <string name="register_confirm_button">Register</string>
+
+    <!-- Login -->
+    <string name="login_title">Login</string>
+    <string name="login_button">Log in</string>
+    <string name="create_account_notification">Don\'t have an account yet?</string>
+    <string name="forgot_password">Forgot your password?</string>
 
     <!-- TextField component -->
     <string name="text_field_component_label">search breed</string>

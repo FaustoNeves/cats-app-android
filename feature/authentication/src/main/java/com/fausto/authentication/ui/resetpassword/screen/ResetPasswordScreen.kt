@@ -62,7 +62,6 @@ private fun SetForms(
         onPasswordVisibilityChange = {
             togglePasswordVisibility()
         },
-        isError = formState.hasError(PASSWORD_FIELD),
         errorMessage = formState.getErrorMessage(PASSWORD_FIELD),
     )
     Spacer(modifier = Modifier.height(8.dp))
@@ -74,7 +73,6 @@ private fun SetForms(
         onPasswordVisibilityChange = {
             toggleConfirmPasswordVisibility()
         },
-        isError = formState.hasError(CONFIRM_PASSWORD_FIELD),
         errorMessage = formState.getErrorMessage(CONFIRM_PASSWORD_FIELD),
     )
     Button(onClick = { onConfirmResetPassword() }, content = { Text("Confirm") })

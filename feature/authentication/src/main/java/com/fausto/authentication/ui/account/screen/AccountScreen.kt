@@ -14,6 +14,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.flowWithLifecycle
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountRedirectionUIState
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
+import com.fausto.designsystem.components.IconBackButton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 
@@ -25,8 +26,10 @@ internal fun AccountScreen(
     lifecycleOwner: LifecycleOwner,
     onLogin: () -> Unit,
     onLogout: () -> Unit,
+    backButtonAction: () -> Unit
 ) {
     Column(modifier = modifier.padding(8.dp)) {
+        IconBackButton(backButtonAction = backButtonAction)
         if (accountUIState.authenticated) {
             SetAuthenticatedState(onLogout = onLogout)
         } else {

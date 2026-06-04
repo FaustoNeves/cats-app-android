@@ -68,14 +68,20 @@ fun MainNavHost(
                 AccountRoute(
                     onLogin = {
                         navBackStack.add(LoginKey)
-                    })
+                    }, backButtonAction = { navBackStack.removeLastOrNull() })
             }
             entry<LoginKey> {
                 LoginRoute(onLoginSuccess = { navBackStack.removeLastOrNull() }, onRegister = {
                     navBackStack.add(RegisterKey)
                 }, onForgotPassword = {
                     navBackStack.add(ForgotPasswordKey)
-                }, backButtonAction = { navBackStack.removeLastOrNull() })
+                }, backButtonAction = {
+                    val filteredNavBackStack = navBackStack.filter { navKey ->
+                        (navKey != LoginKey && navKey != AccountKey)
+                    }
+                    navBackStack.clear()
+                    navBackStack.addAll(filteredNavBackStack)
+                })
             }
             entry<RegisterKey> {
                 RegisterRoute(

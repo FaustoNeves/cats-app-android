@@ -18,8 +18,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
-import com.fausto.texts.R
 import com.fausto.designsystem.theme.CatsAppTheme
+import com.fausto.texts.R
 
 /**
  * @param onSearch callback to search breed based on the input
@@ -36,7 +36,6 @@ fun RegularOutlinedTextField(
     enabled: Boolean = true,
     label: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
-    isError: Boolean = false,
     errorMessage: String? = null,
     isEmailField: Boolean = false,
 ) {
@@ -53,11 +52,9 @@ fun RegularOutlinedTextField(
         maxLines = 1,
         leadingIcon = leadingIcon,
         trailingIcon = null,
-        isError = isError,
+        isError = errorMessage != null,
         supportingText = {
-            if (isError && errorMessage != null) {
-                Text(text = errorMessage)
-            }
+            errorMessage?.let { Text(text = it) }
         },
         keyboardOptions = if (isEmailField) KeyboardOptions(keyboardType = KeyboardType.Email) else KeyboardOptions.Default,
     )
@@ -70,7 +67,6 @@ fun PasswordOutlinedTextField(
     onValueChange: (String) -> Unit,
     enabled: Boolean = true,
     label: @Composable (() -> Unit)? = null,
-    isError: Boolean = false,
     errorMessage: String? = null,
     passwordVisible: Boolean,
     onPasswordVisibilityChange: () -> Unit,
@@ -82,12 +78,12 @@ fun PasswordOutlinedTextField(
         modifier = modifier,
         label = label,
         singleLine = true,
-        isError = isError,
         visualTransformation = if (passwordVisible) {
             VisualTransformation.None
         } else {
             PasswordVisualTransformation()
         },
+        isError = errorMessage != null,
         trailingIcon = {
             IconButton(onClick = onPasswordVisibilityChange) {
                 Icon(
@@ -99,9 +95,7 @@ fun PasswordOutlinedTextField(
             }
         },
         supportingText = {
-            if (isError && errorMessage != null) {
-                Text(text = errorMessage)
-            }
+            errorMessage?.let { Text(text = it) }
         },
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password, imeAction = ImeAction.Done

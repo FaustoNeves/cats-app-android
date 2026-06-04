@@ -10,7 +10,6 @@ import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.ui.login.screen.LoginScreen
 import com.fausto.authentication.ui.login.viewmodel.LoginViewModel
 import com.fausto.deeplink.NavDeepLinkRecipeKey
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.serialization.Serializable
 
 const val LOGIN_DEEP_LINK_URL = "catsapp://auth/login"
@@ -39,16 +38,12 @@ fun LoginRoute(
         uiState = loginUIState,
         loginRedirectionUIState = loginRedirectionUIState,
         lifecycleOwner = lifecycleOwner,
-        isLoading = loginUIState.isLoading,
         onLogin = { loginViewModel.login() },
         onLoginSuccess = { onLoginSuccess() },
         onRegister = onRegister,
         onForgotPassword = onForgotPassword,
-        emailInput = loginUIState.emailInput,
         updateEmailInput = { loginViewModel.updateEmailInput(it) },
-        passwordInput = loginUIState.passwordInput,
         updatePasswordInput = { loginViewModel.updatePasswordInput(it) },
-        passwordVisible = loginUIState.isPasswordVisible,
         togglePasswordVisibility = { loginViewModel.togglePasswordVisibility() },
         backButtonAction = { backButtonAction() })
 }

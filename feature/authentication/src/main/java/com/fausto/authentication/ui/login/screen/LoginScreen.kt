@@ -5,11 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,6 +16,9 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.flowWithLifecycle
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginRedirectionUIState
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
+import com.fausto.common.constants.EMAIL_FIELD
+import com.fausto.common.constants.PASSWORD_FIELD
+import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
@@ -34,57 +33,52 @@ fun LoginScreen(
     uiState: LoginUIState,
     loginRedirectionUIState: Flow<LoginRedirectionUIState>,
     lifecycleOwner: LifecycleOwner,
-    isLoading: Boolean,
     onLogin: () -> Unit,
     onLoginSuccess: () -> Unit,
     onRegister: () -> Unit,
     onForgotPassword: () -> Unit,
-    emailInput: String,
     updateEmailInput: (String) -> Unit,
-    passwordInput: String,
     updatePasswordInput: (String) -> Unit,
-    passwordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
     backButtonAction: () -> Unit,
 ) {
-    LoadingOverlay(isContentEnabled = isLoading, content = {
+    LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(
             modifier = modifier.padding(8.dp)
         ) {
-            IconButton(onClick = {
-                backButtonAction()
-            }) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                    contentDescription = stringResource(R.string.back_button_content_description)
-                )
-            }
-            Text("Login")
+            IconBackButton(
+                backButtonAction = { backButtonAction() })
+            Text(stringResource(R.string.login_title))
             RegularOutlinedTextField(
                 modifier = Modifier,
-                userInput = emailInput,
+                userInput = uiState.emailInput,
                 onValueChange = { updateEmailInput(it) },
+                errorMessage = uiState.formState.getErrorMessage(EMAIL_FIELD),
                 isEmailField = true,
             )
             Spacer(modifier = Modifier.height(8.dp))
             PasswordOutlinedTextField(
                 modifier = Modifier,
-                userInput = passwordInput,
+                userInput = uiState.passwordInput,
                 onValueChange = { updatePasswordInput(it) },
-                passwordVisible = passwordVisible,
+                passwordVisible = uiState.isPasswordVisible,
                 onPasswordVisibilityChange = {
                     togglePasswordVisibility()
-                })
+                },
+                errorMessage = uiState.formState.getErrorMessage(PASSWORD_FIELD),
+            )
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = { onLogin() }, content = {
-                Text("Log in")
+                Text(stringResource(R.string.login_button))
             })
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                modifier = Modifier.clickable { onRegister() }, text = "Don't have an account yet?"
+                modifier = Modifier.clickable { onRegister() },
+                text = stringResource(R.string.create_account_notification)
             )
             Text(
-                modifier = Modifier.clickable { onForgotPassword() }, text = "Forgot your password?"
+                modifier = Modifier.clickable { onForgotPassword() },
+                text = stringResource(R.string.forgot_password)
             )
             Spacer(modifier = Modifier.height(4.dp))
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)

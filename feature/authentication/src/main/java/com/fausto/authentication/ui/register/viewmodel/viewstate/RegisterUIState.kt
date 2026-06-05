@@ -1,5 +1,7 @@
 package com.fausto.authentication.ui.register.viewmodel.viewstate
 
+import com.fausto.common.state.FormState
+
 data class RegisterUIState(
     val isLoading: Boolean = false,
     val isRegisteredSuccess: Boolean = false,
@@ -11,12 +13,13 @@ data class RegisterUIState(
     val isPasswordVisible: Boolean = false,
     val isConfirmPasswordVisible: Boolean = false,
     val resendVerificationUIState: ResendVerificationUIState = ResendVerificationUIState(),
+    val formState: FormState = FormState(),
 )
 
 data class ResendVerificationUIState(
-    val isResendingInProgress: Boolean = true,
     val resendVerificationCooldown: Int = RESEND_VERIFICATION_COOLDOWN,
-    val resendVerificationStartsAt: Int = RESEND_VERIFICATION_STARTS_AT
+    val resendVerificationStartsAt: Int = RESEND_VERIFICATION_STARTS_AT,
+    val isResendingInProgress: Boolean = true,
 )
 
 const val RESEND_VERIFICATION_COOLDOWN = 5

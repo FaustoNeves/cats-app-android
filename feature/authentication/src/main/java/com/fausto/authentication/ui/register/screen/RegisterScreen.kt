@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
-import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
@@ -25,30 +24,31 @@ import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularOutlinedTextField
-import com.fausto.texts.R
+import com.fausto.texts.R.string.back_button_content_description
+import com.fausto.texts.R.string.confirm_password_text_field_label
+import com.fausto.texts.R.string.didnot_receive_an_email
+import com.fausto.texts.R.string.email_text_field_label
+import com.fausto.texts.R.string.password_text_field_label
+import com.fausto.texts.R.string.register_confirm_button
+import com.fausto.texts.R.string.register_screen_title
+import com.fausto.texts.R.string.request_another_email
+import com.fausto.texts.R.string.request_another_email_available
+import com.fausto.texts.R.string.request_confirm
 
 @Composable
 internal fun RegisterScreen(
     modifier: Modifier = Modifier,
     uiState: RegisterUIState,
-    formState: FormState,
     onConfirmRegister: () -> Unit,
-    emailInput: String,
-    passwordInput: String,
     updateEmailInput: (String) -> Unit,
     updatePasswordInput: (String) -> Unit,
-    confirmPasswordInput: String,
     updateConfirmPasswordInput: (String) -> Unit,
-    passwordVisible: Boolean,
-    confirmPasswordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
     toggleConfirmPasswordVisibility: () -> Unit,
-    isLoading: Boolean,
-    resendVerificationState: ResendVerificationUIState,
     onResendVerification: () -> Unit,
     backButtonAction: () -> Unit,
 ) {
-    LoadingOverlay(isContentEnabled = isLoading, content = {
+    LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(
             modifier = modifier.padding(8.dp)
         ) {
@@ -57,31 +57,36 @@ internal fun RegisterScreen(
             }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                    contentDescription = stringResource(R.string.back_button_content_description)
+                    contentDescription = stringResource(back_button_content_description)
                 )
             }
-            Text("Register Screen")
+            Text(stringResource(register_screen_title))
             Spacer(modifier = Modifier.height(18.dp))
             if (!uiState.isRegisteredSuccess) {
                 SetForms(
-                    formState,
+                    uiState.formState,
                     onConfirmRegister,
-                    emailInput,
+                    uiState.emailInput,
                     updateEmailInput,
-                    passwordInput,
+                    uiState.passwordInput,
                     updatePasswordInput,
-                    confirmPasswordInput,
+                    uiState.confirmPasswordInput,
                     updateConfirmPasswordInput,
-                    passwordVisible,
-                    confirmPasswordVisible,
+                    uiState.isPasswordVisible,
+                    uiState.isConfirmPasswordVisible,
                     togglePasswordVisibility,
                     toggleConfirmPasswordVisibility,
-                    isLoading
+                    uiState.isLoading
                 )
             }
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
             if (uiState.successMessage != null) {
-                SuccessState(uiState.successMessage, resendVerificationState, onResendVerification)
+                SuccessState(
+                    uiState.resendVerificationUIState.isResendingInProgress,
+                    uiState.successMessage,
+                    uiState.resendVerificationUIState.resendVerificationCooldown,
+                    onResendVerification
+                )
             }
             if (uiState.isLoading) IndeterminateCircularIndicator()
         }
@@ -105,7 +110,7 @@ private fun SetForms(
     isLoading: Boolean,
 ) {
     Column {
-        Text(stringResource(R.string.email_text_field_label))
+        Text(stringResource(email_text_field_label))
         RegularOutlinedTextField(
             userInput = emailInput,
             onValueChange = { updateEmailInput(it) },
@@ -114,7 +119,7 @@ private fun SetForms(
             isEmailField = true,
         )
         Spacer(modifier = Modifier.height(6.dp))
-        Text(stringResource(R.string.password_text_field_label))
+        Text(stringResource(password_text_field_label))
         PasswordOutlinedTextField(
             userInput = passwordInput,
             onValueChange = { updatePasswordInput(it) },
@@ -126,7 +131,7 @@ private fun SetForms(
             errorMessage = formState.getErrorMessage(PASSWORD_FIELD)
         )
         Spacer(modifier = Modifier.height(6.dp))
-        Text(stringResource(R.string.confirm_password_text_field_label))
+        Text(stringResource(confirm_password_text_field_label))
         PasswordOutlinedTextField(
             userInput = confirmPasswordInput,
             onValueChange = { updateConfirmPasswordInput(it) },
@@ -141,7 +146,7 @@ private fun SetForms(
         Button(onClick = {
             onConfirmRegister()
         }, content = {
-            Text(stringResource(R.string.register_confirm_button))
+            Text(stringResource(register_confirm_button))
         }, enabled = !isLoading)
     }
 }
@@ -153,8 +158,9 @@ private fun ErrorState(errorMessage: String) {
 
 @Composable
 private fun SuccessState(
+    isResendingInProgress: Boolean,
     successMessage: String,
-    resendVerificationUIState: ResendVerificationUIState,
+    resendVerificationCooldown: Int,
     onResendVerification: () -> Unit
 ) {
     Column {
@@ -162,16 +168,16 @@ private fun SuccessState(
             successMessage
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Didn't receive an email?")
-        if (resendVerificationUIState.isResendingInProgress) {
-            Text("You can request another email in ${resendVerificationUIState.resendVerificationCooldown} seconds")
+        Text(stringResource(didnot_receive_an_email))
+        if (isResendingInProgress) {
+            Text(stringResource(request_another_email, resendVerificationCooldown))
         } else {
-            Text("You may request another verification")
+            Text(stringResource(request_another_email_available))
         }
-        CooldownButton(enabled = !resendVerificationUIState.isResendingInProgress, onClick = {
+        CooldownButton(enabled = !isResendingInProgress, onClick = {
             onResendVerification()
         }, content = {
-            Text("Request")
+            Text(stringResource(request_confirm))
         })
     }
 }

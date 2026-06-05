@@ -13,10 +13,15 @@
 
     <!-- Authentication -->
     <!-- Register -->
+    <string name="register_screen_title">Register Screen</string>
     <string name="email_text_field_label">Email</string>
     <string name="password_text_field_label">Password</string>
     <string name="confirm_password_text_field_label">Confirm your password</string>
     <string name="register_confirm_button">Register</string>
+    <string name="didnot_receive_an_email">Didn\'t receive an email?</string>
+    <string name="request_another_email">You can request another email in %1$s seconds</string>
+    <string name="request_another_email_available">You may request another verification</string>
+    <string name="request_confirm">Request</string>
 
     <!-- Login -->
     <string name="login_title">Login</string>

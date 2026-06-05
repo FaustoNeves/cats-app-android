@@ -33,9 +33,6 @@ class RegisterViewModel @Inject constructor(
     )
     val registerViewState: StateFlow<RegisterUIState> = _registerViewState
 
-    private val _formState: MutableStateFlow<FormState> = MutableStateFlow(FormState())
-    val formState: StateFlow<FormState> = _formState
-
     fun updateEmailInput(input: String) {
         clearFormError(EMAIL_FIELD)
         _registerViewState.update { it.copy(emailInput = input) }
@@ -52,8 +49,16 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun clearFormError(field: String) {
-        if (_formState.value.hasError(field)) {
-            _formState.update { FormState(formFieldErrors = it.clearFormError(field)) }
+        if (_registerViewState.value.formState.hasError(field)) {
+            _registerViewState.update {
+                it.copy(
+                    formState = FormState(
+                        formFieldErrors = it.formState.clearFormError(
+                            field
+                        )
+                    )
+                )
+            }
             _registerViewState.update { it.copy(errorMessage = null) }
         }
     }
@@ -131,9 +136,11 @@ class RegisterViewModel @Inject constructor(
                         )
                     }
                     if (response.code.equals(VALIDATION_ERROR) && response.formFieldErrorMessage.isNotEmpty()) {
-                        _formState.value = FormState(response.formFieldErrorMessage.associate {
-                            it.field to it.description
-                        })
+                        _registerViewState.update {
+                            it.copy(formState = FormState(response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                formFieldErrorMessage.field to formFieldErrorMessage.description
+                            }))
+                        }
                     }
                 }
             }

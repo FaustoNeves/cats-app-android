@@ -76,11 +76,8 @@ fun MainNavHost(
                 }, onForgotPassword = {
                     navBackStack.add(ForgotPasswordKey)
                 }, backButtonAction = {
-                    val filteredNavBackStack = navBackStack.filter { navKey ->
-                        (navKey != LoginKey && navKey != AccountKey)
-                    }
                     navBackStack.clear()
-                    navBackStack.addAll(filteredNavBackStack)
+                    navBackStack.add(CatalogKey)
                 })
             }
             entry<RegisterKey> {

@@ -93,7 +93,6 @@ fun NavBackStack<NavKey>.navigateUp(
     } else {
         removeLastOrNull()
     }
-
 }
 
 /**

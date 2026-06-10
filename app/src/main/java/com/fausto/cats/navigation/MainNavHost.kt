@@ -34,6 +34,7 @@ fun MainNavHost(
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState,
     navBackStack: NavBackStack<NavKey>,
+    onBackAction: () -> Unit
 ) {
     NavDisplay(
         modifier = modifier,
@@ -65,10 +66,9 @@ fun MainNavHost(
                     })
             }
             entry<AccountKey> {
-                AccountRoute(
-                    onLogin = {
-                        navBackStack.add(LoginKey)
-                    }, backButtonAction = { navBackStack.removeLastOrNull() })
+                AccountRoute(onLogin = {
+                    navBackStack.add(LoginKey)
+                }, backButtonAction = { navBackStack.removeLastOrNull() })
             }
             entry<LoginKey> {
                 LoginRoute(onLoginSuccess = { navBackStack.removeLastOrNull() }, onRegister = {
@@ -76,8 +76,7 @@ fun MainNavHost(
                 }, onForgotPassword = {
                     navBackStack.add(ForgotPasswordKey)
                 }, backButtonAction = {
-                    navBackStack.clear()
-                    navBackStack.add(CatalogKey)
+                    navBackStack.replaceAll { CatalogKey }
                 })
             }
             entry<RegisterKey> {
@@ -95,10 +94,11 @@ fun MainNavHost(
                         creationCallback = { factory -> factory.create(resetPasswordKey) })
                 /**
                  * This screen is accessible only through a deep link
-                 * Its up button should return to the a screen within the app
+                 * Its up button should return to the screen within the app
                  * Back button action should return to the previous activity/task
                  * */
-                ResetPasswordRoute(resetPasswordViewModel = viewModel)
+                ResetPasswordRoute(
+                    resetPasswordViewModel = viewModel, onBackAction = { onBackAction() })
             }
         },
     )

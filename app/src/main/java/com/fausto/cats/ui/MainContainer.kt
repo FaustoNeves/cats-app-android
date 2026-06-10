@@ -4,29 +4,24 @@ import android.net.Uri
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.authentication.route.AccountKey
+import com.fausto.authentication.route.LoginKey
 import com.fausto.cats.deeplink.deepLinkPatterns
 import com.fausto.cats.navigation.MainNavHost
+import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
 import com.fausto.deeplink.DeepLinkMatcher
 import com.fausto.deeplink.DeepLinkRequest
 import com.fausto.deeplink.KeyDecoder
@@ -36,11 +31,11 @@ import com.fausto.designsystem.components.BottomBarItem
 import com.fausto.designsystem.components.BottomNavigationBar
 import com.fausto.designsystem.components.CatsSnackbar
 import com.fausto.route.CatalogKey
-import com.fausto.texts.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CatsMainContainer(
+fun MainContainer(
+    uiState: MainUIState,
     deepLinkUri: Uri?,
     snackbarHostState: SnackbarHostState,
     isNewTask: Boolean,
@@ -83,46 +78,24 @@ fun CatsMainContainer(
             id = accountId,
             label = accountLabel,
             icon = Icons.Default.Person,
-            route = AccountKey,
-            isSelected = navBackStack.last() == AccountKey,
+            route = if (uiState.isAuthenticated) AccountKey else LoginKey,
+            isSelected = if (uiState.isAuthenticated) navBackStack.last() == AccountKey else navBackStack.last() == LoginKey,
             onItemClick = {
-                if (!navBackStack.contains(AccountKey)) navBackStack.add(AccountKey)
+                if (uiState.isAuthenticated) {
+                    if (!navBackStack.contains(AccountKey)) navBackStack.add(
+                        AccountKey
+                    )
+                } else if (!navBackStack.contains(LoginKey)) navBackStack.add(LoginKey)
             })
     )
     val context = LocalContext.current
     val activity = LocalActivity.current
-    Scaffold(topBar = {
-        TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                titleContentColor = MaterialTheme.colorScheme.primary,
-            ),
-            title = { stringResource(R.string.app_name) },
-            navigationIcon = {
-                /**
-                 * Up button should never exit your app. Do not display it
-                 * on the root Screen.
-                 */
-                if (navBackStack.last() != CatalogKey) {
-                    IconButton(onClick = {
-                        navBackStack.navigateUp(
-                            activity!!, context
-                        )
-                    }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                            contentDescription = stringResource(R.string.back_button_content_description)
-                        )
-                    }
-                }
-            },
-        )
-    }, snackbarHost = {
+    Scaffold(snackbarHost = {
         SnackbarHost(hostState = snackbarHostState) { data ->
             CatsSnackbar(snackbarData = data)
         }
     }, bottomBar = {
-        if (navBackStack.last() == CatalogKey || navBackStack.last() == AccountKey) {
+        if (navBackStack.last() == CatalogKey || navBackStack.last() == AccountKey || navBackStack.last() == LoginKey) {
             BottomNavigationBar(
                 availableRoutes = navigationBarAvailableDestinations,
             )
@@ -131,8 +104,12 @@ fun CatsMainContainer(
         MainNavHost(
             modifier = Modifier.padding(paddingValues),
             snackbarHostState = snackbarHostState,
-            navBackStack = navBackStack
-        )
+            navBackStack = navBackStack,
+            onBackAction = {
+                navBackStack.navigateUp(
+                    activity!!, context
+                )
+            })
     })
 }
 

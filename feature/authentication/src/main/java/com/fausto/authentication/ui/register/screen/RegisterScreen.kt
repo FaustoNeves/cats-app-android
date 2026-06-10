@@ -118,7 +118,7 @@ private fun SetForms(
             errorMessage = formState.getErrorMessage(EMAIL_FIELD),
             isEmailField = true,
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(password_text_field_label))
         PasswordOutlinedTextField(
             userInput = passwordInput,
@@ -130,7 +130,7 @@ private fun SetForms(
             },
             errorMessage = formState.getErrorMessage(PASSWORD_FIELD)
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(confirm_password_text_field_label))
         PasswordOutlinedTextField(
             userInput = confirmPasswordInput,

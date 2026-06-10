@@ -108,11 +108,11 @@ dependencies {
     implementation(libs.androidx.compose.material3.icons.extended)
     debugImplementation(libs.androidx.compose.tooling)
 
-
     implementation(project(":core:deeplink"))
     implementation(project(":feature:breeds"))
     implementation(project(":feature:authentication"))
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:texts"))
+    implementation(project(":core:persistence"))
 }

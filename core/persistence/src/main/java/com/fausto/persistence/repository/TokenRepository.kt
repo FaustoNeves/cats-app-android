@@ -8,12 +8,11 @@ import com.fausto.persistence.cryptography.EncryptionManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 class TokenRepository @Inject constructor(
     private val dataStore: DataStore<Preferences>, private val encryption: EncryptionManager
 ) {
+
     companion object {
         val ACCESS_TOKEN_KEY = stringPreferencesKey("access_token")
     }

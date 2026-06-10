@@ -21,9 +21,9 @@ internal fun AccountScreen(
 ) {
     Column(modifier = modifier.padding(8.dp)) {
         IconBackButton(backButtonAction = backButtonAction)
-        if (accountUIState.authenticated) {
-            SetAuthenticatedState(onLogout = onLogout)
-        }
+        Text("Account screen")
+        Spacer(modifier = Modifier.height(18.dp))
+        SetAuthenticatedState(onLogout = onLogout)
     }
 }
 

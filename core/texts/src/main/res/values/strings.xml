@@ -12,10 +12,11 @@
     <string name="gallery_tab_title">Gallery</string>
 
     <!-- Authentication -->
-    <!-- Register -->
-    <string name="register_screen_title">Register Screen</string>
     <string name="email_text_field_label">Email</string>
     <string name="password_text_field_label">Password</string>
+
+    <!-- Register -->
+    <string name="register_screen_title">Register Screen</string>
     <string name="confirm_password_text_field_label">Confirm your password</string>
     <string name="register_confirm_button">Register</string>
     <string name="didnot_receive_an_email">Didn\'t receive an email?</string>
@@ -28,6 +29,8 @@
     <string name="login_button">Log in</string>
     <string name="create_account_notification">Don\'t have an account yet?</string>
     <string name="forgot_password">Forgot your password?</string>
+
+    <!-- Account -->
 
     <!-- TextField component -->
     <string name="text_field_component_label">search breed</string>

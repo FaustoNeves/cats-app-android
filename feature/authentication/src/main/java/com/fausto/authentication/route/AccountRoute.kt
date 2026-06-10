@@ -36,13 +36,9 @@ fun AccountRoute(
         }
     }
 
-    AccountScreen(
-        modifier = modifier,
+    AccountScreen(modifier = modifier,
         accountUIState = accountUIState,
-        accountRedirectionUIState = accountRedirectionUIState,
-        onLogin = { onLogin() },
         onLogout = {
-            accountViewModel.logout()
-        },
-        backButtonAction = { backButtonAction() })
+        accountViewModel.logout()
+    }, backButtonAction = { backButtonAction() })
 }

@@ -24,6 +24,7 @@ data class ResetPasswordKey(val token: String) : NavDeepLinkRecipeKey {
 fun ResetPasswordRoute(
     modifier: Modifier = Modifier,
     resetPasswordViewModel: ResetPasswordViewModel,
+    onBackAction: () -> Unit
 ) {
     val resetPasswordUIState by resetPasswordViewModel.resetPasswordUIState.collectAsStateWithLifecycle()
     val formState by resetPasswordViewModel.formState.collectAsStateWithLifecycle()
@@ -38,5 +39,5 @@ fun ResetPasswordRoute(
         onConfirmResetPassword = {
             resetPasswordViewModel.resetPassword()
         },
-    )
+        onBackAction = { onBackAction() })
 }

@@ -13,6 +13,7 @@ import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPassw
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
+import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 
@@ -26,9 +27,13 @@ fun ResetPasswordScreen(
     togglePasswordVisibility: () -> Unit,
     toggleConfirmPasswordVisibility: () -> Unit,
     onConfirmResetPassword: () -> Unit,
+    onBackAction: () -> Unit,
 ) {
     LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
+            IconBackButton(
+                backButtonAction = { onBackAction() }
+            )
             Text("Password reset")
             if (uiState.successMessage == null) SetForms(
                 uiState = uiState, formState = formState,

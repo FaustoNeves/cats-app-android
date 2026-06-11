@@ -21,7 +21,6 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
      * Refine all authentication screens (login, register, account)
-     * Clean up MainContainer
      * Create delete account endpoint
      *
      * Allow images to be favorited

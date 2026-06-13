@@ -11,20 +11,20 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.fausto.authentication.route.AccountKey
 import com.fausto.authentication.route.AccountRoute
-import com.fausto.authentication.route.ForgotPasswordKey
 import com.fausto.authentication.route.ForgotPasswordRoute
-import com.fausto.authentication.route.LoginKey
 import com.fausto.authentication.route.LoginRoute
-import com.fausto.authentication.route.RegisterKey
 import com.fausto.authentication.route.RegisterRoute
-import com.fausto.authentication.route.ResetPasswordKey
 import com.fausto.authentication.route.ResetPasswordRoute
 import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
-import com.fausto.route.CatalogKey
+import com.fausto.deeplink.AccountKey
+import com.fausto.deeplink.CatalogKey
+import com.fausto.deeplink.DetailsKey
+import com.fausto.deeplink.ForgotPasswordKey
+import com.fausto.deeplink.LoginKey
+import com.fausto.deeplink.RegisterKey
+import com.fausto.deeplink.ResetPasswordKey
 import com.fausto.route.CatalogRoute
-import com.fausto.route.DetailsKey
 import com.fausto.route.DetailsRoute
 import com.fausto.ui.details.viewmodel.DetailsViewModel
 
@@ -76,7 +76,8 @@ fun MainNavHost(
                 }, onForgotPassword = {
                     navBackStack.add(ForgotPasswordKey)
                 }, backButtonAction = {
-                    navBackStack.replaceAll { CatalogKey }
+                    onBackAction()
+//                    navBackStack.replaceAll { CatalogKey }
                 })
             }
             entry<RegisterKey> {

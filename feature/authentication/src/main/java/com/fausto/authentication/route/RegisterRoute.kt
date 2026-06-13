@@ -5,13 +5,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.ui.register.screen.RegisterScreen
 import com.fausto.authentication.ui.register.viewmodel.RegisterViewModel
-import kotlinx.serialization.Serializable
-
-@Serializable
-data object RegisterKey : NavKey
 
 @Composable
 fun RegisterRoute(

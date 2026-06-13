@@ -31,6 +31,11 @@
     <string name="forgot_password">Forgot your password?</string>
 
     <!-- Account -->
+    <string name="account_title">Your account</string>
+
+    <!-- Reset password -->
+    <string name="password_reset_title">Password reset</string>
+    <string name="password_reset_confirm">Confirm</string>
 
     <!-- TextField component -->
     <string name="text_field_component_label">search breed</string>

@@ -8,9 +8,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.designsystem.components.IconBackButton
+import com.fausto.texts.R
 
 @Composable
 internal fun AccountScreen(
@@ -21,7 +23,7 @@ internal fun AccountScreen(
 ) {
     Column(modifier = modifier.padding(8.dp)) {
         IconBackButton(backButtonAction = backButtonAction)
-        Text("Account screen")
+        Text(stringResource(R.string.account_title))
         Spacer(modifier = Modifier.height(18.dp))
         SetAuthenticatedState(onLogout = onLogout)
     }

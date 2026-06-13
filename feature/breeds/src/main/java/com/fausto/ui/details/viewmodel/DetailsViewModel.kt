@@ -6,8 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.common.result.ErrorEvent
 import com.fausto.common.result.ResultWrapper
+import com.fausto.deeplink.DetailsKey
 import com.fausto.domain.usecase.GetBreedDetailsUseCase
-import com.fausto.route.DetailsKey
 import com.fausto.ui.details.viewmodel.viewstate.DetailsUIState
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory

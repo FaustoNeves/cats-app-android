@@ -6,15 +6,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.ui.account.screen.AccountScreen
 import com.fausto.authentication.ui.account.viewmodel.AccountViewModel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountRedirectionUIState
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.serialization.Serializable
-
-@Serializable
-data object AccountKey : NavKey
 
 @Composable
 fun AccountRoute(
@@ -36,9 +31,10 @@ fun AccountRoute(
         }
     }
 
-    AccountScreen(modifier = modifier,
+    AccountScreen(
+        modifier = modifier,
         accountUIState = accountUIState,
         onLogout = {
-        accountViewModel.logout()
-    }, backButtonAction = { backButtonAction() })
+            accountViewModel.logout()
+        }, backButtonAction = { backButtonAction() })
 }

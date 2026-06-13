@@ -3,13 +3,13 @@ package com.fausto.authentication.ui.resetpassword.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
-import com.fausto.authentication.route.ResetPasswordKey
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
+import com.fausto.deeplink.ResetPasswordKey
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject

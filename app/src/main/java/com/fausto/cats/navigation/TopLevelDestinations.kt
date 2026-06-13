@@ -5,10 +5,10 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import com.fausto.authentication.route.AccountKey
-import com.fausto.authentication.route.LoginKey
+import com.fausto.deeplink.AccountKey
+import com.fausto.deeplink.CatalogKey
+import com.fausto.deeplink.LoginKey
 import com.fausto.designsystem.components.BottomBarItem
-import com.fausto.route.CatalogKey
 
 internal val topLevelDestinations = listOf(
     CatalogKey, AccountKey, LoginKey

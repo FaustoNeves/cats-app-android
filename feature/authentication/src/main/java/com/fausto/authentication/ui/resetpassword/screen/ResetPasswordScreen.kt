@@ -8,6 +8,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
@@ -16,6 +17,7 @@ import com.fausto.common.state.FormState
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
+import com.fausto.texts.R
 
 @Composable
 fun ResetPasswordScreen(
@@ -32,9 +34,8 @@ fun ResetPasswordScreen(
     LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
             IconBackButton(
-                backButtonAction = { onBackAction() }
-            )
-            Text("Password reset")
+                backButtonAction = { onBackAction() })
+            Text(stringResource(R.string.password_reset_title))
             if (uiState.successMessage == null) SetForms(
                 uiState = uiState, formState = formState,
                 updatePasswordInput = updatePasswordInput,
@@ -80,7 +81,9 @@ private fun SetForms(
         },
         errorMessage = formState.getErrorMessage(CONFIRM_PASSWORD_FIELD),
     )
-    Button(onClick = { onConfirmResetPassword() }, content = { Text("Confirm") })
+    Button(
+        onClick = { onConfirmResetPassword() },
+        content = { Text(stringResource(R.string.password_reset_confirm)) })
 }
 
 @Composable

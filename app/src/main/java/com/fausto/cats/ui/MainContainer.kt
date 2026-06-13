@@ -14,11 +14,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
-import com.fausto.cats.deeplink.deepLinkPatterns
+import com.fausto.deeplink.deepLinkPatterns
 import com.fausto.cats.navigation.MainNavHost
 import com.fausto.cats.navigation.bottomBarItems
 import com.fausto.cats.navigation.topLevelDestinations
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
+import com.fausto.deeplink.CatalogKey
 import com.fausto.deeplink.DeepLinkMatcher
 import com.fausto.deeplink.DeepLinkRequest
 import com.fausto.deeplink.KeyDecoder
@@ -26,7 +27,6 @@ import com.fausto.deeplink.buildBackStack
 import com.fausto.deeplink.navigateUp
 import com.fausto.designsystem.components.BottomNavigationBar
 import com.fausto.designsystem.components.CatsSnackbar
-import com.fausto.route.CatalogKey
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

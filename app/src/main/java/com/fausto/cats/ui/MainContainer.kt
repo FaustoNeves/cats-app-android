@@ -14,7 +14,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
-import com.fausto.deeplink.deepLinkPatterns
 import com.fausto.cats.navigation.MainNavHost
 import com.fausto.cats.navigation.bottomBarItems
 import com.fausto.cats.navigation.topLevelDestinations
@@ -24,6 +23,7 @@ import com.fausto.deeplink.DeepLinkMatcher
 import com.fausto.deeplink.DeepLinkRequest
 import com.fausto.deeplink.KeyDecoder
 import com.fausto.deeplink.buildBackStack
+import com.fausto.deeplink.deepLinkPatterns
 import com.fausto.deeplink.navigateUp
 import com.fausto.designsystem.components.BottomNavigationBar
 import com.fausto.designsystem.components.CatsSnackbar
@@ -83,6 +83,8 @@ fun MainContainer(
                 navBackStack.navigateUp(
                     activity!!, context
                 )
-            })
+            },
+            isAuthenticated = uiState.isAuthenticated,
+        )
     })
 }

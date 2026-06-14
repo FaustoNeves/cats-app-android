@@ -34,7 +34,8 @@ fun MainNavHost(
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState,
     navBackStack: NavBackStack<NavKey>,
-    onBackAction: () -> Unit
+    onBackAction: () -> Unit,
+    isAuthenticated: Boolean
 ) {
     NavDisplay(
         modifier = modifier,
@@ -67,6 +68,7 @@ fun MainNavHost(
             }
             entry<AccountKey> {
                 AccountRoute(onLogin = {
+                    navBackStack.removeLastOrNull()
                     navBackStack.add(LoginKey)
                 }, backButtonAction = { navBackStack.removeLastOrNull() })
             }
@@ -77,7 +79,6 @@ fun MainNavHost(
                     navBackStack.add(ForgotPasswordKey)
                 }, backButtonAction = {
                     onBackAction()
-//                    navBackStack.replaceAll { CatalogKey }
                 })
             }
             entry<RegisterKey> {
@@ -99,7 +100,13 @@ fun MainNavHost(
                  * Back button action should return to the previous activity/task
                  * */
                 ResetPasswordRoute(
-                    resetPasswordViewModel = viewModel, onBackAction = { onBackAction() })
+                    resetPasswordViewModel = viewModel, onBackAction = {
+                        if (isAuthenticated) {
+                            navBackStack.removeLastOrNull()
+                            navBackStack.add(CatalogKey)
+                            navBackStack.add(AccountKey)
+                        } else onBackAction()
+                    })
             }
         },
     )

@@ -64,6 +64,8 @@ class CatalogViewModel @Inject constructor(
 
     internal fun getBreeds() {
         val searchInput = _catalogUIState.value?.searchInput
+        if (searchBreedJob?.isActive == true) searchBreedJob?.cancel()
+        _catalogUIState.value?.displayNoBreedsFoundNotification?.cancel()
         searchBreedJob = viewModelScope.launch {
             delay(500)
             _catalogUIState.value = _catalogUIState.value?.copy(
@@ -73,7 +75,6 @@ class CatalogViewModel @Inject constructor(
                 noResultsEventId = null,
             )
             if (searchInput?.isNotBlank() == true) {
-                _catalogUIState.value?.displayNoBreedsFoundNotification?.cancel()
                 when (val response = getBreedBySearchUseCase.getBreedsBySearch(searchInput)) {
                     is ResultWrapper.Success -> {
                         _catalogUIState.value = _catalogUIState.value?.copy(

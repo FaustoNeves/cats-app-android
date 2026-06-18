@@ -1,6 +1,5 @@
 package com.fausto.ui.catalog.screen
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -8,11 +7,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -33,8 +29,6 @@ internal fun CatalogScreen(
     onErrorRetryAction: () -> Unit,
     onSearch: () -> Unit,
     updateUserInput: (String) -> Unit,
-    snackbarHostState: SnackbarHostState,
-    notifyEmptyResults: () -> Unit,
 ) {
     Column(
         modifier = modifier.padding(all = 8.dp)
@@ -62,15 +56,12 @@ internal fun CatalogScreen(
             sectionModelList = uiState.catalog,
             onBreedClick = onBreedClick
         )
-        else if (uiState.noResultsEventId != null) EmptyResultState(
-            uiState, snackbarHostState, R.string.no_breeds_found, notifyEmptyResults
-        )
     }
 }
 
 @Composable
-private fun LoadingState(modifier: Modifier = Modifier) {
-    IndeterminateCircularIndicator(modifier = modifier)
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
 }
 
 @Composable
@@ -104,26 +95,6 @@ private fun SuccessState(
                     onItemClick = onBreedClick
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun EmptyResultState(
-    state: CatalogUIState,
-    snackbarHostState: SnackbarHostState,
-    @StringRes message: Int,
-    notifyEmptyResults: () -> Unit,
-) {
-    val noFoundMessage = stringResource(message)
-    LaunchedEffect(state.noResultsEventId) {
-        state.noResultsEventId.let {
-            snackbarHostState.showSnackbar(
-                message = noFoundMessage,
-                withDismissAction = true,
-                duration = SnackbarDuration.Indefinite
-            )
-            notifyEmptyResults()
         }
     }
 }

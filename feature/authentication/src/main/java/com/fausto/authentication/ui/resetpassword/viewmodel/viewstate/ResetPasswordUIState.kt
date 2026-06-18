@@ -9,3 +9,7 @@ data class ResetPasswordUIState(
     val successMessage: String? = null,
     val errorMessage: String? = null,
 )
+
+sealed interface ResetPasswordUIChannel {
+    data class DisplayResetPasswordNotification(val message: String) : ResetPasswordUIChannel
+}

@@ -5,6 +5,7 @@ import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.mapper.toModel
 import com.fausto.authentication.data.service.AuthenticationService
+import com.fausto.authentication.domain.model.AccessTokenModel
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.MessageModel
 import com.fausto.authentication.domain.model.UpdateCredentialsModel
@@ -52,7 +53,7 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
 
     override suspend fun resetPassword(
         token: String, newPassword: String, confirmPassword: String
-    ): ResultWrapper<MessageModel> {
+    ): ResultWrapper<AccessTokenModel> {
         return safeApiCall(
             apiCall = {
                 authenticationService.resetPassword(

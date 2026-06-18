@@ -46,14 +46,14 @@ internal fun RegisterScreen(
     togglePasswordVisibility: () -> Unit,
     toggleConfirmPasswordVisibility: () -> Unit,
     onResendVerification: () -> Unit,
-    backButtonAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(
             modifier = modifier.padding(8.dp)
         ) {
             IconButton(onClick = {
-                backButtonAction()
+                onBackButtonAction()
             }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Default.ArrowBack,
@@ -88,7 +88,7 @@ internal fun RegisterScreen(
                     onResendVerification
                 )
             }
-            if (uiState.isLoading) IndeterminateCircularIndicator()
+            if (uiState.isLoading) LoadingState()
         }
     })
 }
@@ -149,6 +149,11 @@ private fun SetForms(
             Text(stringResource(register_confirm_button))
         }, enabled = !isLoading)
     }
+}
+
+@Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
 }
 
 @Composable

@@ -15,6 +15,7 @@ import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.designsystem.components.IconBackButton
+import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.texts.R
@@ -29,12 +30,12 @@ fun ResetPasswordScreen(
     togglePasswordVisibility: () -> Unit,
     toggleConfirmPasswordVisibility: () -> Unit,
     onConfirmResetPassword: () -> Unit,
-    onBackAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
             IconBackButton(
-                backButtonAction = { onBackAction() })
+                backButtonAction = { onBackButtonAction() })
             Text(stringResource(R.string.password_reset_title))
             if (uiState.successMessage == null) SetForms(
                 uiState = uiState, formState = formState,
@@ -45,7 +46,8 @@ fun ResetPasswordScreen(
                 onConfirmResetPassword = onConfirmResetPassword,
             )
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
-            if (uiState.successMessage != null) SuccessState(uiState.successMessage)
+            if (uiState.isLoading) LoadingState()
+//            if (uiState.successMessage != null) SuccessState(uiState.successMessage)
         }
     })
 }
@@ -87,11 +89,16 @@ private fun SetForms(
 }
 
 @Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
+}
+
+@Composable
 private fun ErrorState(errorMessage: String) {
     Text(errorMessage)
 }
 
-@Composable
-private fun SuccessState(successMessage: String) {
-    Text(successMessage)
-}
+//@Composable
+//private fun SuccessState(successMessage: String) {
+//    Text(successMessage)
+//}

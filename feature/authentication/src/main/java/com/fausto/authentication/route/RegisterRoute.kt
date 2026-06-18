@@ -12,7 +12,7 @@ import com.fausto.authentication.ui.register.viewmodel.RegisterViewModel
 fun RegisterRoute(
     modifier: Modifier = Modifier,
     registerViewModel: RegisterViewModel = hiltViewModel(),
-    backButtonAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     val registerUIState by registerViewModel.registerViewState.collectAsStateWithLifecycle()
     RegisterScreen(
@@ -29,5 +29,5 @@ fun RegisterRoute(
         updateConfirmPasswordInput = { registerViewModel.updateConfirmPasswordInput(it) },
         togglePasswordVisibility = { registerViewModel.togglePasswordVisibility() },
         toggleConfirmPasswordVisibility = { registerViewModel.toggleConfirmPasswordVisibility() },
-        backButtonAction = { backButtonAction() })
+        onBackButtonAction = { onBackButtonAction() })
 }

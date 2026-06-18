@@ -27,13 +27,13 @@ fun ForgotPasswordScreen(
     uiState: ForgotPasswordUIState,
     onUpdateEmailUserInput: (String) -> Unit,
     onSendPasswordResetEmail: () -> Unit,
-    onBackAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
             IconButton(
                 onClick = {
-                    onBackAction()
+                    onBackButtonAction()
                 },
             ) {
                 Icon(

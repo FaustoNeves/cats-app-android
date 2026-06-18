@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.designsystem.components.IconBackButton
+import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.texts.R
 
 @Composable
@@ -19,10 +20,10 @@ internal fun AccountScreen(
     modifier: Modifier = Modifier,
     accountUIState: AccountUIState,
     onLogout: () -> Unit,
-    backButtonAction: () -> Unit
+    onBackButtonAction: () -> Unit
 ) {
     Column(modifier = modifier.padding(8.dp)) {
-        IconBackButton(backButtonAction = backButtonAction)
+        IconBackButton(backButtonAction = onBackButtonAction)
         Text(stringResource(R.string.account_title))
         Spacer(modifier = Modifier.height(18.dp))
         SetAuthenticatedState(onLogout = onLogout)
@@ -40,4 +41,9 @@ private fun SetAuthenticatedState(onLogout: () -> Unit) {
     }, content = {
         Text("Logout")
     })
+}
+
+@Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
 }

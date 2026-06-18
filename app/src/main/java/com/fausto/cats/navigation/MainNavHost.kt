@@ -48,7 +48,6 @@ fun MainNavHost(
         entryProvider = entryProvider {
             entry<CatalogKey> {
                 CatalogRoute(
-                    snackbarHostState = snackbarHostState,
                     onBreedClick = { breedId, referenceImageId ->
                         navBackStack.add(
                             DetailsKey(
@@ -56,13 +55,14 @@ fun MainNavHost(
                             )
                         )
                     },
+                    snackbarHostState = snackbarHostState,
                 )
             }
             entry<DetailsKey> { detailsKey ->
                 val viewModel = hiltViewModel<DetailsViewModel, DetailsViewModel.Factory>(
                     creationCallback = { factory -> factory.create(detailsKey) })
                 DetailsRoute(
-                    breedDetailsViewModel = viewModel, backButtonAction = {
+                    breedDetailsViewModel = viewModel, onBackButtonAction = {
                         navBackStack.removeLastOrNull()
                     })
             }
@@ -70,25 +70,25 @@ fun MainNavHost(
                 AccountRoute(onLogin = {
                     navBackStack.removeLastOrNull()
                     navBackStack.add(LoginKey)
-                }, backButtonAction = { navBackStack.removeLastOrNull() })
+                }, onBackButtonAction = { navBackStack.removeLastOrNull() })
             }
             entry<LoginKey> {
                 LoginRoute(onLoginSuccess = { navBackStack.removeLastOrNull() }, onRegister = {
                     navBackStack.add(RegisterKey)
                 }, onForgotPassword = {
                     navBackStack.add(ForgotPasswordKey)
-                }, backButtonAction = {
+                }, onBackButtonAction = {
                     onBackAction()
                 })
             }
             entry<RegisterKey> {
                 RegisterRoute(
-                    backButtonAction = {
+                    onBackButtonAction = {
                         navBackStack.removeLastOrNull()
                     })
             }
             entry<ForgotPasswordKey> {
-                ForgotPasswordRoute(onBackAction = { navBackStack.removeLastOrNull() })
+                ForgotPasswordRoute(onBackButtonAction = { navBackStack.removeLastOrNull() })
             }
             entry<ResetPasswordKey> { resetPasswordKey ->
                 val viewModel =
@@ -100,13 +100,19 @@ fun MainNavHost(
                  * Back button action should return to the previous activity/task
                  * */
                 ResetPasswordRoute(
-                    resetPasswordViewModel = viewModel, onBackAction = {
+                    resetPasswordViewModel = viewModel,
+                    onResetPassword = {
+                        navBackStack.removeLastOrNull()
+                        navBackStack.add(AccountKey)
+                    },
+                    onBackButtonAction = {
                         if (isAuthenticated) {
                             navBackStack.removeLastOrNull()
                             navBackStack.add(CatalogKey)
                             navBackStack.add(AccountKey)
                         } else onBackAction()
-                    })
+                    }, snackbarHostState = snackbarHostState
+                )
             }
         },
     )

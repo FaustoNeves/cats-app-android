@@ -3,6 +3,7 @@ package com.fausto.authentication.data.service
 import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
+import com.fausto.authentication.data.dto.response.AccessTokenDTO
 import com.fausto.authentication.data.dto.response.LoginResponseDTO
 import com.fausto.authentication.data.dto.response.UpdateCredentialsResponseDTO
 import com.fausto.authentication.data.dto.response.MessageResponseDTO
@@ -25,7 +26,7 @@ interface AuthenticationService {
     suspend fun forgotPassword(@Body userRequestDTO: UserRequestDTO): Response<MessageResponseDTO>
 
     @POST("auth/reset-password")
-    suspend fun resetPassword(@Body resetPasswordRequestDTO: ResetPasswordRequestDTO): Response<MessageResponseDTO>
+    suspend fun resetPassword(@Body resetPasswordRequestDTO: ResetPasswordRequestDTO): Response<AccessTokenDTO>
 
     @POST("auth/update-credentials")
     suspend fun updateCredentials(@Body updateCredentialsDTO: UpdateCredentialsRequestDTO): Response<UpdateCredentialsResponseDTO>

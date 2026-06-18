@@ -11,7 +11,7 @@ import com.fausto.ui.details.viewmodel.DetailsViewModel
 fun DetailsRoute(
     modifier: Modifier = Modifier,
     breedDetailsViewModel: DetailsViewModel,
-    backButtonAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     val detailsUIState by breedDetailsViewModel.detailsUIState.observeAsState()
     detailsUIState?.let { screenState ->
@@ -21,9 +21,9 @@ fun DetailsRoute(
             onErrorRetryAction = {
                 breedDetailsViewModel.getBreedDetail()
             },
-            backButtonAction = {
+            onBackButtonAction = {
                 breedDetailsViewModel.setStateToDismissed()
-                backButtonAction()
+                onBackButtonAction()
             },
         )
     }

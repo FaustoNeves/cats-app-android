@@ -8,25 +8,26 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fausto.authentication.ui.account.screen.AccountScreen
 import com.fausto.authentication.ui.account.viewmodel.AccountViewModel
-import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountRedirectionUIState
+import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountRedirectionUIChannel
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.consumeAsFlow
 
 @Composable
 fun AccountRoute(
     modifier: Modifier = Modifier,
     accountViewModel: AccountViewModel = hiltViewModel(),
     onLogin: () -> Unit,
-    backButtonAction: () -> Unit
+    onBackButtonAction: () -> Unit
 ) {
     val accountUIState by accountViewModel.accountUIState.collectAsStateWithLifecycle()
-    val accountRedirectionUIState = accountViewModel.accountRedirectionUIState
+    val accountRedirectionUIChannel = accountViewModel.accountRedirectionUIChannel.consumeAsFlow()
 
     LaunchedEffect(
-        accountRedirectionUIState,
+        accountRedirectionUIChannel,
     ) {
-        accountRedirectionUIState.collectLatest { event ->
+        accountRedirectionUIChannel.collectLatest { event ->
             when (event) {
-                AccountRedirectionUIState.NavigateToLoginScreen -> onLogin()
+                AccountRedirectionUIChannel.NavigateToLoginScreen -> onLogin()
             }
         }
     }
@@ -36,5 +37,5 @@ fun AccountRoute(
         accountUIState = accountUIState,
         onLogout = {
             accountViewModel.logout()
-        }, backButtonAction = { backButtonAction() })
+        }, onBackButtonAction = { onBackButtonAction() })
 }

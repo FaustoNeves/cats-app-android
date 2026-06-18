@@ -43,14 +43,14 @@ fun LoginScreen(
     updateEmailInput: (String) -> Unit,
     updatePasswordInput: (String) -> Unit,
     togglePasswordVisibility: () -> Unit,
-    backButtonAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
         Column(
             modifier = modifier.padding(8.dp)
         ) {
             IconBackButton(
-                backButtonAction = { backButtonAction() })
+                backButtonAction = { onBackButtonAction() })
             Text(stringResource(R.string.login_title))
             Spacer(modifier = Modifier.height(18.dp))
             SetForms(
@@ -69,7 +69,7 @@ fun LoginScreen(
             if (uiState.isAuthenticated) SuccessState(
                 loginRedirectionUIState, lifecycleOwner, onLoginSuccess
             )
-            if (uiState.isLoading) IndeterminateCircularIndicator()
+            if (uiState.isLoading) LoadingState()
         }
     })
 }
@@ -120,6 +120,11 @@ private fun SetForms(
         modifier = Modifier.clickable { onForgotPassword() },
         text = stringResource(R.string.forgot_password)
     )
+}
+
+@Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
 }
 
 @Composable

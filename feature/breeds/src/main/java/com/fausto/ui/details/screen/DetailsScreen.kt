@@ -34,7 +34,7 @@ internal fun DetailsScreen(
     modifier: Modifier = Modifier,
     uiState: DetailsUIState,
     onErrorRetryAction: () -> Unit,
-    backButtonAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     Column(
         modifier = modifier.padding(all = 8.dp)
@@ -43,14 +43,14 @@ internal fun DetailsScreen(
         else if (uiState.errorEvent != null) ErrorState(
             modifier = modifier.fillMaxSize(),
             errorMessage = uiState.errorEvent.message,
-            backButtonAction = backButtonAction,
+            backButtonAction = onBackButtonAction,
             retryAction = onErrorRetryAction,
         )
         else if (uiState.details != null) SuccessState(
             modifier = modifier,
             breedModel = uiState.details.breedModel,
             breedImages = uiState.details.breedImageModel,
-            backButtonAction = backButtonAction,
+            backButtonAction = onBackButtonAction,
         )
     }
 }

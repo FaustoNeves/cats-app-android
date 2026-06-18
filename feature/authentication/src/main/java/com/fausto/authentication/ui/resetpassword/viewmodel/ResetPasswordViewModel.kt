@@ -3,6 +3,7 @@ package com.fausto.authentication.ui.resetpassword.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
+import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIChannel
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
@@ -10,10 +11,12 @@ import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.deeplink.ResetPasswordKey
+import com.fausto.persistence.repository.TokenRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -22,7 +25,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = ResetPasswordViewModel.Factory::class)
 class ResetPasswordViewModel @AssistedInject constructor(
     @Assisted private val navKey: ResetPasswordKey,
-    private val resetPasswordUseCase: ResetPasswordUseCase
+    private val resetPasswordUseCase: ResetPasswordUseCase,
+    private val tokenRepository: TokenRepository
 ) : ViewModel() {
 
     @AssistedFactory
@@ -30,12 +34,13 @@ class ResetPasswordViewModel @AssistedInject constructor(
         fun create(resetPasswordKey: ResetPasswordKey): ResetPasswordViewModel
     }
 
-    private
-
-    val _resetPasswordUIState: MutableStateFlow<ResetPasswordUIState> = MutableStateFlow(
+    private val _resetPasswordUIState: MutableStateFlow<ResetPasswordUIState> = MutableStateFlow(
         ResetPasswordUIState()
     )
     val resetPasswordUIState: StateFlow<ResetPasswordUIState> = _resetPasswordUIState
+
+    private val _resetPasswordUIChannel = Channel<ResetPasswordUIChannel>()
+    val resetPasswordUIChannel = _resetPasswordUIChannel
 
     private val _formState: MutableStateFlow<FormState> = MutableStateFlow(FormState())
     val formState: StateFlow<FormState> = _formState
@@ -97,13 +102,17 @@ class ResetPasswordViewModel @AssistedInject constructor(
                 }
 
                 is ResultWrapper.Success -> {
+                    tokenRepository.saveToken(response.data.accessToken)
                     _resetPasswordUIState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = response.data.message,
-                            errorMessage = null
                         )
                     }
+                    _resetPasswordUIChannel.send(
+                        ResetPasswordUIChannel.DisplayResetPasswordNotification(
+                            message = response.data.message
+                        )
+                    )
                 }
             }
         }

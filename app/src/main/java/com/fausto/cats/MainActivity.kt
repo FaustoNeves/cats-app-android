@@ -24,7 +24,8 @@ class MainActivity : ComponentActivity() {
      * user is redirected to login screen. It should go to account screen.
      * This happens because parent of reset password screen is login screen
      *
-     * */
+     * Catalog screen searching text field is out of syncl
+     * * */
     /**
      * Add deeplink for user after validating account
      * Add jwt token in okhttp after login or creating account

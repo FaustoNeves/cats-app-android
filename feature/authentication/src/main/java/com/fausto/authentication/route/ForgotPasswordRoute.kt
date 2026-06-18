@@ -12,7 +12,7 @@ import com.fausto.authentication.ui.forgotpassword.viewmodel.ForgotPasswordViewM
 fun ForgotPasswordRoute(
     modifier: Modifier = Modifier,
     viewModel: ForgotPasswordViewModel = hiltViewModel(),
-    onBackAction: () -> Unit
+    onBackButtonAction: () -> Unit
 ) {
     val forgotPasswordUIState by viewModel.forgotPasswordUIState.collectAsStateWithLifecycle()
     ForgotPasswordScreen(
@@ -20,6 +20,6 @@ fun ForgotPasswordRoute(
         uiState = forgotPasswordUIState,
         onUpdateEmailUserInput = { viewModel.updateUserEmailInput(it) },
         onSendPasswordResetEmail = { viewModel.sendPasswordEmailVerification() },
-        onBackAction = { onBackAction() },
+        onBackButtonAction = { onBackButtonAction() },
     )
 }

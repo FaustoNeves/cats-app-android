@@ -1,5 +1,6 @@
 package com.fausto.authentication.domain.repository
 
+import com.fausto.authentication.domain.model.AccessTokenModel
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.MessageModel
 import com.fausto.authentication.domain.model.UpdateCredentialsModel
@@ -15,7 +16,7 @@ interface AuthenticationRepository {
     suspend fun forgotPassword(email: String): ResultWrapper<MessageModel>
     suspend fun resetPassword(
         token: String, newPassword: String, confirmPassword: String
-    ): ResultWrapper<MessageModel>
+    ): ResultWrapper<AccessTokenModel>
 
     suspend fun updateCredentials(
         currentPassword: String, newEmail: String?, newPassword: String?

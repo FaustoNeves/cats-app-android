@@ -16,7 +16,7 @@ fun LoginRoute(
     onLoginSuccess: () -> Unit,
     onRegister: () -> Unit,
     onForgotPassword: () -> Unit,
-    backButtonAction: () -> Unit
+    onBackButtonAction: () -> Unit
 ) {
     val loginUIState by loginViewModel.loginUIState.collectAsStateWithLifecycle()
     val loginRedirectionUIState = loginViewModel.loginRedirectionUIState
@@ -33,5 +33,5 @@ fun LoginRoute(
         updateEmailInput = { loginViewModel.updateEmailInput(it) },
         updatePasswordInput = { loginViewModel.updatePasswordInput(it) },
         togglePasswordVisibility = { loginViewModel.togglePasswordVisibility() },
-        backButtonAction = { backButtonAction() })
+        onBackButtonAction = { onBackButtonAction() })
 }

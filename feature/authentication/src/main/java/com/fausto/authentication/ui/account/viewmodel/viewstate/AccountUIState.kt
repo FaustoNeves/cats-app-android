@@ -4,6 +4,6 @@ data class AccountUIState(
     val isLoading: Boolean = false,
 )
 
-sealed interface AccountRedirectionUIState {
-    object NavigateToLoginScreen : AccountRedirectionUIState
+sealed interface AccountRedirectionUIChannel {
+    object NavigateToLoginScreen : AccountRedirectionUIChannel
 }

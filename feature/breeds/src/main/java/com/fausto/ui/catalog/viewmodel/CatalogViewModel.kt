@@ -9,9 +9,11 @@ import com.fausto.common.result.ResultWrapper
 import com.fausto.domain.model.SectionModel
 import com.fausto.domain.usecase.GetBreedsBySearchUseCase
 import com.fausto.domain.usecase.GetBreedsUseCase
+import com.fausto.ui.catalog.viewmodel.viewstate.CatalogUINotificationChannel
 import com.fausto.ui.catalog.viewmodel.viewstate.CatalogUIState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -36,10 +38,11 @@ class CatalogViewModel @Inject constructor(
 
     private var searchBreedJob: Job? = null
 
-
-    internal fun getBreedsWithinCoroutines() {
+    private fun getBreedsWithinCoroutines() {
         viewModelScope.launch {
-            _catalogUIState.value = _catalogUIState.value?.copy(isLoading = true)
+            _catalogUIState.value = _catalogUIState.value?.copy(
+                isLoading = true,
+            )
             when (val response = getBreedsUseCase.getBreedsWithinCoroutines()) {
                 is ResultWrapper.Success -> {
                     val sectionModelsList =
@@ -61,28 +64,33 @@ class CatalogViewModel @Inject constructor(
 
     internal fun getBreeds() {
         val searchInput = _catalogUIState.value?.searchInput
-        if (searchBreedJob?.isActive == true) searchBreedJob?.cancel()
         searchBreedJob = viewModelScope.launch {
             delay(500)
             _catalogUIState.value = _catalogUIState.value?.copy(
-                isLoading = true, catalog = null, errorEvent = null, noResultsEventId = null
+                isLoading = true,
+                catalog = null,
+                errorEvent = null,
+                noResultsEventId = null,
             )
             if (searchInput?.isNotBlank() == true) {
+                _catalogUIState.value?.displayNoBreedsFoundNotification?.cancel()
                 when (val response = getBreedBySearchUseCase.getBreedsBySearch(searchInput)) {
                     is ResultWrapper.Success -> {
+                        _catalogUIState.value = _catalogUIState.value?.copy(
+                            isLoading = false,
+                        )
                         if (response.data.isNotEmpty()) {
                             val sectionModelsList =
                                 SectionModel(breedsList = response.data).buildAllSections(
                                     searchInput
                                 )
                             _catalogUIState.value = _catalogUIState.value?.copy(
-                                isLoading = false, catalog = sectionModelsList
+                                catalog = sectionModelsList
                             )
                         } else {
-                            _catalogUIState.value = _catalogUIState.value?.copy(
-                                isLoading = false,
-                                catalog = null,
-                                noResultsEventId = UUID.randomUUID().mostSignificantBits
+                            _catalogUIState.value?.displayNoBreedsFoundNotification = Channel()
+                            _catalogUIState.value?.displayNoBreedsFoundNotification?.send(
+                                CatalogUINotificationChannel.DisplayNoBreedsFoundNotification
                             )
                         }
                     }
@@ -97,11 +105,5 @@ class CatalogViewModel @Inject constructor(
                 getBreedsWithinCoroutines()
             }
         }
-    }
-
-    fun clearStateForNoResults() {
-        _catalogUIState.value = _catalogUIState.value?.copy(
-            isLoading = false, catalog = null, noResultsEventId = null
-        )
     }
 }

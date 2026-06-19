@@ -20,13 +20,8 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Bug: when authenticated/loged in, if you go to reset password screen via deeplink and press back,
-     * user is redirected to login screen. It should go to account screen.
-     * This happens because parent of reset password screen is login screen
+     * Refactor cooldowns
      *
-     * Catalog screen searching text field is out of syncl
-     * * */
-    /**
      * Add deeplink for user after validating account
      * Add jwt token in okhttp after login or creating account
      * Refine all authentication screens (login, register, account)

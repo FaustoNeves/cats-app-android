@@ -70,7 +70,9 @@ fun MainNavHost(
                 AccountRoute(onLogin = {
                     navBackStack.removeLastOrNull()
                     navBackStack.add(LoginKey)
-                }, onBackButtonAction = { navBackStack.removeLastOrNull() })
+                }, onBackButtonAction = {
+                    onBackAction()
+                })
             }
             entry<LoginKey> {
                 LoginRoute(onLoginSuccess = { navBackStack.removeLastOrNull() }, onRegister = {
@@ -100,18 +102,16 @@ fun MainNavHost(
                  * Back button action should return to the previous activity/task
                  * */
                 ResetPasswordRoute(
-                    resetPasswordViewModel = viewModel,
-                    onResetPassword = {
+                    resetPasswordViewModel = viewModel, onResetPassword = {
+                    navBackStack.removeLastOrNull()
+                    navBackStack.add(AccountKey)
+                }, onBackButtonAction = {
+                    if (isAuthenticated) {
                         navBackStack.removeLastOrNull()
+                        navBackStack.add(CatalogKey)
                         navBackStack.add(AccountKey)
-                    },
-                    onBackButtonAction = {
-                        if (isAuthenticated) {
-                            navBackStack.removeLastOrNull()
-                            navBackStack.add(CatalogKey)
-                            navBackStack.add(AccountKey)
-                        } else onBackAction()
-                    }, snackbarHostState = snackbarHostState
+                    } else onBackAction()
+                }, snackbarHostState = snackbarHostState
                 )
             }
         },

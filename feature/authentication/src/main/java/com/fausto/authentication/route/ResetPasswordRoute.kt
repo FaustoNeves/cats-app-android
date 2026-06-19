@@ -10,7 +10,7 @@ import com.fausto.authentication.ui.resetpassword.screen.ResetPasswordScreen
 import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIChannel
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 
 @Composable
 fun ResetPasswordRoute(
@@ -22,19 +22,14 @@ fun ResetPasswordRoute(
 ) {
     val resetPasswordUIState by resetPasswordViewModel.resetPasswordUIState.collectAsStateWithLifecycle()
     val formState by resetPasswordViewModel.formState.collectAsStateWithLifecycle()
-    val resetPasswordUIChannel =
-        resetPasswordViewModel.resetPasswordUIChannel.consumeAsFlow()
 
-    LaunchedEffect(resetPasswordUIChannel) {
+    LaunchedEffect(resetPasswordUIState.resetPasswordUIChannel) {
         /**
          * Add token to retrofit header and login user
          * */
-        resetPasswordUIChannel.collectLatest { event ->
+        resetPasswordUIState.resetPasswordUIChannel.receiveAsFlow().collectLatest { event ->
             when (event) {
                 is ResetPasswordUIChannel.DisplayResetPasswordNotification -> {
-                    snackbarHostState.showSnackbar(
-                        message = event.message
-                    )
                     onResetPassword()
                 }
             }

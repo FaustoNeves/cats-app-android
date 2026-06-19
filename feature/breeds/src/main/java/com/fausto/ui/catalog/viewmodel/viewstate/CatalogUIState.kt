@@ -10,7 +10,7 @@ data class CatalogUIState(
     val searchInput: String = "",
     val errorEvent: ErrorEvent? = null,
     val noResultsEventId: Long? = null,
-    var displayNoBreedsFoundNotification: Channel<CatalogUINotificationChannel>? = Channel()
+    var displayNoBreedsFoundNotification: Channel<CatalogUINotificationChannel> = Channel()
 )
 
 sealed interface CatalogUINotificationChannel {

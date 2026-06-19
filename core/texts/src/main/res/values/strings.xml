@@ -34,8 +34,9 @@
     <string name="account_title">Your account</string>
 
     <!-- Reset password -->
-    <string name="password_reset_title">Password reset</string>
+    <string name="password_reset_title">Choose a new password</string>
     <string name="password_reset_confirm">Confirm</string>
+    <string name="redirect_to_account">Taking you back you in %s…</string>
 
     <!-- TextField component -->
     <string name="text_field_component_label">search breed</string>

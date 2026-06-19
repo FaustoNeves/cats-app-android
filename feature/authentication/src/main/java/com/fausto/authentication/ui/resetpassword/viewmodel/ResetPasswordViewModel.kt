@@ -16,7 +16,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -38,9 +38,6 @@ class ResetPasswordViewModel @AssistedInject constructor(
         ResetPasswordUIState()
     )
     val resetPasswordUIState: StateFlow<ResetPasswordUIState> = _resetPasswordUIState
-
-    private val _resetPasswordUIChannel = Channel<ResetPasswordUIChannel>()
-    val resetPasswordUIChannel = _resetPasswordUIChannel
 
     private val _formState: MutableStateFlow<FormState> = MutableStateFlow(FormState())
     val formState: StateFlow<FormState> = _formState
@@ -105,16 +102,26 @@ class ResetPasswordViewModel @AssistedInject constructor(
                     tokenRepository.saveToken(response.data.accessToken)
                     _resetPasswordUIState.update {
                         it.copy(
-                            isLoading = false,
+                            isLoading = false, successMessage = response.data.message
                         )
                     }
-                    _resetPasswordUIChannel.send(
-                        ResetPasswordUIChannel.DisplayResetPasswordNotification(
-                            message = response.data.message
-                        )
-                    )
+                    startCountdownToRedirectToAccount()
                 }
             }
+        }
+    }
+
+    private fun startCountdownToRedirectToAccount() {
+        viewModelScope.launch {
+            var countdown = _resetPasswordUIState.value.countdownStartsAt
+            while (_resetPasswordUIState.value.countdownEndsAt < _resetPasswordUIState.value.countdownStartsAt) {
+                delay(1000)
+                _resetPasswordUIState.update { it.copy(countdownStartsAt = countdown) }
+                countdown--
+            }
+            _resetPasswordUIState.value.resetPasswordUIChannel.send(
+                ResetPasswordUIChannel.DisplayResetPasswordNotification
+            )
         }
     }
 }

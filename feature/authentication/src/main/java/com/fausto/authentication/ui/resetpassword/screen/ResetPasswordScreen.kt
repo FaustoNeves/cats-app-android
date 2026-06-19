@@ -37,6 +37,7 @@ fun ResetPasswordScreen(
             IconBackButton(
                 backButtonAction = { onBackButtonAction() })
             Text(stringResource(R.string.password_reset_title))
+            Spacer(modifier = Modifier.height(16.dp))
             if (uiState.successMessage == null) SetForms(
                 uiState = uiState, formState = formState,
                 updatePasswordInput = updatePasswordInput,
@@ -45,9 +46,11 @@ fun ResetPasswordScreen(
                 toggleConfirmPasswordVisibility = toggleConfirmPasswordVisibility,
                 onConfirmResetPassword = onConfirmResetPassword,
             )
-            if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
             if (uiState.isLoading) LoadingState()
-//            if (uiState.successMessage != null) SuccessState(uiState.successMessage)
+            if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
+            if (uiState.successMessage != null) SuccessState(
+                uiState.successMessage, uiState.countdownStartsAt
+            )
         }
     })
 }
@@ -98,7 +101,8 @@ private fun ErrorState(errorMessage: String) {
     Text(errorMessage)
 }
 
-//@Composable
-//private fun SuccessState(successMessage: String) {
-//    Text(successMessage)
-//}
+@Composable
+private fun SuccessState(successMessage: String, countdownToRedirectToAccount: Int) {
+    Text(successMessage)
+    Text(stringResource(R.string.redirect_to_account, countdownToRedirectToAccount))
+}

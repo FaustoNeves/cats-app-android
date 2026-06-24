@@ -4,6 +4,7 @@ import com.fausto.authentication.domain.model.AccessTokenModel
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.MessageModel
 import com.fausto.authentication.domain.model.UpdateCredentialsModel
+import com.fausto.authentication.domain.model.UserProfileModel
 import com.fausto.common.result.ResultWrapper
 
 interface AuthenticationRepository {
@@ -21,4 +22,6 @@ interface AuthenticationRepository {
     suspend fun updateCredentials(
         currentPassword: String, newEmail: String?, newPassword: String?
     ): ResultWrapper<UpdateCredentialsModel>
+
+    suspend fun userProfile(): ResultWrapper<UserProfileModel>
 }

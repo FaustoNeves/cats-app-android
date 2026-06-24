@@ -3,11 +3,10 @@ package com.fausto.deeplink
 import androidx.core.net.toUri
 import androidx.navigation3.runtime.NavKey
 
-//    "catsapp://auth/verification-success/token=$token"
-//    "catsapp:auth/verification-expired"
-//    "catsapp://auth/verification-invalid"
-//    "catsapp://auth/verification-error"
-//    "catsapp://auth/reset-password?token=abc123"
+//    "catsapp://auth/invalid-link"
+//    "catsapp://auth/verification-success?token=$token"
+//    "catsapp://auth/reset-password?token=$token"
+//    "catsapp://auth/email-change-success?token=$token"
 
 val deepLinkPatterns: List<DeepLinkPattern<out NavKey>> = listOf(
     /**"catsapp://auth/reset-password?token=abc123"*/

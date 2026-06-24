@@ -1,6 +1,7 @@
 package com.fausto.network.cats.di
 
 import com.fausto.network.BuildConfig
+import com.fausto.network.cats.apihelper.AuthInterceptor
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -24,13 +25,13 @@ internal object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient {
-        return OkHttpClient.Builder().build()
+    fun providesOkHttpClient(authInterceptor: AuthInterceptor): OkHttpClient {
+        return OkHttpClient.Builder().addInterceptor(authInterceptor).build()
     }
 
     @Provides
     @Singleton
-    fun provideRetrofit(
+    fun providesRetrofit(
         json: Json, client: OkHttpClient
     ): Retrofit {
         val contentType = "application/json".toMediaType()

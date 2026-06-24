@@ -26,12 +26,12 @@ internal fun AccountScreen(
         IconBackButton(backButtonAction = onBackButtonAction)
         Text(stringResource(R.string.account_title))
         Spacer(modifier = Modifier.height(18.dp))
-        SetAuthenticatedState(onLogout = onLogout)
+        SetAuthenticatedState(onLogout = onLogout, userEmail = accountUIState.userEmail)
     }
 }
 
 @Composable
-private fun SetAuthenticatedState(onLogout: () -> Unit) {
+private fun SetAuthenticatedState(onLogout: () -> Unit, userEmail: String?) {
     Text("Edit my data")
     Spacer(modifier = Modifier.height(8.dp))
     Text("Delete account")
@@ -41,9 +41,22 @@ private fun SetAuthenticatedState(onLogout: () -> Unit) {
     }, content = {
         Text("Logout")
     })
+    if (userEmail != null) {
+        Text(userEmail)
+    }
 }
 
 @Composable
 private fun LoadingState() {
     IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState() {
+
+}
+
+@Composable
+private fun SuccessState() {
+
 }

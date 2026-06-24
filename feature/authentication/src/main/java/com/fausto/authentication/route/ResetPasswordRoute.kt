@@ -1,6 +1,5 @@
 package com.fausto.authentication.route
 
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,15 +17,10 @@ fun ResetPasswordRoute(
     resetPasswordViewModel: ResetPasswordViewModel,
     onResetPassword: () -> Unit,
     onBackButtonAction: () -> Unit,
-    snackbarHostState: SnackbarHostState
 ) {
     val resetPasswordUIState by resetPasswordViewModel.resetPasswordUIState.collectAsStateWithLifecycle()
-    val formState by resetPasswordViewModel.formState.collectAsStateWithLifecycle()
 
     LaunchedEffect(resetPasswordUIState.resetPasswordUIChannel) {
-        /**
-         * Add token to retrofit header and login user
-         * */
         resetPasswordUIState.resetPasswordUIChannel.receiveAsFlow().collectLatest { event ->
             when (event) {
                 is ResetPasswordUIChannel.DisplayResetPasswordNotification -> {
@@ -39,7 +33,6 @@ fun ResetPasswordRoute(
     ResetPasswordScreen(
         modifier = modifier,
         uiState = resetPasswordUIState,
-        formState = formState,
         updatePasswordInput = { resetPasswordViewModel.updatePasswordInput(it) },
         updateConfirmPasswordInput = { resetPasswordViewModel.updateConfirmPasswordInput(it) },
         togglePasswordVisibility = { resetPasswordViewModel.togglePasswordVisibility() },

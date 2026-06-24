@@ -20,10 +20,8 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Refactor cooldowns
-     *
-     * Add deeplink for user after validating account
      * Add jwt token in okhttp after login or creating account
+     * Add deeplink for user after validating account
      * Refine all authentication screens (login, register, account)
      * Add attribute name to user in my account screen
      * Create delete account endpoint
@@ -33,7 +31,6 @@ class MainActivity : ComponentActivity() {
      * Only authenticated users can favorite
      *
      * Add fixed time for forgot password endpoint
-     * Add success scree for user adding new password
      * */
     private var deepLink by mutableStateOf<Uri?>(null)
 

@@ -39,9 +39,6 @@ class ResetPasswordViewModel @AssistedInject constructor(
     )
     val resetPasswordUIState: StateFlow<ResetPasswordUIState> = _resetPasswordUIState
 
-    private val _formState: MutableStateFlow<FormState> = MutableStateFlow(FormState())
-    val formState: StateFlow<FormState> = _formState
-
     fun updatePasswordInput(input: String) {
         clearFormFieldError(PASSWORD_FIELD)
         _resetPasswordUIState.update {
@@ -69,8 +66,16 @@ class ResetPasswordViewModel @AssistedInject constructor(
     }
 
     private fun clearFormFieldError(field: String) {
-        if (_formState.value.hasError(field)) {
-            _formState.update { FormState(it.clearFormError(field)) }
+        if (_resetPasswordUIState.value.formState.hasError(field)) {
+            _resetPasswordUIState.update {
+                it.copy(
+                    formState = FormState(
+                        it.formState.clearFormError(
+                            field
+                        )
+                    )
+                )
+            }
             _resetPasswordUIState.update { it.copy(errorMessage = null) }
         }
     }
@@ -92,9 +97,13 @@ class ResetPasswordViewModel @AssistedInject constructor(
                         )
                     }
                     if (response.code.equals(VALIDATION_ERROR) && response.formFieldErrorMessage.isNotEmpty()) {
-                        _formState.value = FormState(response.formFieldErrorMessage.associate {
-                            it.field to it.description
-                        })
+                        _resetPasswordUIState.update {
+                            it.copy(
+                                formState = FormState(response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                    formFieldErrorMessage.field to formFieldErrorMessage.description
+                                })
+                            )
+                        }
                     }
                 }
 

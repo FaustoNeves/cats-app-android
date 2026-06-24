@@ -24,7 +24,6 @@ import com.fausto.texts.R
 fun ResetPasswordScreen(
     modifier: Modifier = Modifier,
     uiState: ResetPasswordUIState,
-    formState: FormState,
     updatePasswordInput: (String) -> Unit,
     updateConfirmPasswordInput: (String) -> Unit,
     togglePasswordVisibility: () -> Unit,
@@ -39,7 +38,7 @@ fun ResetPasswordScreen(
             Text(stringResource(R.string.password_reset_title))
             Spacer(modifier = Modifier.height(16.dp))
             if (uiState.successMessage == null) SetForms(
-                uiState = uiState, formState = formState,
+                uiState = uiState, formState = uiState.formState,
                 updatePasswordInput = updatePasswordInput,
                 updateConfirmPasswordInput = updateConfirmPasswordInput,
                 togglePasswordVisibility = togglePasswordVisibility,

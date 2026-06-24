@@ -1,135 +1,113 @@
-# Cats 🐱
+CatsApp 🐱
 
-Modern Android application built to showcase scalable architecture, current Android best practices, and production-ready engineering.
+A modular Android application built with Kotlin and Jetpack Compose that lets users browse cat breeds, view detailed information, and manage authentication (login, registration, password reset) — including deep link support for auth flows.
 
-Cats consumes a custom backend service that integrates with TheCatAPI, allowing the mobile app to evolve independently while following a real-world client/server architecture.
+Features
 
-## Purpose
 
-This project was created with two goals:
+Browse a searchable catalog of cat breeds
+View detailed information for each breed
+Authentication flow: Login, Register, Forgot Password, Reset Password
+Account management screen
+Deep linking support (e.g. login and reset-password links open the correct screen with full back-stack reconstruction)
+Bottom navigation with conditional visibility based on auth state
+Snackbar-based user notifications
 
-1. Build a real Android app intended for production release.
-2. Demonstrate strong Android engineering practices through a modern codebase.
 
-The priority is not viral growth, but quality software architecture, maintainability, and practical use of modern Android technologies.
+Tech Stack
 
----
 
-## Tech Stack
+Kotlin 2.2.0
+Jetpack Compose (BOM 2026.03.01) + Material 3
+Navigation 3 (androidx.navigation3 1.1.1) — type-safe navigation with custom deep link matching
+Hilt 2.57 — dependency injection (via KSP)
+Retrofit 3.0.0 + OkHttp 5.1.0 — networking, with retrofit2-kotlinx-serialization-converter for JSON parsing
+kotlinx.serialization 1.7.3 — NavKey serialization, deep link decoding, and network DTOs
+Coil 3 — image loading (coil-compose + coil-network-okhttp)
+DataStore Preferences 1.2.1 — local key-value persistence
+Coroutines & Flow (plus LiveData/runtime-livedata in some ViewModels)
+Kotlin Parcelize & KSP
 
-* Kotlin
-* Jetpack Compose
-* MVVM Architecture
-* Multi-module Gradle setup
-* Kotlin Coroutines
-* Kotlin Flow
-* Dagger Hilt
-* Retrofit
-* OkHttp
-* Coil
 
----
+Testing
 
-## Architecture
 
-This project follows **MVVM** with **feature-based modularization** to support scalability and clean separation of concerns.
+JUnit 4 & AndroidX JUnit
+MockK 1.13.10
+AssertJ 3.25.1
+kotlinx-coroutines-test 1.9.0
+Espresso 3.6.1
 
-### Modules
 
-```text id="r8p0a2"
-:app
+Architecture
 
-:core
-  :common
-  :designsystem
-  :network
-  :persistence
-  :texts
-  :tracking
+The project follows a multi-module, feature-based architecture:
 
-:feature
-  :authentication
-  :breeds
-```
+CatsApp
+├── app/                     # Application module, navigation host, DI wiring
+├── core/
+│   ├── common/              # Shared utilities
+│   ├── deeplink/            # NavKey definitions, deep link matching/decoding
+│   ├── designsystem/        # Shared Compose components (BreedCard, Snackbar, BottomNav, etc.)
+│   ├── network/             # Networking layer
+│   ├── persistence/         # Local storage
+│   ├── texts/               # String resources
+│   └── tracking/            # Analytics/tracking
+└── feature/
+├── authentication/      # Login, Register, Forgot/Reset Password, Account
+│   └── data / domain / route / ui
+└── breeds/               # Catalog & Breed Details
+└── data / domain / route / ui
 
-### Why modularization?
+Each feature module exposes its screens through a route package (e.g. CatalogRoute, DetailsRoute), keeping navigation wiring (MainNavHost) decoupled from screen implementation. Each feature follows a clean separation of data, domain, and ui layers, with ViewModels exposing UI state consumed by stateless @Composable screens.
 
-* Better code organization
-* Clear dependency boundaries
-* Easier maintenance
-* Scalable feature growth
-* Faster long-term development workflow
-* Cleaner architecture for production apps
+Navigation & Deep Linking
 
----
+Navigation is built on Navigation 3, using a NavBackStack<NavKey> driven by entryProvider. Deep links are resolved via a custom DeepLinkMatcher/DeepLinkRequest pipeline that:
 
-## Networking Layer
 
-Cats uses a dedicated backend that consumes TheCatAPI.
+Matches an incoming Uri against a list of deepLinkPatterns
+Decodes the matched key with KeyDecoder
+Reconstructs a synthetic back stack (buildBackStack) so the app opens with correct navigation history (e.g. opening a reset-password link surfaces it on top of Login → Account → Catalog)
 
-On Android, networking is built with:
 
-* Retrofit for API contracts
-* OkHttp for HTTP client behavior
-* Structured data flow with Coroutines and Flow
+Getting Started
 
-This setup keeps the app maintainable and ready for future expansion.
+Prerequisites
 
----
 
-## UI Layer
+Android Studio (latest stable)
+JDK 17+
+Min SDK / Target SDK: see app/build.gradle.kts
 
-Built with **Jetpack Compose** using a modular design system approach.
 
-Images are loaded efficiently using Coil.
+Setup
 
-Focus areas:
 
-* Reactive UI state
-* Reusable components
-* Clean screen architecture
-* Modern Android UI patterns
+Clone the repository:
 
----
 
-## Dependency Injection
+bash   git clone <repo-url>
+cd CatsApp
 
-Uses Dagger Hilt for scalable dependency management across modules.
 
-Benefits:
+Add your google-services.json to app/ (already present in this repo for local development).
+Add any required values to local.properties (API keys, base URLs, etc.).
+Open the project in Android Studio and let Gradle sync.
 
-* Testable architecture
-* Cleaner constructors
-* Centralized dependency graph
-* Easier module integration
 
----
+Build & Run
 
-## Current Focus
+bash./gradlew assembleDebug
 
-* Production readiness
-* UI/UX polish
-* Performance improvements
-* Feature expansion
-* Testing quality
-* CI/CD evolution
+Or simply run the app configuration from Android Studio.
 
----
+Running Tests
 
-## Why This Project Matters
+bash./gradlew test
 
-Cats is less about cats—and more about building Android software the right way.
+Unit tests are located under each module's src/test (using JUnit 4, MockK, and AssertJ), with instrumentation tests under src/androidTest (see feature/authentication).
 
-It demonstrates:
+CI/CD
 
-* Real project structure
-* Engineering maturity
-* Modern Android practices
-* Scalable architecture
-* Production mindset
-
----
-
-## Author
-
-Built by Fausto Neves Kina.
+This project uses Azure Pipelines (azure-pipelines.yml) for continuous integration.

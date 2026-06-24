@@ -5,10 +5,12 @@ import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.dto.response.AccessTokenDTO
 import com.fausto.authentication.data.dto.response.LoginResponseDTO
-import com.fausto.authentication.data.dto.response.UpdateCredentialsResponseDTO
 import com.fausto.authentication.data.dto.response.MessageResponseDTO
+import com.fausto.authentication.data.dto.response.UpdateCredentialsResponseDTO
+import com.fausto.authentication.data.dto.response.UserProfileResponseDTO
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
 
 interface AuthenticationService {
@@ -30,4 +32,7 @@ interface AuthenticationService {
 
     @POST("auth/update-credentials")
     suspend fun updateCredentials(@Body updateCredentialsDTO: UpdateCredentialsRequestDTO): Response<UpdateCredentialsResponseDTO>
+
+    @GET("auth/me")
+    suspend fun userProfile(): Response<UserProfileResponseDTO>
 }

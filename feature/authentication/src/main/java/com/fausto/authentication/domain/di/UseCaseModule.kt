@@ -12,6 +12,8 @@ import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
 import com.fausto.authentication.domain.usecase.ResetPasswordUseCaseImpl
 import com.fausto.authentication.domain.usecase.UpdateCredentialsUseCase
 import com.fausto.authentication.domain.usecase.UpdateCredentialsUseCaseImpl
+import com.fausto.authentication.domain.usecase.UserProfileUseCase
+import com.fausto.authentication.domain.usecase.UserProfileUseCaseImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -38,4 +40,7 @@ interface UseCaseModule {
 
     @Binds
     fun bindsUpdateCredentialsUseCase(updateCredentialsUseCaseImpl: UpdateCredentialsUseCaseImpl): UpdateCredentialsUseCase
+
+    @Binds
+    fun bindsUserProfileUseCase(userProfileUseCaseImpl: UserProfileUseCaseImpl): UserProfileUseCase
 }

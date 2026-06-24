@@ -96,13 +96,7 @@ fun MainNavHost(
                 val viewModel =
                     hiltViewModel<ResetPasswordViewModel, ResetPasswordViewModel.Factory>(
                         creationCallback = { factory -> factory.create(resetPasswordKey) })
-                /**
-                 * This screen is accessible only through a deep link
-                 * Its up button should return to the screen within the app
-                 * Back button action should return to the previous activity/task
-                 * */
-                ResetPasswordRoute(
-                    resetPasswordViewModel = viewModel, onResetPassword = {
+                ResetPasswordRoute(resetPasswordViewModel = viewModel, onResetPassword = {
                     navBackStack.removeLastOrNull()
                     navBackStack.add(AccountKey)
                 }, onBackButtonAction = {
@@ -111,8 +105,7 @@ fun MainNavHost(
                         navBackStack.add(CatalogKey)
                         navBackStack.add(AccountKey)
                     } else onBackAction()
-                }, snackbarHostState = snackbarHostState
-                )
+                })
             }
         },
     )

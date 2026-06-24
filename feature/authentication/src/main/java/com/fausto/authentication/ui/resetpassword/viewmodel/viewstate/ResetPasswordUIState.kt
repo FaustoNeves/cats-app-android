@@ -1,5 +1,6 @@
 package com.fausto.authentication.ui.resetpassword.viewmodel.viewstate
 
+import com.fausto.common.state.FormState
 import kotlinx.coroutines.channels.Channel
 
 data class ResetPasswordUIState(
@@ -13,6 +14,7 @@ data class ResetPasswordUIState(
     val resetPasswordUIChannel: Channel<ResetPasswordUIChannel> = Channel(),
     var countdownStartsAt: Int = 5,
     var countdownEndsAt: Int = 0,
+    val formState: FormState = FormState(),
 )
 
 sealed interface ResetPasswordUIChannel {

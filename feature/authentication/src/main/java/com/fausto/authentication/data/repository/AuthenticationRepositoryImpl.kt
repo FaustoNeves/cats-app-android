@@ -9,6 +9,7 @@ import com.fausto.authentication.domain.model.AccessTokenModel
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.MessageModel
 import com.fausto.authentication.domain.model.UpdateCredentialsModel
+import com.fausto.authentication.domain.model.UserProfileModel
 import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import com.fausto.network.cats.apihelper.requireBody
@@ -75,6 +76,12 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
                     newPassword = newPassword,
                 )
             ).requireBody().toModel()
+        })
+    }
+
+    override suspend fun userProfile(): ResultWrapper<UserProfileModel> {
+        return safeApiCall(apiCall = {
+            authenticationService.userProfile().requireBody().toModel()
         })
     }
 }

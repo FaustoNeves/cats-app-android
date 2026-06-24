@@ -8,9 +8,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fausto.authentication.ui.account.screen.AccountScreen
 import com.fausto.authentication.ui.account.viewmodel.AccountViewModel
-import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountRedirectionUIChannel
+import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 
 @Composable
 fun AccountRoute(
@@ -20,14 +20,13 @@ fun AccountRoute(
     onBackButtonAction: () -> Unit
 ) {
     val accountUIState by accountViewModel.accountUIState.collectAsStateWithLifecycle()
-    val accountRedirectionUIChannel = accountViewModel.accountRedirectionUIChannel.consumeAsFlow()
 
     LaunchedEffect(
-        accountRedirectionUIChannel,
+        accountUIState.accountUIChannel,
     ) {
-        accountRedirectionUIChannel.collectLatest { event ->
+        accountUIState.accountUIChannel.receiveAsFlow().collectLatest { event ->
             when (event) {
-                AccountRedirectionUIChannel.NavigateToLoginScreen -> onLogin()
+                AccountUIChannel.NavigateToLoginScreen -> onLogin()
             }
         }
     }

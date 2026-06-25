@@ -33,7 +33,7 @@ fun AccountRoute(
 
     AccountScreen(
         modifier = modifier,
-        accountUIState = accountUIState,
+        uiState = accountUIState,
         onLogout = {
             accountViewModel.logout()
         }, onBackButtonAction = { onBackButtonAction() })

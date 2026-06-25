@@ -1,7 +1,6 @@
 package com.fausto.designsystem.components
 
 import android.content.res.Configuration
-import android.util.Log
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon

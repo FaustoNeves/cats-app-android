@@ -31,7 +31,14 @@
     <string name="forgot_password">Forgot your password?</string>
 
     <!-- Account -->
-    <string name="account_title">Your account</string>
+    <!-- not necessary right now <string name="account_title">Your profile</string>-->
+    <string name="account_email_label">Your email</string>
+    <string name="account_email_icon_content_description">Email icon</string>
+    <string name="account_logout_icon_content_description">Logout icon</string>
+    <string name="account_logout_description">Logout</string>
+    <string name="account_edit_icon_content_description">Edit account icon</string>
+    <string name="account_edit_description">Edit account</string>
+    <string name="account_delete">"Delete account"</string>
 
     <!-- Reset password -->
     <string name="password_reset_title">Choose a new password</string>

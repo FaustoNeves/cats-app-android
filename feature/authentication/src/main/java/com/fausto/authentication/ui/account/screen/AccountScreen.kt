@@ -4,46 +4,80 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.designsystem.components.SectionItem
 import com.fausto.texts.R
 
 @Composable
 internal fun AccountScreen(
     modifier: Modifier = Modifier,
-    accountUIState: AccountUIState,
+    uiState: AccountUIState,
     onLogout: () -> Unit,
     onBackButtonAction: () -> Unit
 ) {
     Column(modifier = modifier.padding(8.dp)) {
         IconBackButton(backButtonAction = onBackButtonAction)
-        Text(stringResource(R.string.account_title))
-        Spacer(modifier = Modifier.height(18.dp))
-        SetAuthenticatedState(onLogout = onLogout, userEmail = accountUIState.userEmail)
+        if (uiState.isLoading) LoadingState()
+        else if (uiState.isSuccess == true) uiState.userEmail?.let {
+            SuccessState(
+                onLogout = onLogout, userEmail = it, userName = uiState.userName
+            )
+        }
+        else if (uiState.errorMessage != null) {
+            uiState.errorMessage?.let { errorMessage ->
+                ErrorState(errorMessage)
+            }
+        }
     }
 }
 
 @Composable
-private fun SetAuthenticatedState(onLogout: () -> Unit, userEmail: String?) {
-    Text("Edit my data")
-    Spacer(modifier = Modifier.height(8.dp))
-    Text("Delete account")
-    Spacer(modifier = Modifier.height(8.dp))
-    Button(onClick = {
-        onLogout()
-    }, content = {
-        Text("Logout")
-    })
-    if (userEmail != null) {
-        Text(userEmail)
+private fun SuccessState(onLogout: () -> Unit, userEmail: String, userName: String?) {
+    Spacer(modifier = Modifier.height(18.dp))
+    if (userName != null) {
+        Text(userName)
+    } else {
+        Text("You don't have a name yet")
     }
+    Spacer(modifier = Modifier.height(18.dp))
+    SectionItem(
+        icon = Icons.Outlined.Email,
+        contentDescription = stringResource(R.string.account_email_icon_content_description),
+        description = userEmail
+    )
+    Spacer(modifier = Modifier.height(18.dp))
+    SectionItem(
+        icon = Icons.Outlined.Edit,
+        contentDescription = stringResource(R.string.account_edit_icon_content_description),
+        description = stringResource(R.string.account_edit_description)
+    )
+    Spacer(modifier = Modifier.height(18.dp))
+    SectionItem(
+        icon = Icons.AutoMirrored.Outlined.Logout,
+        contentDescription = stringResource(R.string.account_logout_icon_content_description),
+        description = stringResource(R.string.account_logout_description),
+        onAction = onLogout
+    )
+    Spacer(modifier = Modifier.height(18.dp))
+    SectionItem(
+        icon = Icons.Outlined.Delete,
+        contentDescription = stringResource(R.string.account_logout_icon_content_description),
+        contentColor = Color.Red,
+        description = stringResource(R.string.account_delete)
+    )
 }
 
 @Composable
@@ -52,11 +86,6 @@ private fun LoadingState() {
 }
 
 @Composable
-private fun ErrorState() {
-
-}
-
-@Composable
-private fun SuccessState() {
-
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
 }

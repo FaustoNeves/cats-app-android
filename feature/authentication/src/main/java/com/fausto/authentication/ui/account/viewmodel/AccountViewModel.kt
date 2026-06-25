@@ -31,6 +31,7 @@ class AccountViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             errorMessage = null,
+                            isSuccess = true,
                             userEmail = response.data.email,
                             userName = response.data.name
                         )
@@ -42,6 +43,7 @@ class AccountViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             errorMessage = response.message,
+                            isSuccess = false,
                             userEmail = null,
                             userName = null
                         )

@@ -20,10 +20,8 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Add jwt token in okhttp after login or creating account
      * Add deeplink for user after validating account
      * Refine all authentication screens (login, register, account)
-     * Add attribute name to user in my account screen
      * Create delete account endpoint
      *
      * Allow images to be favorited

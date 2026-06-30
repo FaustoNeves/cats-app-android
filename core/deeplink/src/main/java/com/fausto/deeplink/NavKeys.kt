@@ -4,6 +4,12 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
+data object CatalogKey : NavKey
+
+@Serializable
+data class DetailsKey(val breedId: String, val referenceImageId: String) : NavKey
+
+@Serializable
 data object AccountKey : NavKey
 
 @Serializable
@@ -32,7 +38,4 @@ data class ResetPasswordKey(val token: String) : NavDeepLinkRecipeKey {
 }
 
 @Serializable
-data object CatalogKey : NavKey
-
-@Serializable
-data class DetailsKey(val breedId: String, val referenceImageId: String) : NavKey
+data class EditAccountKey(val userEmail: String) : NavKey

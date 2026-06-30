@@ -38,6 +38,7 @@
     <string name="account_logout_description">Logout</string>
     <string name="account_edit_icon_content_description">Edit account icon</string>
     <string name="account_edit_description">Edit account</string>
+    <string name="account_provide_name">We don\'t know your name yet! Click here to tell us</string>
     <string name="account_delete">"Delete account"</string>
 
     <!-- Reset password -->

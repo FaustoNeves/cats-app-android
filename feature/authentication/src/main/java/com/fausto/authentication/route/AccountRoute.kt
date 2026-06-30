@@ -17,6 +17,7 @@ fun AccountRoute(
     modifier: Modifier = Modifier,
     accountViewModel: AccountViewModel = hiltViewModel(),
     onLogin: () -> Unit,
+    onEditAccount: (String) -> Unit,
     onBackButtonAction: () -> Unit
 ) {
     val accountUIState by accountViewModel.accountUIState.collectAsStateWithLifecycle()
@@ -36,5 +37,8 @@ fun AccountRoute(
         uiState = accountUIState,
         onLogout = {
             accountViewModel.logout()
-        }, onBackButtonAction = { onBackButtonAction() })
+        },
+        loadUserProfile = { accountViewModel.loadUserProfile() },
+        onEditAccount = { userEmail -> onEditAccount(userEmail) },
+        onBackButtonAction = { onBackButtonAction() })
 }

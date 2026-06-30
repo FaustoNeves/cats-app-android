@@ -12,14 +12,17 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.fausto.authentication.route.AccountRoute
+import com.fausto.authentication.route.EditAccountRoute
 import com.fausto.authentication.route.ForgotPasswordRoute
 import com.fausto.authentication.route.LoginRoute
 import com.fausto.authentication.route.RegisterRoute
 import com.fausto.authentication.route.ResetPasswordRoute
+import com.fausto.authentication.ui.editaccount.viewmodel.EditAccountViewModel
 import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
 import com.fausto.deeplink.AccountKey
 import com.fausto.deeplink.CatalogKey
 import com.fausto.deeplink.DetailsKey
+import com.fausto.deeplink.EditAccountKey
 import com.fausto.deeplink.ForgotPasswordKey
 import com.fausto.deeplink.LoginKey
 import com.fausto.deeplink.RegisterKey
@@ -70,6 +73,8 @@ fun MainNavHost(
                 AccountRoute(onLogin = {
                     navBackStack.removeLastOrNull()
                     navBackStack.add(LoginKey)
+                }, onEditAccount = { userEmail ->
+                    navBackStack.add(EditAccountKey(userEmail = userEmail))
                 }, onBackButtonAction = {
                     onBackAction()
                 })
@@ -106,6 +111,13 @@ fun MainNavHost(
                         navBackStack.add(AccountKey)
                     } else onBackAction()
                 })
+            }
+            entry<EditAccountKey> { editAccountKey ->
+                val viewModel = hiltViewModel<EditAccountViewModel, EditAccountViewModel.Factory>(
+                    creationCallback = { factory -> factory.create(editAccountKey) })
+                EditAccountRoute(
+                    editAccountViewModel = viewModel
+                )
             }
         },
     )

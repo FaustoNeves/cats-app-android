@@ -23,6 +23,10 @@ class AccountViewModel @Inject constructor(
     val accountUIState: StateFlow<AccountUIState> = _accountUIState
 
     init {
+        loadUserProfile()
+    }
+
+    fun loadUserProfile() {
         viewModelScope.launch {
             _accountUIState.update { it.copy(isLoading = true) }
             when (val response = userProfileUseCase.userProfile()) {

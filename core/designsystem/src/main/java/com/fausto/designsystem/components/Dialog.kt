@@ -8,7 +8,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -17,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.fausto.designsystem.R
 import com.fausto.designsystem.theme.CatsAppTheme
-import java.util.UUID
 import com.fausto.texts.R as textModule
 
 /**
@@ -46,49 +44,39 @@ fun ErrorDialog(
     errorMessage: String,
     buttonText: String? = null,
 ) {
-    val errorKey = UUID.randomUUID().mostSignificantBits
-    key(errorKey) {
-        AlertDialog(
-            modifier = modifier.padding(top = 12.dp, bottom = 12.dp),
-            text = {
-                Text(
-                    text = errorMessage
-                )
-            },
-            onDismissRequest = {
-                onDismissRequest?.invoke()
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmButtonAction?.invoke()
-                }, content = {
-                    Text(
-                        text = buttonText ?: stringResource(textModule.string.try_again_button)
-                    )
-                })
-            },
-            dismissButton = {
-                dismissButtonAction?.let { dismissAction ->
-                    TextButton(onClick = {
-                        dismissAction.invoke()
-                    }, content = {
-                        Text(text = stringResource(textModule.string.dismiss_button))
-                    })
-                }
-            },
-            icon = {
-                Icon(
-                    painter = painterResource(R.drawable.baseline_error_24),
-                    contentDescription = contentDescriptionIcon,
-                    tint = MaterialTheme.colorScheme.error
-                )
-            },
-            title = {
-                Text(text = title ?: stringResource(textModule.string.error_dialog_title))
-            },
-            properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+    AlertDialog(
+        modifier = modifier.padding(top = 12.dp, bottom = 12.dp), text = {
+        Text(
+            text = errorMessage
         )
-    }
+    }, onDismissRequest = {
+        onDismissRequest?.invoke()
+    }, confirmButton = {
+        TextButton(onClick = {
+            confirmButtonAction?.invoke()
+        }, content = {
+            Text(
+                text = buttonText ?: stringResource(textModule.string.try_again_button)
+            )
+        })
+    }, dismissButton = {
+        dismissButtonAction?.let { dismissAction ->
+            TextButton(onClick = {
+                dismissAction.invoke()
+            }, content = {
+                Text(text = stringResource(textModule.string.dismiss_button))
+            })
+        }
+    }, icon = {
+        Icon(
+            painter = painterResource(R.drawable.baseline_error_24),
+            contentDescription = contentDescriptionIcon,
+            tint = MaterialTheme.colorScheme.error
+        )
+    }, title = {
+        Text(text = title ?: stringResource(textModule.string.error_dialog_title))
+    }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+    )
 }
 
 @Preview(name = "light mode")

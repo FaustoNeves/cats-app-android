@@ -1,5 +1,6 @@
 package com.fausto.authentication.ui.account.screen
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -8,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,6 +26,8 @@ internal fun AccountScreen(
     modifier: Modifier = Modifier,
     uiState: AccountUIState,
     onLogout: () -> Unit,
+    loadUserProfile: () -> Unit,
+    onEditAccount: (String) -> Unit,
     onBackButtonAction: () -> Unit
 ) {
     Column(modifier = modifier.padding(8.dp)) {
@@ -33,7 +35,11 @@ internal fun AccountScreen(
         if (uiState.isLoading) LoadingState()
         else if (uiState.isSuccess == true) uiState.userEmail?.let {
             SuccessState(
-                onLogout = onLogout, userEmail = it, userName = uiState.userName
+                onLogout = onLogout,
+                loadUserProfile = loadUserProfile,
+                onEditAccount = onEditAccount,
+                userEmail = it,
+                userName = uiState.userName
             )
         }
         else if (uiState.errorMessage != null) {
@@ -45,33 +51,35 @@ internal fun AccountScreen(
 }
 
 @Composable
-private fun SuccessState(onLogout: () -> Unit, userEmail: String, userName: String?) {
+private fun SuccessState(
+    onLogout: () -> Unit,
+    loadUserProfile: () -> Unit,
+    onEditAccount: (String) -> Unit,
+    userEmail: String,
+    userName: String?
+) {
     Spacer(modifier = Modifier.height(18.dp))
     if (userName != null) {
         Text(userName)
     } else {
-        Text("You don't have a name yet")
+        Text(modifier = Modifier.clickable {
+//            move this to alert dialog call back onDismissRequest: loadUserProfile()
+        }, text = stringResource(R.string.account_provide_name))
     }
-    Spacer(modifier = Modifier.height(18.dp))
-    SectionItem(
-        icon = Icons.Outlined.Email,
-        contentDescription = stringResource(R.string.account_email_icon_content_description),
-        description = userEmail
-    )
-    Spacer(modifier = Modifier.height(18.dp))
+    Spacer(modifier = Modifier.height(24.dp))
     SectionItem(
         icon = Icons.Outlined.Edit,
         contentDescription = stringResource(R.string.account_edit_icon_content_description),
-        description = stringResource(R.string.account_edit_description)
-    )
-    Spacer(modifier = Modifier.height(18.dp))
+        description = stringResource(R.string.account_edit_description),
+        onAction = { onEditAccount(userEmail) })
+    Spacer(modifier = Modifier.height(24.dp))
     SectionItem(
         icon = Icons.AutoMirrored.Outlined.Logout,
         contentDescription = stringResource(R.string.account_logout_icon_content_description),
         description = stringResource(R.string.account_logout_description),
         onAction = onLogout
     )
-    Spacer(modifier = Modifier.height(18.dp))
+    Spacer(modifier = Modifier.height(24.dp))
     SectionItem(
         icon = Icons.Outlined.Delete,
         contentDescription = stringResource(R.string.account_logout_icon_content_description),
@@ -88,4 +96,9 @@ private fun LoadingState() {
 @Composable
 private fun ErrorState(errorMessage: String) {
     Text(errorMessage)
+}
+
+@Composable
+private fun ShowAlertDialogForNamingSet() {
+
 }

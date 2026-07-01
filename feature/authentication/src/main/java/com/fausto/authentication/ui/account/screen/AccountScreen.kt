@@ -13,12 +13,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
+import com.fausto.common.constants.NAME_FIELD
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.SectionItem
@@ -32,20 +33,24 @@ internal fun AccountScreen(
     onLogout: () -> Unit,
     loadUserProfile: () -> Unit,
     onEditAccount: (String) -> Unit,
-    onBackButtonAction: () -> Unit
+    onBackButtonAction: () -> Unit,
+    updateUserInput: (String) -> Unit,
 ) {
     Column(modifier = modifier.padding(8.dp)) {
         IconBackButton(backButtonAction = onBackButtonAction)
         if (uiState.isLoading) LoadingState()
         else if (uiState.isSuccess == true) uiState.userEmail?.let {
-            val showDialog = remember { mutableStateOf(false) }
+            val showDialog = rememberSaveable { mutableStateOf(false) }
             SuccessState(
                 showDialog = showDialog,
                 onLogout = onLogout,
                 loadUserProfile = loadUserProfile,
                 onEditAccount = onEditAccount,
                 userEmail = it,
-                userName = uiState.userName
+                userName = uiState.userName,
+                inputUserName = uiState.inputUserName,
+                updateUserInput = { userInput -> updateUserInput(userInput) },
+                errorMessage = uiState.formState.getErrorMessage(field = NAME_FIELD),
             )
         }
         else if (uiState.errorMessage != null) {
@@ -63,14 +68,18 @@ private fun SuccessState(
     loadUserProfile: () -> Unit,
     onEditAccount: (String) -> Unit,
     userEmail: String,
-    userName: String?
+    userName: String?,
+    inputUserName: String,
+    updateUserInput: (String) -> Unit,
+    errorMessage: String?
 ) {
     if (showDialog.value) {
-        TextFieldDialog(
-            onDismissRequest = { showDialog.value = false },
-            userInput = "",
-            updateUserInput = {},
-            message = "What is your name?"
+        ShowAlertDialogForNamingSet(
+            inputUserName = inputUserName,
+            updateUserInput = updateUserInput,
+            errorMessage = errorMessage,
+            setShowDialogState = { showDialog.value = false },
+            loadUserProfile = { loadUserProfile() },
         )
     }
     Spacer(modifier = Modifier.height(18.dp))
@@ -114,6 +123,20 @@ private fun ErrorState(errorMessage: String) {
 }
 
 @Composable
-private fun ShowAlertDialogForNamingSet() {
-
+private fun ShowAlertDialogForNamingSet(
+    inputUserName: String,
+    updateUserInput: (String) -> Unit,
+    errorMessage: String?,
+    setShowDialogState: () -> Unit,
+    loadUserProfile: () -> Unit
+) {
+    TextFieldDialog(
+        onDismissRequest = setShowDialogState,
+        userInput = inputUserName,
+        updateUserInput = { updateUserInput(it) },
+        message = stringResource(R.string.account_insert_name),
+        confirmButtonAction = loadUserProfile,
+        dismissButtonAction = setShowDialogState,
+        errorMessage = errorMessage,
+    )
 }

@@ -40,5 +40,6 @@ fun AccountRoute(
         },
         loadUserProfile = { accountViewModel.loadUserProfile() },
         onEditAccount = { userEmail -> onEditAccount(userEmail) },
-        onBackButtonAction = { onBackButtonAction() })
+        onBackButtonAction = { onBackButtonAction() },
+        updateUserInput = { accountViewModel.updateUserInput(it) })
 }

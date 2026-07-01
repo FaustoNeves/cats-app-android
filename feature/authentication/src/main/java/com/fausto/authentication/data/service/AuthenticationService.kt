@@ -2,6 +2,7 @@ package com.fausto.authentication.data.service
 
 import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
+import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.dto.response.AccessTokenDTO
 import com.fausto.authentication.data.dto.response.LoginResponseDTO
@@ -11,6 +12,7 @@ import com.fausto.authentication.data.dto.response.UserProfileResponseDTO
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 
 interface AuthenticationService {
@@ -35,4 +37,7 @@ interface AuthenticationService {
 
     @GET("auth/me")
     suspend fun userProfile(): Response<UserProfileResponseDTO>
+
+    @PATCH("auth/me")
+    suspend fun updateUserProfile(@Body userProfileRequestDTO: UserProfileRequestDTO): Response<UserProfileResponseDTO>
 }

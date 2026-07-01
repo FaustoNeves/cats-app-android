@@ -1,5 +1,6 @@
 package com.fausto.authentication.ui.account.viewmodel.viewstate
 
+import com.fausto.common.state.FormState
 import kotlinx.coroutines.channels.Channel
 
 data class AccountUIState(
@@ -8,6 +9,8 @@ data class AccountUIState(
     val isSuccess: Boolean? = null,
     val userEmail: String? = null,
     val userName: String? = null,
+    val inputUserName: String = "",
+    val formState: FormState = FormState(),
     val accountUIChannel: Channel<AccountUIChannel> = Channel()
 )
 

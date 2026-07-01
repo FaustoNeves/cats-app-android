@@ -2,6 +2,7 @@ package com.fausto.authentication.ui.account.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
@@ -16,7 +17,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AccountViewModel @Inject constructor(
-    private val userProfileUseCase: UserProfileUseCase, private val tokenRepository: TokenRepository
+    private val userProfileUseCase: UserProfileUseCase,
+    private val updateUserProfileUseCase: UpdateUserProfileUseCase,
+    private val tokenRepository: TokenRepository
 ) : ViewModel() {
 
     private val _accountUIState = MutableStateFlow(AccountUIState())
@@ -24,6 +27,10 @@ class AccountViewModel @Inject constructor(
 
     init {
         loadUserProfile()
+    }
+
+    fun updateUserInput(input: String) {
+        _accountUIState.update { it.copy(inputUserName = input) }
     }
 
     fun loadUserProfile() {

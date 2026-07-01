@@ -8,13 +8,17 @@ import com.fausto.authentication.domain.model.UserProfileModel
 import com.fausto.common.result.ResultWrapper
 
 interface AuthenticationRepository {
+
     suspend fun register(
         email: String, password: String, confirmPassword: String
     ): ResultWrapper<MessageModel>
 
     suspend fun login(email: String, password: String): ResultWrapper<LoginModel>
+
     suspend fun resendVerification(email: String): ResultWrapper<MessageModel>
+
     suspend fun forgotPassword(email: String): ResultWrapper<MessageModel>
+
     suspend fun resetPassword(
         token: String, newPassword: String, confirmPassword: String
     ): ResultWrapper<AccessTokenModel>
@@ -24,4 +28,6 @@ interface AuthenticationRepository {
     ): ResultWrapper<UpdateCredentialsModel>
 
     suspend fun userProfile(): ResultWrapper<UserProfileModel>
+
+    suspend fun updateUserProfile(name: String): ResultWrapper<UserProfileModel>
 }

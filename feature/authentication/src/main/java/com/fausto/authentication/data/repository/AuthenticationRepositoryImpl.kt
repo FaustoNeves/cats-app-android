@@ -2,6 +2,7 @@ package com.fausto.authentication.data.repository
 
 import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
+import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.mapper.toModel
 import com.fausto.authentication.data.service.AuthenticationService
@@ -82,6 +83,16 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
     override suspend fun userProfile(): ResultWrapper<UserProfileModel> {
         return safeApiCall(apiCall = {
             authenticationService.userProfile().requireBody().toModel()
+        })
+    }
+
+    override suspend fun updateUserProfile(name: String): ResultWrapper<UserProfileModel> {
+        return safeApiCall(apiCall = {
+            authenticationService.updateUserProfile(
+                UserProfileRequestDTO(
+                    name = name,
+                )
+            ).requireBody().toModel()
         })
     }
 }

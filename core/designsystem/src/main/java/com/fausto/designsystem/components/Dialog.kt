@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -111,6 +112,7 @@ fun TextFieldDialog(
     userInput: String,
     updateUserInput: (String) -> Unit,
     message: String,
+    errorMessage: String?,
     confirmButtonAction: (() -> Unit)? = null,
     dismissButtonAction: (() -> Unit)? = null,
 ) {
@@ -122,18 +124,22 @@ fun TextFieldDialog(
                         start = 12.dp,
                         top = 12.dp,
                         end = 12.dp,
-                        bottom = 2.dp,
+                        bottom = 8.dp,
                     )
                 ) {
                     Text(message)
                     Spacer(Modifier.height(18.dp))
                     RegularOutlinedTextField(
-                        userInput = userInput, onValueChange = updateUserInput
+                        userInput = userInput,
+                        onValueChange = updateUserInput,
+                        errorMessage = errorMessage,
                     )
                     Spacer(Modifier.height(24.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
+                        horizontalArrangement = Arrangement.spacedBy(
+                            space = 16.dp, alignment = Alignment.End
+                        )
                     ) {
                         OutlinedButton(onClick = {
                             dismissButtonAction?.invoke()

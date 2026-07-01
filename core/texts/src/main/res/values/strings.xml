@@ -40,6 +40,7 @@
     <string name="account_edit_description">Edit account</string>
     <string name="account_provide_name">We don\'t know your name yet! Click here to tell us</string>
     <string name="account_delete">"Delete account"</string>
+    <string name="account_insert_name">What is your name?</string>
 
     <!-- Reset password -->
     <string name="password_reset_title">Choose a new password</string>

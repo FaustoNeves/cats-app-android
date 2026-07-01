@@ -1,18 +1,27 @@
 package com.fausto.designsystem.components
 
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.fausto.designsystem.R
 import com.fausto.designsystem.theme.CatsAppTheme
@@ -29,7 +38,7 @@ import com.fausto.texts.R as textModule
  *   events for this button so they need to be set up by the caller.
  * @param title title which should specify the purpose of the dialog. The title is not mandatory,
  *   because there may be sufficient information inside the error message.
- * @param errorMessage text which presents the details regarding the dialog's purpose.
+ * @param message text which presents the details regarding the dialog's purpose.
  * @param buttonText confirm button's text.
  */
 
@@ -41,41 +50,41 @@ fun ErrorDialog(
     dismissButtonAction: (() -> Unit)? = null,
     contentDescriptionIcon: String? = null,
     title: String? = null,
-    errorMessage: String,
+    message: String,
     buttonText: String? = null,
 ) {
     AlertDialog(
         modifier = modifier.padding(top = 12.dp, bottom = 12.dp), text = {
-        Text(
-            text = errorMessage
-        )
-    }, onDismissRequest = {
-        onDismissRequest?.invoke()
-    }, confirmButton = {
-        TextButton(onClick = {
-            confirmButtonAction?.invoke()
-        }, content = {
             Text(
-                text = buttonText ?: stringResource(textModule.string.try_again_button)
+                text = message
             )
-        })
-    }, dismissButton = {
-        dismissButtonAction?.let { dismissAction ->
-            TextButton(onClick = {
-                dismissAction.invoke()
+        }, onDismissRequest = {
+            onDismissRequest?.invoke()
+        }, confirmButton = {
+            Button(onClick = {
+                confirmButtonAction?.invoke()
             }, content = {
-                Text(text = stringResource(textModule.string.dismiss_button))
+                Text(
+                    text = buttonText ?: stringResource(textModule.string.try_again_button)
+                )
             })
-        }
-    }, icon = {
-        Icon(
-            painter = painterResource(R.drawable.baseline_error_24),
-            contentDescription = contentDescriptionIcon,
-            tint = MaterialTheme.colorScheme.error
-        )
-    }, title = {
-        Text(text = title ?: stringResource(textModule.string.error_dialog_title))
-    }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+        }, dismissButton = {
+            dismissButtonAction?.let { dismissAction ->
+                OutlinedButton(onClick = {
+                    dismissAction.invoke()
+                }, content = {
+                    Text(text = stringResource(textModule.string.dismiss_button))
+                })
+            }
+        }, icon = {
+            Icon(
+                painter = painterResource(R.drawable.baseline_error_24),
+                contentDescription = contentDescriptionIcon,
+                tint = MaterialTheme.colorScheme.error
+            )
+        }, title = {
+            Text(text = title ?: stringResource(textModule.string.error_dialog_title))
+        }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
     )
 }
 
@@ -89,8 +98,57 @@ fun ErrorScreenPreview() {
             confirmButtonAction = {},
             dismissButtonAction = {},
             title = "Error title",
-            errorMessage = "Failed to retrieve cats",
+            message = "Failed to retrieve cats",
             buttonText = "Try again"
         )
     }
+}
+
+@Composable
+fun TextFieldDialog(
+    onDismissRequest: () -> Unit,
+    properties: DialogProperties = DialogProperties(),
+    userInput: String,
+    updateUserInput: (String) -> Unit,
+    message: String,
+    confirmButtonAction: (() -> Unit)? = null,
+    dismissButtonAction: (() -> Unit)? = null,
+) {
+    Dialog(
+        onDismissRequest = onDismissRequest, properties = properties, content = {
+            Card {
+                Column(
+                    modifier = Modifier.padding(
+                        start = 12.dp,
+                        top = 12.dp,
+                        end = 12.dp,
+                        bottom = 2.dp,
+                    )
+                ) {
+                    Text(message)
+                    Spacer(Modifier.height(18.dp))
+                    RegularOutlinedTextField(
+                        userInput = userInput, onValueChange = updateUserInput
+                    )
+                    Spacer(Modifier.height(24.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        OutlinedButton(onClick = {
+                            dismissButtonAction?.invoke()
+                        }, content = {
+                            Text(text = stringResource(textModule.string.dismiss_button))
+                        })
+                        Button(onClick = {
+                            confirmButtonAction?.invoke()
+                        }, content = {
+                            Text(
+                                text = stringResource(textModule.string.confirm_button)
+                            )
+                        })
+                    }
+                }
+            }
+        })
 }

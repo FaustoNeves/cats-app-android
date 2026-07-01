@@ -71,7 +71,7 @@ private fun ErrorState(
         modifier = modifier,
         confirmButtonAction = retryAction,
         dismissButtonAction = backButtonAction,
-        errorMessage = errorMessage,
+        message = errorMessage,
     )
 }
 

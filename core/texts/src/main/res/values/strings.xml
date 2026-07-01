@@ -62,7 +62,8 @@
 
     <!-- Dialog component -->
     <string name="try_again_button">Try Again</string>
-    <string name="dismiss_button">Dismiss</string>
+    <string name="confirm_button">Save</string>
+    <string name="dismiss_button">Cancel</string>
     <string name="error_dialog_title">Something went wrong</string>
 
     <!-- Network -->

@@ -73,7 +73,7 @@ private fun ErrorState(
     ErrorDialog(
         modifier = modifier,
         confirmButtonAction = retryAction,
-        errorMessage = errorMessage,
+        message = errorMessage,
     )
 }
 

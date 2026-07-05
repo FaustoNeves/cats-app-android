@@ -22,6 +22,8 @@ import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.NAME_FIELD
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.designsystem.components.LoadingOverlay
+import com.fausto.designsystem.components.ProfileAvatar
 import com.fausto.designsystem.components.SectionItem
 import com.fausto.designsystem.components.TextFieldDialog
 import com.fausto.texts.R
@@ -31,32 +33,41 @@ internal fun AccountScreen(
     modifier: Modifier = Modifier,
     uiState: AccountUIState,
     onLogout: () -> Unit,
-    loadUserProfile: () -> Unit,
     onEditAccount: (String) -> Unit,
     onBackButtonAction: () -> Unit,
     updateUserInput: (String) -> Unit,
+    onUpdateUserProfile: () -> Unit,
 ) {
-    Column(modifier = modifier.padding(8.dp)) {
-        IconBackButton(backButtonAction = onBackButtonAction)
-        if (uiState.isLoading) LoadingState()
-        else if (uiState.isSuccess == true) uiState.userEmail?.let {
+    LoadingOverlay(
+        isContentEnabled = uiState.isLoading
+    ) {
+        Column(modifier = modifier.padding(8.dp)) {
+            IconBackButton(backButtonAction = onBackButtonAction)
             val showDialog = rememberSaveable { mutableStateOf(false) }
-            SuccessState(
-                showDialog = showDialog,
-                onLogout = onLogout,
-                loadUserProfile = loadUserProfile,
-                onEditAccount = onEditAccount,
-                userEmail = it,
-                userName = uiState.userName,
-                inputUserName = uiState.inputUserName,
-                updateUserInput = { userInput -> updateUserInput(userInput) },
-                errorMessage = uiState.formState.getErrorMessage(field = NAME_FIELD),
-            )
-        }
-        else if (uiState.errorMessage != null) {
-            uiState.errorMessage?.let { errorMessage ->
-                ErrorState(errorMessage)
+            if (uiState.isSuccess == true) uiState.userEmail?.let {
+                SuccessState(
+                    showDialog = showDialog,
+                    onLogout = onLogout,
+                    onEditAccount = onEditAccount,
+                    userEmail = it,
+                    userName = uiState.userName,
+                )
             }
+            else if (uiState.errorMessage != null) {
+                uiState.errorMessage?.let { errorMessage ->
+                    ErrorState(errorMessage)
+                }
+            }
+            if (showDialog.value) {
+                ShowAlertDialogForNamingSet(
+                    inputUserName = uiState.inputUserName,
+                    updateUserInput = updateUserInput,
+                    errorMessage = uiState.formState.getErrorMessage(field = NAME_FIELD),
+                    setShowDialogState = { showDialog.value = false },
+                    onUpdateUserProfile = onUpdateUserProfile,
+                )
+            }
+            if (uiState.isLoading) LoadingState()
         }
     }
 }
@@ -65,32 +76,39 @@ internal fun AccountScreen(
 private fun SuccessState(
     showDialog: MutableState<Boolean>,
     onLogout: () -> Unit,
-    loadUserProfile: () -> Unit,
     onEditAccount: (String) -> Unit,
     userEmail: String,
     userName: String?,
-    inputUserName: String,
-    updateUserInput: (String) -> Unit,
-    errorMessage: String?
 ) {
-    if (showDialog.value) {
-        ShowAlertDialogForNamingSet(
-            inputUserName = inputUserName,
-            updateUserInput = updateUserInput,
-            errorMessage = errorMessage,
-            setShowDialogState = { showDialog.value = false },
-            loadUserProfile = { loadUserProfile() },
-        )
-    }
     Spacer(modifier = Modifier.height(18.dp))
     if (userName != null) {
-        Text(userName)
+        ProfileAvatar(
+            name = userName, imageUrl = null, onEditClick = { showDialog.value = true })
     } else {
         Text(modifier = Modifier.clickable {
             showDialog.value = true
         }, text = stringResource(R.string.account_provide_name))
     }
     Spacer(modifier = Modifier.height(24.dp))
+    SectionItems(userEmail, onLogout, onEditAccount)
+}
+
+@Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SectionItems(
+    userEmail: String,
+    onLogout: () -> Unit,
+    onEditAccount: (String) -> Unit,
+) {
     SectionItem(
         icon = Icons.Outlined.Edit,
         contentDescription = stringResource(R.string.account_edit_icon_content_description),
@@ -113,29 +131,19 @@ private fun SuccessState(
 }
 
 @Composable
-private fun LoadingState() {
-    IndeterminateCircularIndicator()
-}
-
-@Composable
-private fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
-}
-
-@Composable
 private fun ShowAlertDialogForNamingSet(
     inputUserName: String,
     updateUserInput: (String) -> Unit,
     errorMessage: String?,
     setShowDialogState: () -> Unit,
-    loadUserProfile: () -> Unit
+    onUpdateUserProfile: () -> Unit,
 ) {
     TextFieldDialog(
         onDismissRequest = setShowDialogState,
         userInput = inputUserName,
         updateUserInput = { updateUserInput(it) },
         message = stringResource(R.string.account_insert_name),
-        confirmButtonAction = loadUserProfile,
+        confirmButtonAction = onUpdateUserProfile,
         dismissButtonAction = setShowDialogState,
         errorMessage = errorMessage,
     )

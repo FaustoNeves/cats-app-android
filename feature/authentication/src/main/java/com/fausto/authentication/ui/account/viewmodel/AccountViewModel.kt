@@ -6,7 +6,9 @@ import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
+import com.fausto.common.constants.NAME_FIELD
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FormState
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +32,43 @@ class AccountViewModel @Inject constructor(
     }
 
     fun updateUserInput(input: String) {
+        cleanErrors()
         _accountUIState.update { it.copy(inputUserName = input) }
+    }
+
+    private fun cleanErrors() {
+        if (_accountUIState.value.formState.hasError(NAME_FIELD)) {
+            _accountUIState.update {
+                it.copy(
+                    formState = FormState(
+                        formFieldErrors = it.formState.clearFormError(
+                            NAME_FIELD
+                        )
+                    )
+                )
+            }
+        }
+    }
+
+    fun updateUserProfile() {
+        viewModelScope.launch {
+            _accountUIState.update { it.copy(isLoading = true) }
+            when (val response =
+                updateUserProfileUseCase.updateUserProfileUseCase(_accountUIState.value.inputUserName)) {
+                is ResultWrapper.Success -> {
+                    loadUserProfile()
+                }
+
+                is ResultWrapper.Error -> {
+                    _accountUIState.update {
+                        it.copy(
+                            isLoading = false, formState = FormState(
+                                formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
+                        )
+                    }
+                }
+            }
+        }
     }
 
     fun loadUserProfile() {

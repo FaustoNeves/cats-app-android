@@ -21,10 +21,10 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
      * Add deeplink for user after validating account
-     * Refine all authentication screens (login, register, account)
      * Create delete account endpoint
      *
      * After loged in, deal with the scenario where token is expired and user enters account screen
+     *
      * Error message is: "Attempt expired. Request a new verification email"
      * Error message is misleading, it just needs the user to login again
      *

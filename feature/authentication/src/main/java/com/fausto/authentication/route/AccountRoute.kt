@@ -38,8 +38,9 @@ fun AccountRoute(
         onLogout = {
             accountViewModel.logout()
         },
-        loadUserProfile = { accountViewModel.loadUserProfile() },
         onEditAccount = { userEmail -> onEditAccount(userEmail) },
         onBackButtonAction = { onBackButtonAction() },
-        updateUserInput = { accountViewModel.updateUserInput(it) })
+        updateUserInput = { accountViewModel.updateUserInput(it) },
+        onUpdateUserProfile = { accountViewModel.updateUserProfile() },
+    )
 }

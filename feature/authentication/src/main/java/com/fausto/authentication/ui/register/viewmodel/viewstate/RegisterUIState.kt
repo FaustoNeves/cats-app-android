@@ -19,7 +19,7 @@ data class RegisterUIState(
 data class ResendVerificationUIState(
     val resendVerificationCooldown: Int = RESEND_VERIFICATION_COOLDOWN,
     val resendVerificationStartsAt: Int = RESEND_VERIFICATION_STARTS_AT,
-    val isResendingInProgress: Boolean = true,
+    val isResendingAvailable: Boolean = false,
 )
 
 const val RESEND_VERIFICATION_COOLDOWN = 5

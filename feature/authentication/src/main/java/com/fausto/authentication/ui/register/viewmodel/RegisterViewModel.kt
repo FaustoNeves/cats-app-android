@@ -7,7 +7,6 @@ import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_COOLDOWN
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_STARTS_AT
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
-import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
@@ -72,32 +71,19 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun startCooldown() {
-        _registerViewState.update {
-            it.copy(
-                resendVerificationUIState = it.resendVerificationUIState.copy(
-                    isResendingInProgress = true
-                )
-            )
-        }
         var cooldown = _registerViewState.value.resendVerificationUIState.resendVerificationCooldown
         viewModelScope.launch {
             while (cooldown >= _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt) {
                 _registerViewState.update {
                     it.copy(
-                        resendVerificationUIState = ResendVerificationUIState(
-                            resendVerificationCooldown = cooldown
+                        resendVerificationUIState = it.resendVerificationUIState.copy(
+                            resendVerificationCooldown = cooldown,
+                            isResendingAvailable = cooldown == _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt
                         )
                     )
                 }
                 cooldown--
                 delay(1000)
-            }
-            _registerViewState.update {
-                it.copy(
-                    resendVerificationUIState = it.resendVerificationUIState.copy(
-                        isResendingInProgress = false
-                    )
-                )
             }
         }
     }

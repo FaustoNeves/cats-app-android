@@ -13,7 +13,7 @@ data class ResetPasswordUIState(
     val errorMessage: String? = null,
     val resetPasswordUIChannel: Channel<ResetPasswordUIChannel> = Channel(),
     var countdownStartsAt: Int = 5,
-    var countdownEndsAt: Int = 0,
+    var countdownEndsAt: Int = 1,
     val formState: FormState = FormState(),
 )
 

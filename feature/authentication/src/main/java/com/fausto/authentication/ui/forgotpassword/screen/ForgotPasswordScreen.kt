@@ -63,17 +63,19 @@ fun ForgotPasswordScreen(
 }
 
 @Composable
-private fun SetForms(email: String, onUpdateEmail: (String) -> Unit, onSendPasswordResetEmail: () -> Unit) {
-    Text("Inform your registered email to reset your password")
+private fun SetForms(
+    email: String, onUpdateEmail: (String) -> Unit, onSendPasswordResetEmail: () -> Unit
+) {
+    Text(stringResource(R.string.forgot_password_inform_registered_email))
     Spacer(modifier = Modifier.height(8.dp))
     RegularOutlinedTextField(
         userInput = email,
         onValueChange = onUpdateEmail,
         isEmailField = true,
-        label = { Text("Email") })
+        label = { Text(stringResource(R.string.forgot_password_email_field)) })
     Spacer(modifier = Modifier.height(8.dp))
     Button(onClick = { onSendPasswordResetEmail() }, content = {
-        Text("Confirm")
+        Text(stringResource(R.string.forgot_password_confirm))
     })
 }
 
@@ -95,14 +97,18 @@ private fun SuccessState(
     currentCooldown: Int
 ) {
     Text(successMessage)
-    Text("Didn't receive an email?")
-    if (isRequestButtonEnabled) Text("You may request another verification")
-    else Text("You may try again in $currentCooldown seconds")
+    Text(stringResource(R.string.forgot_password_didnt_receive_email))
+    if (isRequestButtonEnabled) Text(stringResource(R.string.forgot_password_request_verification))
+    else Text(
+        stringResource(
+            R.string.forgot_password_try_again_countdown, currentCooldown.toString()
+        )
+    )
     Spacer(modifier = Modifier.height(8.dp))
     CooldownButton(enabled = isRequestButtonEnabled, onClick = {
         onSendPasswordResetEmail()
     }, content = {
-        Text("Request again")
+        Text(stringResource(R.string.forgot_password_request_again))
     })
 }
 

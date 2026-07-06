@@ -23,16 +23,16 @@ class MainActivity : ComponentActivity() {
      * Add deeplink for user after validating account
      * Create delete account endpoint
      *
-     * After loged in, deal with the scenario where token is expired and user enters account screen
+     * After logged in, deal with the scenario where token is expired and user enters account screen
      *
-     * Error message is: "Attempt expired. Request a new verification email"
+     * Login bug: error message is "Attempt expired. Request a new verification email"
      * Error message is misleading, it just needs the user to login again
      *
      * Allow images to be favorited
      * Add favorite section in navigation bar
      * Only authenticated users can favorite
      *
-     * Add fixed time for forgot password endpoint
+     * Add fixed time in backend for forgot password endpoint
      * */
     private var deepLink by mutableStateOf<Uri?>(null)
 

@@ -82,7 +82,7 @@ internal fun RegisterScreen(
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
             if (uiState.successMessage != null) {
                 SuccessState(
-                    uiState.resendVerificationUIState.isResendingInProgress,
+                    uiState.resendVerificationUIState.isResendingAvailable,
                     uiState.successMessage,
                     uiState.resendVerificationUIState.resendVerificationCooldown,
                     onResendVerification
@@ -163,7 +163,7 @@ private fun ErrorState(errorMessage: String) {
 
 @Composable
 private fun SuccessState(
-    isResendingInProgress: Boolean,
+    isResendingAvailable: Boolean,
     successMessage: String,
     resendVerificationCooldown: Int,
     onResendVerification: () -> Unit
@@ -174,12 +174,12 @@ private fun SuccessState(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(didnot_receive_an_email))
-        if (isResendingInProgress) {
-            Text(stringResource(request_another_email, resendVerificationCooldown))
+        if (isResendingAvailable) {
+            stringResource(request_another_email_available)
         } else {
-            Text(stringResource(request_another_email_available))
+            Text(stringResource(request_another_email, resendVerificationCooldown))
         }
-        CooldownButton(enabled = !isResendingInProgress, onClick = {
+        CooldownButton(enabled = isResendingAvailable, onClick = {
             onResendVerification()
         }, content = {
             Text(stringResource(request_confirm))

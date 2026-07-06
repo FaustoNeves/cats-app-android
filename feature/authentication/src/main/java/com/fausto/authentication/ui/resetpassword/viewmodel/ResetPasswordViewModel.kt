@@ -124,9 +124,9 @@ class ResetPasswordViewModel @AssistedInject constructor(
         viewModelScope.launch {
             var countdown = _resetPasswordUIState.value.countdownStartsAt
             while (_resetPasswordUIState.value.countdownEndsAt < _resetPasswordUIState.value.countdownStartsAt) {
-                delay(1000)
                 _resetPasswordUIState.update { it.copy(countdownStartsAt = countdown) }
                 countdown--
+                delay(1000)
             }
             _resetPasswordUIState.value.resetPasswordUIChannel.send(
                 ResetPasswordUIChannel.DisplayResetPasswordNotification

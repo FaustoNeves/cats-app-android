@@ -31,7 +31,6 @@
     <string name="forgot_password">Forgot your password?</string>
 
     <!-- Account -->
-    <!-- not necessary right now <string name="account_title">Your profile</string>-->
     <string name="account_email_label">Your email</string>
     <string name="account_email_icon_content_description">Email icon</string>
     <string name="account_logout_icon_content_description">Logout icon</string>
@@ -42,10 +41,19 @@
     <string name="account_delete">"Delete account"</string>
     <string name="account_insert_name">What is your name?</string>
 
+    <!-- Forgot password -->
+    <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>
+    <string name="forgot_password_email_field">Email</string>
+    <string name="forgot_password_confirm">Confirm</string>
+    <string name="forgot_password_didnt_receive_email">Didn\'t receive an email?</string>
+    <string name="forgot_password_request_verification">You may request another verification</string>
+    <string name="forgot_password_try_again_countdown">You may try again in %s seconds</string>
+    <string name="forgot_password_request_again">Request again</string>
+
     <!-- Reset password -->
     <string name="password_reset_title">Choose a new password</string>
     <string name="password_reset_confirm">Confirm</string>
-    <string name="redirect_to_account">Taking you back you in %s…</string>
+    <string name="redirect_to_account">Taking you back you in %s</string>
 
     <!-- TextField component -->
     <string name="text_field_component_label">search breed</string>

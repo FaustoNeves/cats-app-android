@@ -1,5 +1,7 @@
 package com.fausto.authentication.domain.di
 
+import com.fausto.authentication.domain.usecase.DeleteUserProfileUseCase
+import com.fausto.authentication.domain.usecase.DeleteUserProfileUseCaseImpl
 import com.fausto.authentication.domain.usecase.ForgotPasswordUseCase
 import com.fausto.authentication.domain.usecase.ForgotPasswordUseCaseImpl
 import com.fausto.authentication.domain.usecase.LoginUseCase
@@ -48,4 +50,7 @@ interface UseCaseModule {
 
     @Binds
     fun bindsUpdateUserProfileUseCase(updateUserProfileUseCaseImpl: UpdateUserProfileUseCaseImpl): UpdateUserProfileUseCase
+
+    @Binds
+    fun bindsDeleteUserProfileUseCase(deleteUserProfileUseCaseImpl: DeleteUserProfileUseCaseImpl): DeleteUserProfileUseCase
 }

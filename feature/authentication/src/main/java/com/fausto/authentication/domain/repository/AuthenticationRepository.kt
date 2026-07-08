@@ -30,4 +30,6 @@ interface AuthenticationRepository {
     suspend fun userProfile(): ResultWrapper<UserProfileModel>
 
     suspend fun updateUserProfile(name: String): ResultWrapper<UserProfileModel>
+
+    suspend fun deleteUserProfile(currentPassword: String): ResultWrapper<Unit>
 }

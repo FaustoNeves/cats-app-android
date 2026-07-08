@@ -2,6 +2,7 @@ package com.fausto.authentication.ui.account.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fausto.authentication.domain.usecase.DeleteUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
@@ -21,6 +22,7 @@ import javax.inject.Inject
 class AccountViewModel @Inject constructor(
     private val userProfileUseCase: UserProfileUseCase,
     private val updateUserProfileUseCase: UpdateUserProfileUseCase,
+    private val deleteUserProfileUseCase: DeleteUserProfileUseCase,
     private val tokenRepository: TokenRepository
 ) : ViewModel() {
 

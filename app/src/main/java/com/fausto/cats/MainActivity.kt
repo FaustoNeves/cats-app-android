@@ -20,6 +20,8 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
+     * After login, where user should go? Account screen or home? Maybe add fixed timer to tell user that now is logged in?
+     *
      * Add deeplink for user after validating account
      * Create delete account endpoint
      *

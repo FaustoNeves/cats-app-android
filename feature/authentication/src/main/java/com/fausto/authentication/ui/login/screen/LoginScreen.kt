@@ -8,13 +8,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.flowWithLifecycle
-import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginRedirectionUIState
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
@@ -27,17 +23,12 @@ import com.fausto.designsystem.components.RegularOutlinedTextField
 import com.fausto.texts.R
 import com.fausto.texts.R.string.email_text_field_label
 import com.fausto.texts.R.string.password_text_field_label
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
     uiState: LoginUIState,
-    loginRedirectionUIState: Flow<LoginRedirectionUIState>,
-    lifecycleOwner: LifecycleOwner,
     onLogin: () -> Unit,
-    onLoginSuccess: () -> Unit,
     onRegister: () -> Unit,
     onForgotPassword: () -> Unit,
     updateEmailInput: (String) -> Unit,
@@ -66,9 +57,6 @@ fun LoginScreen(
                 onForgotPassword
             )
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
-            if (uiState.isAuthenticated) SuccessState(
-                loginRedirectionUIState, lifecycleOwner, onLoginSuccess
-            )
             if (uiState.isLoading) LoadingState()
         }
     })
@@ -130,21 +118,4 @@ private fun LoadingState() {
 @Composable
 private fun ErrorState(errorMessage: String) {
     Text(errorMessage)
-}
-
-@Composable
-private fun SuccessState(
-    loginRedirectionUIState: Flow<LoginRedirectionUIState>,
-    lifecycleOwner: LifecycleOwner,
-    onLoginSuccess: () -> Unit
-) {
-    LaunchedEffect(loginRedirectionUIState, lifecycleOwner) {
-        loginRedirectionUIState.flowWithLifecycle(
-            lifecycle = lifecycleOwner.lifecycle
-        ).collectLatest { event ->
-            when (event) {
-                is LoginRedirectionUIState.NavigateToAccountScreen -> onLoginSuccess()
-            }
-        }
-    }
 }

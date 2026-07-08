@@ -1,5 +1,6 @@
 package com.fausto.authentication.data.service
 
+import com.fausto.authentication.data.dto.request.DeleteUserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
 import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
@@ -12,6 +13,7 @@ import com.fausto.authentication.data.dto.response.UserProfileResponseDTO
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.HTTP
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 
@@ -40,4 +42,7 @@ interface AuthenticationService {
 
     @PATCH("auth/me")
     suspend fun updateUserProfile(@Body userProfileRequestDTO: UserProfileRequestDTO): Response<UserProfileResponseDTO>
+
+    @HTTP(method = "DELETE", path = "auth/me", hasBody = true)
+    suspend fun deleteUserProfile(@Body deleteUserProfileRequestDTO: DeleteUserProfileRequestDTO): Response<Unit>
 }

@@ -80,7 +80,10 @@ fun MainNavHost(
                 })
             }
             entry<LoginKey> {
-                LoginRoute(onLoginSuccess = { navBackStack.removeLastOrNull() }, onRegister = {
+                LoginRoute(onLoginSuccess = {
+                    navBackStack.removeLastOrNull()
+                    navBackStack.add(AccountKey)
+                }, onRegister = {
                     navBackStack.add(RegisterKey)
                 }, onForgotPassword = {
                     navBackStack.add(ForgotPasswordKey)

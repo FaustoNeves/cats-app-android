@@ -1,6 +1,7 @@
 package com.fausto.authentication.ui.login.viewmodel.viewstate
 
 import com.fausto.common.state.FormState
+import kotlinx.coroutines.channels.Channel
 
 data class LoginUIState(
     val isLoading: Boolean = false,
@@ -9,9 +10,10 @@ data class LoginUIState(
     val isAuthenticated: Boolean = false,
     val errorMessage: String? = null,
     val isPasswordVisible: Boolean = false,
-    val formState: FormState = FormState()
+    val formState: FormState = FormState(),
+    val loginUIChannel: Channel<LoginUIChannel> = Channel()
 )
 
-sealed interface LoginRedirectionUIState {
-    object NavigateToAccountScreen : LoginRedirectionUIState
+sealed interface LoginUIChannel {
+    object NavigateToAccountScreen : LoginUIChannel
 }

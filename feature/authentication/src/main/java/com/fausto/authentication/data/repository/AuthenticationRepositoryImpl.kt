@@ -1,5 +1,6 @@
 package com.fausto.authentication.data.repository
 
+import com.fausto.authentication.data.dto.request.DeleteUserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
 import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
@@ -93,6 +94,13 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
                     name = name,
                 )
             ).requireBody().toModel()
+        })
+    }
+
+    override suspend fun deleteUserProfile(currentPassword: String): ResultWrapper<Unit> {
+        return safeApiCall(apiCall = {
+            authenticationService.deleteUserProfile(DeleteUserProfileRequestDTO(currentPassword = currentPassword))
+                .requireBody()
         })
     }
 }

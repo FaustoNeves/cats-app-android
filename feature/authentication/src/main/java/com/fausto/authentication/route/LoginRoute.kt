@@ -1,5 +1,7 @@
 package com.fausto.authentication.route
 
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,10 +23,20 @@ fun LoginRoute(
     onLoginSuccess: () -> Unit,
     onRegister: () -> Unit,
     onForgotPassword: () -> Unit,
-    onBackButtonAction: () -> Unit
+    onBackButtonAction: () -> Unit,
+    accountVerified: Boolean?,
+    snackbarHostState: SnackbarHostState
 ) {
     val loginUIState by loginViewModel.loginUIState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
+
+    LaunchedEffect(accountVerified) {
+        if (accountVerified == true) snackbarHostState.showSnackbar(
+            message = "Account successfully verified",
+            withDismissAction = true,
+            duration = SnackbarDuration.Short
+        )
+    }
 
     LaunchedEffect(loginUIState.loginUIChannel, lifecycleOwner) {
         loginUIState.loginUIChannel.receiveAsFlow().flowWithLifecycle(
@@ -40,11 +52,11 @@ fun LoginRoute(
         modifier = modifier,
         uiState = loginUIState,
         onLogin = { loginViewModel.login() },
-        onLoginSuccess = { onLoginSuccess() },
         onRegister = onRegister,
         onForgotPassword = onForgotPassword,
         updateEmailInput = { loginViewModel.updateEmailInput(it) },
         updatePasswordInput = { loginViewModel.updatePasswordInput(it) },
         togglePasswordVisibility = { loginViewModel.togglePasswordVisibility() },
-        onBackButtonAction = { onBackButtonAction() })
+        onBackButtonAction = { onBackButtonAction() },
+    )
 }

@@ -72,7 +72,7 @@ fun MainNavHost(
             entry<AccountKey> {
                 AccountRoute(onLogin = {
                     navBackStack.removeLastOrNull()
-                    navBackStack.add(LoginKey)
+                    navBackStack.add(LoginKey())
                 }, onEditAccount = { userEmail ->
                     navBackStack.add(EditAccountKey(userEmail = userEmail))
                 }, onBackButtonAction = {
@@ -89,7 +89,7 @@ fun MainNavHost(
                     navBackStack.add(ForgotPasswordKey)
                 }, onBackButtonAction = {
                     onBackAction()
-                })
+                }, accountVerified = it.accountVerified, snackbarHostState = snackbarHostState)
             }
             entry<RegisterKey> {
                 RegisterRoute(

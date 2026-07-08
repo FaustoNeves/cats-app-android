@@ -15,10 +15,11 @@ data object AccountKey : NavKey
 @Serializable
 data object ForgotPasswordKey : NavKey
 
-const val LOGIN_DEEP_LINK_URL = "catsapp://auth/login"
+val LOGIN_DEEP_LINK_URL =
+    "catsapp://auth/login" + "?${LoginKey::accountVerified.name}={${LoginKey::accountVerified.name}}"
 
 @Serializable
-data object LoginKey : NavDeepLinkRecipeKey {
+data class LoginKey(val accountVerified: Boolean = false) : NavDeepLinkRecipeKey {
     override val parent: NavKey = CatalogKey
     override val deeplinkUrl: String = LOGIN_DEEP_LINK_URL
     override val name: String = "login"
@@ -33,7 +34,7 @@ val RESET_PASSWORD_DEEP_LINK_URL =
 @Serializable
 data class ResetPasswordKey(val token: String) : NavDeepLinkRecipeKey {
     override val name: String = "reset-password"
-    override val parent: NavKey = LoginKey
+    override val parent: NavKey = LoginKey()
     override val deeplinkUrl: String = RESET_PASSWORD_DEEP_LINK_URL
 }
 

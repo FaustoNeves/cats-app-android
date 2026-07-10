@@ -40,6 +40,7 @@
     <string name="account_provide_name">We don\'t know your name yet! Click here to tell us</string>
     <string name="account_delete">"Delete account"</string>
     <string name="account_insert_name">What is your name?</string>
+    <string name="account_confirm_password_to_delete">We need your password in order to proceed</string>
 
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>

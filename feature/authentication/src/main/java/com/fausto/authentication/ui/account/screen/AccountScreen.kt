@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
+import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
@@ -34,8 +35,11 @@ internal fun AccountScreen(
     uiState: AccountUIState,
     onLogout: () -> Unit,
     onEditAccount: (String) -> Unit,
+    onDeleteAccount: () -> Unit,
     onBackButtonAction: () -> Unit,
-    updateUserInput: (String) -> Unit,
+    updateNameInput: (String) -> Unit,
+    updateConfirmPasswordInput: (String) -> Unit,
+    togglePasswordVisibility: () -> Unit,
     onUpdateUserProfile: () -> Unit,
 ) {
     LoadingOverlay(
@@ -43,10 +47,12 @@ internal fun AccountScreen(
     ) {
         Column(modifier = modifier.padding(8.dp)) {
             IconBackButton(backButtonAction = onBackButtonAction)
-            val showDialog = rememberSaveable { mutableStateOf(false) }
+            val showAlertDialogForNamingSet = rememberSaveable { mutableStateOf(false) }
+            val showDialogForDeleteAccount = rememberSaveable { mutableStateOf(false) }
             if (uiState.isSuccess == true) uiState.userEmail?.let {
                 SuccessState(
-                    showDialog = showDialog,
+                    showAlertDialogForNamingSet = showAlertDialogForNamingSet,
+                    showDialogForDeleteAccount = showDialogForDeleteAccount,
                     onLogout = onLogout,
                     onEditAccount = onEditAccount,
                     userEmail = it,
@@ -58,13 +64,24 @@ internal fun AccountScreen(
                     ErrorState(errorMessage)
                 }
             }
-            if (showDialog.value) {
+            if (showAlertDialogForNamingSet.value) {
                 ShowAlertDialogForNamingSet(
                     inputUserName = uiState.inputUserName,
-                    updateUserInput = updateUserInput,
-                    errorMessage = uiState.formState.getErrorMessage(field = NAME_FIELD),
-                    setShowDialogState = { showDialog.value = false },
+                    updateNameInput = updateNameInput,
                     onUpdateUserProfile = onUpdateUserProfile,
+                    setShowDialogState = { showAlertDialogForNamingSet.value = false },
+                    errorMessage = uiState.formState.getErrorMessage(field = NAME_FIELD),
+                )
+            }
+            if (showDialogForDeleteAccount.value) {
+                ShowDialogForDeleteAccount(
+                    inputConfirmPassword = uiState.inputConfirmPassword,
+                    updateConfirmPasswordInput = updateConfirmPasswordInput,
+                    isPasswordVisible = uiState.isPasswordVisible,
+                    togglePasswordVisibility = togglePasswordVisibility,
+                    onDeleteAccount = onDeleteAccount,
+                    setShowDialogState = { showDialogForDeleteAccount.value = false },
+                    errorMessage = uiState.formState.getErrorMessage(field = CONFIRM_PASSWORD_FIELD)
                 )
             }
             if (uiState.isLoading) LoadingState()
@@ -74,7 +91,8 @@ internal fun AccountScreen(
 
 @Composable
 private fun SuccessState(
-    showDialog: MutableState<Boolean>,
+    showAlertDialogForNamingSet: MutableState<Boolean>,
+    showDialogForDeleteAccount: MutableState<Boolean>,
     onLogout: () -> Unit,
     onEditAccount: (String) -> Unit,
     userEmail: String,
@@ -83,14 +101,16 @@ private fun SuccessState(
     Spacer(modifier = Modifier.height(18.dp))
     if (userName != null) {
         ProfileAvatar(
-            name = userName, imageUrl = null, onEditClick = { showDialog.value = true })
+            name = userName,
+            imageUrl = null,
+            onEditClick = { showAlertDialogForNamingSet.value = true })
     } else {
         Text(modifier = Modifier.clickable {
-            showDialog.value = true
+            showAlertDialogForNamingSet.value = true
         }, text = stringResource(R.string.account_provide_name))
     }
     Spacer(modifier = Modifier.height(24.dp))
-    SectionItems(userEmail, onLogout, onEditAccount)
+    SectionItems(userEmail, onLogout, onEditAccount, showDialogForDeleteAccount)
 }
 
 @Composable
@@ -108,6 +128,7 @@ private fun SectionItems(
     userEmail: String,
     onLogout: () -> Unit,
     onEditAccount: (String) -> Unit,
+    showDialogForDeleteAccount: MutableState<Boolean>,
 ) {
     SectionItem(
         icon = Icons.Outlined.Edit,
@@ -126,25 +147,49 @@ private fun SectionItems(
         icon = Icons.Outlined.Delete,
         contentDescription = stringResource(R.string.account_logout_icon_content_description),
         contentColor = Color.Red,
-        description = stringResource(R.string.account_delete)
-    )
+        description = stringResource(R.string.account_delete),
+        onAction = { showDialogForDeleteAccount.value = true })
 }
 
 @Composable
 private fun ShowAlertDialogForNamingSet(
     inputUserName: String,
-    updateUserInput: (String) -> Unit,
-    errorMessage: String?,
-    setShowDialogState: () -> Unit,
+    updateNameInput: (String) -> Unit,
     onUpdateUserProfile: () -> Unit,
+    setShowDialogState: () -> Unit,
+    errorMessage: String?,
 ) {
     TextFieldDialog(
         onDismissRequest = setShowDialogState,
         userInput = inputUserName,
-        updateUserInput = { updateUserInput(it) },
+        updateUserInput = { updateNameInput(it) },
         message = stringResource(R.string.account_insert_name),
         confirmButtonAction = onUpdateUserProfile,
         dismissButtonAction = setShowDialogState,
         errorMessage = errorMessage,
+    )
+}
+
+@Composable
+private fun ShowDialogForDeleteAccount(
+    inputConfirmPassword: String,
+    updateConfirmPasswordInput: (String) -> Unit,
+    isPasswordVisible: Boolean,
+    togglePasswordVisibility: () -> Unit,
+    onDeleteAccount: () -> Unit,
+    setShowDialogState: () -> Unit,
+    errorMessage: String?
+) {
+    TextFieldDialog(
+        onDismissRequest = setShowDialogState,
+        userInput = inputConfirmPassword,
+        updateUserInput = { updateConfirmPasswordInput(it) },
+        message = stringResource(R.string.account_confirm_password_to_delete),
+        confirmButtonAction = onDeleteAccount,
+        dismissButtonAction = setShowDialogState,
+        errorMessage = errorMessage,
+        isPasswordTextField = true,
+        isPasswordVisible = isPasswordVisible,
+        togglePasswordVisibility = togglePasswordVisibility
     )
 }

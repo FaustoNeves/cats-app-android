@@ -20,13 +20,10 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * After login, where user should go? Account screen or home? Maybe add fixed timer to tell user that now is logged in?
-     *
-     * Add deeplink for user after validating account
-     * Create delete account endpoint
+     * Delete account functionality
+     * Edit account screen
      *
      * After logged in, deal with the scenario where token is expired and user enters account screen
-     *
      * Login bug: error message is "Attempt expired. Request a new verification email"
      * Error message is misleading, it just needs the user to login again
      *

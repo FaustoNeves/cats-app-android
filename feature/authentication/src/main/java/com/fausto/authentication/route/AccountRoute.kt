@@ -39,8 +39,11 @@ fun AccountRoute(
             accountViewModel.logout()
         },
         onEditAccount = { userEmail -> onEditAccount(userEmail) },
+        onDeleteAccount = { accountViewModel.deleteAccount() },
         onBackButtonAction = { onBackButtonAction() },
-        updateUserInput = { accountViewModel.updateUserInput(it) },
+        updateNameInput = { accountViewModel.updateNameInput(it) },
+        updateConfirmPasswordInput = { accountViewModel.updateConfirmPasswordInput(it) },
+        togglePasswordVisibility = { accountViewModel.togglePasswordVisibility() },
         onUpdateUserProfile = { accountViewModel.updateUserProfile() },
     )
 }

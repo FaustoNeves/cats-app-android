@@ -10,6 +10,8 @@ data class AccountUIState(
     val userEmail: String? = null,
     val userName: String? = null,
     val inputUserName: String = "",
+    val inputConfirmPassword: String = "",
+    val isPasswordVisible: Boolean = false,
     val formState: FormState = FormState(),
     val accountUIChannel: Channel<AccountUIChannel> = Channel()
 )

@@ -56,36 +56,36 @@ fun ErrorDialog(
 ) {
     AlertDialog(
         modifier = modifier.padding(top = 12.dp, bottom = 12.dp), text = {
+        Text(
+            text = message
+        )
+    }, onDismissRequest = {
+        onDismissRequest?.invoke()
+    }, confirmButton = {
+        Button(onClick = {
+            confirmButtonAction?.invoke()
+        }, content = {
             Text(
-                text = message
+                text = buttonText ?: stringResource(textModule.string.try_again_button)
             )
-        }, onDismissRequest = {
-            onDismissRequest?.invoke()
-        }, confirmButton = {
-            Button(onClick = {
-                confirmButtonAction?.invoke()
+        })
+    }, dismissButton = {
+        dismissButtonAction?.let { dismissAction ->
+            OutlinedButton(onClick = {
+                dismissAction.invoke()
             }, content = {
-                Text(
-                    text = buttonText ?: stringResource(textModule.string.try_again_button)
-                )
+                Text(text = stringResource(textModule.string.dismiss_button))
             })
-        }, dismissButton = {
-            dismissButtonAction?.let { dismissAction ->
-                OutlinedButton(onClick = {
-                    dismissAction.invoke()
-                }, content = {
-                    Text(text = stringResource(textModule.string.dismiss_button))
-                })
-            }
-        }, icon = {
-            Icon(
-                painter = painterResource(R.drawable.baseline_error_24),
-                contentDescription = contentDescriptionIcon,
-                tint = MaterialTheme.colorScheme.error
-            )
-        }, title = {
-            Text(text = title ?: stringResource(textModule.string.error_dialog_title))
-        }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+        }
+    }, icon = {
+        Icon(
+            painter = painterResource(R.drawable.baseline_error_24),
+            contentDescription = contentDescriptionIcon,
+            tint = MaterialTheme.colorScheme.error
+        )
+    }, title = {
+        Text(text = title ?: stringResource(textModule.string.error_dialog_title))
+    }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
     )
 }
 
@@ -115,6 +115,9 @@ fun TextFieldDialog(
     errorMessage: String?,
     confirmButtonAction: (() -> Unit)? = null,
     dismissButtonAction: (() -> Unit)? = null,
+    isPasswordTextField: Boolean = false,
+    isPasswordVisible: Boolean = false,
+    togglePasswordVisibility: (() -> Unit)? = null,
 ) {
     Dialog(
         onDismissRequest = onDismissRequest, properties = properties, content = {
@@ -129,7 +132,12 @@ fun TextFieldDialog(
                 ) {
                     Text(message)
                     Spacer(Modifier.height(18.dp))
-                    RegularOutlinedTextField(
+                    if (isPasswordTextField) PasswordOutlinedTextField(
+                        userInput = userInput,
+                        onValueChange = updateUserInput,
+                        passwordVisible = isPasswordVisible,
+                        onPasswordVisibilityChange = { togglePasswordVisibility?.invoke() })
+                    else RegularOutlinedTextField(
                         userInput = userInput,
                         onValueChange = updateUserInput,
                         errorMessage = errorMessage,

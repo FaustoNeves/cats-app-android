@@ -4,7 +4,6 @@ import androidx.core.net.toUri
 import androidx.navigation3.runtime.NavKey
 
 //    "catsapp://auth/invalid-link"
-//    "catsapp://auth/verification-success?token=$token"
 //    "catsapp://auth/reset-password?token=$token"
 //    "catsapp://auth/email-change-success?token=$token"
 

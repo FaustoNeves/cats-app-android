@@ -7,6 +7,7 @@ import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
+import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
@@ -33,18 +34,27 @@ class AccountViewModel @Inject constructor(
         loadUserProfile()
     }
 
-    fun updateUserInput(input: String) {
-        cleanErrors()
+    fun updateNameInput(input: String) {
+        clearFormError(NAME_FIELD)
         _accountUIState.update { it.copy(inputUserName = input) }
     }
 
-    private fun cleanErrors() {
-        if (_accountUIState.value.formState.hasError(NAME_FIELD)) {
+    fun updateConfirmPasswordInput(input: String) {
+        clearFormError(CURRENT_PASSWORD_FIELD)
+        _accountUIState.update { it.copy(inputConfirmPassword = input) }
+    }
+
+    fun togglePasswordVisibility() {
+        _accountUIState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+    }
+
+    private fun clearFormError(field: String) {
+        if (_accountUIState.value.formState.hasError(field)) {
             _accountUIState.update {
                 it.copy(
                     formState = FormState(
                         formFieldErrors = it.formState.clearFormError(
-                            NAME_FIELD
+                            field
                         )
                     )
                 )
@@ -98,6 +108,28 @@ class AccountViewModel @Inject constructor(
                             userEmail = null,
                             userName = null
                         )
+                    }
+                }
+            }
+        }
+    }
+
+    fun deleteAccount() {
+        //TODO Refactor backend to return form error message in case password is incorrect
+        viewModelScope.launch {
+            _accountUIState.update { it.copy(isLoading = true) }
+            when (val response =
+                deleteUserProfileUseCase.deleteUserProfile(currentPassword = _accountUIState.value.inputConfirmPassword)) {
+                is ResultWrapper.Success -> {
+                    tokenRepository.clearToken()
+                    _accountUIState.value.accountUIChannel.send(AccountUIChannel.NavigateToLoginScreen)
+                }
+
+                is ResultWrapper.Error -> {
+                    _accountUIState.update {
+                        it.copy(formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                            formFieldErrorMessage.field to formFieldErrorMessage.description
+                        }))
                     }
                 }
             }

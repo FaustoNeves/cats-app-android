@@ -47,40 +47,40 @@ internal fun AccountScreen(
     ) {
         Column(modifier = modifier.padding(8.dp)) {
             IconBackButton(backButtonAction = onBackButtonAction)
-            val showAlertDialogForNamingSet = rememberSaveable { mutableStateOf(false) }
-            val showDialogForDeleteAccount = rememberSaveable { mutableStateOf(false) }
+            val showAlertDialogForNamingSetState = rememberSaveable { mutableStateOf(false) }
+            val showDialogForDeleteAccountState = rememberSaveable { mutableStateOf(false) }
             if (uiState.isSuccess == true) uiState.userEmail?.let {
                 SuccessState(
-                    showAlertDialogForNamingSet = showAlertDialogForNamingSet,
-                    showDialogForDeleteAccount = showDialogForDeleteAccount,
+                    showAlertDialogForNamingSetState = showAlertDialogForNamingSetState,
+                    showDialogForDeleteAccountState = showDialogForDeleteAccountState,
                     onLogout = onLogout,
                     onEditAccount = onEditAccount,
                     userEmail = it,
                     userName = uiState.userName,
                 )
             }
-            else if (uiState.errorMessage != null) {
+            if (uiState.errorMessage != null) {
                 uiState.errorMessage?.let { errorMessage ->
                     ErrorState(errorMessage)
                 }
             }
-            if (showAlertDialogForNamingSet.value) {
+            if (showAlertDialogForNamingSetState.value) {
                 ShowAlertDialogForNamingSet(
                     inputUserName = uiState.inputUserName,
                     updateNameInput = updateNameInput,
                     onUpdateUserProfile = onUpdateUserProfile,
-                    setShowDialogState = { showAlertDialogForNamingSet.value = false },
+                    setShowDialogState = { showAlertDialogForNamingSetState.value = false },
                     errorMessage = uiState.formState.getErrorMessage(field = NAME_FIELD),
                 )
             }
-            if (showDialogForDeleteAccount.value) {
+            if (showDialogForDeleteAccountState.value) {
                 ShowDialogForDeleteAccount(
                     inputConfirmPassword = uiState.inputConfirmPassword,
                     updateConfirmPasswordInput = updateConfirmPasswordInput,
                     isPasswordVisible = uiState.isPasswordVisible,
                     togglePasswordVisibility = togglePasswordVisibility,
                     onDeleteAccount = onDeleteAccount,
-                    setShowDialogState = { showDialogForDeleteAccount.value = false },
+                    setShowDialogState = { showDialogForDeleteAccountState.value = false },
                     errorMessage = uiState.formState.getErrorMessage(field = CONFIRM_PASSWORD_FIELD)
                 )
             }
@@ -91,8 +91,8 @@ internal fun AccountScreen(
 
 @Composable
 private fun SuccessState(
-    showAlertDialogForNamingSet: MutableState<Boolean>,
-    showDialogForDeleteAccount: MutableState<Boolean>,
+    showAlertDialogForNamingSetState: MutableState<Boolean>,
+    showDialogForDeleteAccountState: MutableState<Boolean>,
     onLogout: () -> Unit,
     onEditAccount: (String) -> Unit,
     userEmail: String,
@@ -103,14 +103,14 @@ private fun SuccessState(
         ProfileAvatar(
             name = userName,
             imageUrl = null,
-            onEditClick = { showAlertDialogForNamingSet.value = true })
+            onEditClick = { showAlertDialogForNamingSetState.value = true })
     } else {
         Text(modifier = Modifier.clickable {
-            showAlertDialogForNamingSet.value = true
+            showAlertDialogForNamingSetState.value = true
         }, text = stringResource(R.string.account_provide_name))
     }
     Spacer(modifier = Modifier.height(24.dp))
-    SectionItems(userEmail, onLogout, onEditAccount, showDialogForDeleteAccount)
+    SectionItems(userEmail, onLogout, onEditAccount, showDialogForDeleteAccountState)
 }
 
 @Composable

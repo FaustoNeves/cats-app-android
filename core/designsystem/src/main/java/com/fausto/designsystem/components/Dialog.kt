@@ -155,6 +155,7 @@ fun TextFieldDialog(
                             Text(text = stringResource(textModule.string.dismiss_button))
                         })
                         Button(onClick = {
+                            dismissButtonAction?.invoke()
                             confirmButtonAction?.invoke()
                         }, content = {
                             Text(

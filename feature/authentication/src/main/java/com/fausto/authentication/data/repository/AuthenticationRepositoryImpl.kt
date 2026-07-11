@@ -14,7 +14,8 @@ import com.fausto.authentication.domain.model.UpdateCredentialsModel
 import com.fausto.authentication.domain.model.UserProfileModel
 import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
-import com.fausto.network.cats.apihelper.requireBody
+import com.fausto.network.cats.apihelper.isRequestSuccessful
+import com.fausto.network.cats.apihelper.validateRequestAndFetchBody
 import com.fausto.network.cats.apihelper.safeApiCall
 import javax.inject.Inject
 
@@ -28,7 +29,7 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
                 UserRequestDTO(
                     email = email, password = password, confirmPassword = confirmPassword
                 )
-            ).requireBody().toModel()
+            ).validateRequestAndFetchBody().toModel()
         })
     }
 
@@ -36,20 +37,20 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
         return safeApiCall(apiCall = {
             authenticationService.login(
                 UserRequestDTO(email = email, password = password)
-            ).requireBody().toModel()
+            ).validateRequestAndFetchBody().toModel()
         })
     }
 
     override suspend fun resendVerification(email: String): ResultWrapper<MessageModel> {
         return safeApiCall(apiCall = {
-            authenticationService.resendVerification(UserRequestDTO(email = email)).requireBody()
+            authenticationService.resendVerification(UserRequestDTO(email = email)).validateRequestAndFetchBody()
                 .toModel()
         })
     }
 
     override suspend fun forgotPassword(email: String): ResultWrapper<MessageModel> {
         return safeApiCall(apiCall = {
-            authenticationService.forgotPassword(UserRequestDTO(email = email)).requireBody()
+            authenticationService.forgotPassword(UserRequestDTO(email = email)).validateRequestAndFetchBody()
                 .toModel()
         })
     }
@@ -63,7 +64,7 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
                     ResetPasswordRequestDTO(
                         token = token, password = newPassword, confirmPassword = confirmPassword
                     )
-                ).requireBody().toModel()
+                ).validateRequestAndFetchBody().toModel()
             })
     }
 
@@ -77,13 +78,13 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
                     newEmail = newPassword,
                     newPassword = newPassword,
                 )
-            ).requireBody().toModel()
+            ).validateRequestAndFetchBody().toModel()
         })
     }
 
     override suspend fun userProfile(): ResultWrapper<UserProfileModel> {
         return safeApiCall(apiCall = {
-            authenticationService.userProfile().requireBody().toModel()
+            authenticationService.userProfile().validateRequestAndFetchBody().toModel()
         })
     }
 
@@ -93,14 +94,14 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
                 UserProfileRequestDTO(
                     name = name,
                 )
-            ).requireBody().toModel()
+            ).validateRequestAndFetchBody().toModel()
         })
     }
 
     override suspend fun deleteUserProfile(currentPassword: String): ResultWrapper<Unit> {
         return safeApiCall(apiCall = {
             authenticationService.deleteUserProfile(DeleteUserProfileRequestDTO(currentPassword = currentPassword))
-                .requireBody()
+                .isRequestSuccessful()
         })
     }
 }

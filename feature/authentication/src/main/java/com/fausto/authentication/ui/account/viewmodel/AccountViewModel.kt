@@ -115,7 +115,6 @@ class AccountViewModel @Inject constructor(
     }
 
     fun deleteAccount() {
-        //TODO Refactor backend to return form error message in case password is incorrect
         viewModelScope.launch {
             _accountUIState.update { it.copy(isLoading = true) }
             when (val response =
@@ -126,6 +125,11 @@ class AccountViewModel @Inject constructor(
                 }
 
                 is ResultWrapper.Error -> {
+                    _accountUIState.update {
+                        it.copy(
+                            isLoading = false, errorMessage = response.message
+                        )
+                    }
                     _accountUIState.update {
                         it.copy(formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
                             formFieldErrorMessage.field to formFieldErrorMessage.description

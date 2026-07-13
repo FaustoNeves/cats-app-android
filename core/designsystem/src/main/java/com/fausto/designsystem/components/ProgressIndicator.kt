@@ -19,7 +19,9 @@ fun IndeterminateCircularIndicator(modifier: Modifier = Modifier, fillMaxSize: B
         contentAlignment = Alignment.Center
     ) {
         CircularProgressIndicator(
-            modifier = modifier.size(128.dp)
+            modifier = modifier
+                .align(Alignment.Center)
+                .size(128.dp)
         )
     }
 }

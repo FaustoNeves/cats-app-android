@@ -77,7 +77,7 @@ fun MainNavHost(
                     navBackStack.add(EditAccountKey(userEmail = userEmail))
                 }, onBackButtonAction = {
                     onBackAction()
-                })
+                }, snackbarHostState = snackbarHostState)
             }
             entry<LoginKey> {
                 LoginRoute(onLoginSuccess = {

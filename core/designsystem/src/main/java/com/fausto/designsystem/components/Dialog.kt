@@ -58,36 +58,36 @@ fun ErrorDialog(
 ) {
     AlertDialog(
         modifier = modifier.padding(top = 12.dp, bottom = 12.dp), text = {
-        Text(
-            text = message
-        )
-    }, onDismissRequest = {
-        onDismissRequest?.invoke()
-    }, confirmButton = {
-        Button(onClick = {
-            confirmButtonAction?.invoke()
-        }, content = {
             Text(
-                text = buttonText ?: stringResource(textModule.string.try_again_button)
+                text = message
             )
-        })
-    }, dismissButton = {
-        dismissButtonAction?.let { dismissAction ->
-            OutlinedButton(onClick = {
-                dismissAction.invoke()
+        }, onDismissRequest = {
+            onDismissRequest?.invoke()
+        }, confirmButton = {
+            Button(onClick = {
+                confirmButtonAction?.invoke()
             }, content = {
-                Text(text = stringResource(textModule.string.dismiss_button))
+                Text(
+                    text = buttonText ?: stringResource(textModule.string.try_again_button)
+                )
             })
-        }
-    }, icon = {
-        Icon(
-            painter = painterResource(R.drawable.baseline_error_24),
-            contentDescription = contentDescriptionIcon,
-            tint = MaterialTheme.colorScheme.error
-        )
-    }, title = {
-        Text(text = title ?: stringResource(textModule.string.error_dialog_title))
-    }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+        }, dismissButton = {
+            dismissButtonAction?.let { dismissAction ->
+                OutlinedButton(onClick = {
+                    dismissAction.invoke()
+                }, content = {
+                    Text(text = stringResource(textModule.string.dismiss_button))
+                })
+            }
+        }, icon = {
+            Icon(
+                painter = painterResource(R.drawable.baseline_error_24),
+                contentDescription = contentDescriptionIcon,
+                tint = MaterialTheme.colorScheme.error
+            )
+        }, title = {
+            Text(text = title ?: stringResource(textModule.string.error_dialog_title))
+        }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
     )
 }
 
@@ -130,12 +130,13 @@ fun TextFieldDialog(
                 isContentDisabled = isContentDisabled
             ) {
                 Box(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
                 ) {
                     Card(
-                        modifier = Modifier.align(Alignment.Center)
+                        modifier = Modifier
+                            .align(Alignment.Center)
                     ) {
-                        if (isContentDisabled) IndeterminateCircularIndicator()
                         Column(
                             modifier = Modifier
                                 .padding(
@@ -162,6 +163,7 @@ fun TextFieldDialog(
                                 onValueChange = updateUserInput,
                                 supportingText = supportingText,
                             )
+                            if (isContentDisabled) IndeterminateCircularIndicator(fillMaxSize = false)
                             Spacer(Modifier.height(24.dp))
                             errorMessage?.let {
                                 Text(errorMessage)

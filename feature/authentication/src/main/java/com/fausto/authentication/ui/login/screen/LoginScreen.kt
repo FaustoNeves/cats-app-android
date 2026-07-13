@@ -3,6 +3,7 @@ package com.fausto.authentication.ui.login.screen
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -36,7 +37,7 @@ fun LoginScreen(
     togglePasswordVisibility: () -> Unit,
     onBackButtonAction: () -> Unit,
 ) {
-    LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
+    LoadingOverlay(isContentDisabled = uiState.isLoading, content = {
         Column(
             modifier = modifier.padding(8.dp)
         ) {
@@ -80,7 +81,7 @@ private fun SetForms(
         modifier = Modifier,
         userInput = emailInput,
         onValueChange = { updateEmailInput(it) },
-        errorMessage = formState.getErrorMessage(EMAIL_FIELD),
+        supportingText = formState.getErrorMessage(EMAIL_FIELD),
         isEmailField = true,
     )
     Spacer(modifier = Modifier.height(8.dp))
@@ -112,7 +113,7 @@ private fun SetForms(
 
 @Composable
 private fun LoadingState() {
-    IndeterminateCircularIndicator()
+    IndeterminateCircularIndicator(modifier = Modifier.fillMaxSize())
 }
 
 @Composable

@@ -36,7 +36,7 @@ fun RegularOutlinedTextField(
     enabled: Boolean = true,
     label: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
-    errorMessage: String? = null,
+    supportingText: String? = null,
     isEmailField: Boolean = false,
 ) {
     OutlinedTextField(
@@ -52,9 +52,9 @@ fun RegularOutlinedTextField(
         maxLines = 1,
         leadingIcon = leadingIcon,
         trailingIcon = null,
-        isError = errorMessage != null,
+        isError = supportingText != null,
         supportingText = {
-            errorMessage?.let { Text(text = it) }
+            supportingText?.let { Text(text = it) }
         },
         keyboardOptions = if (isEmailField) KeyboardOptions(keyboardType = KeyboardType.Email) else KeyboardOptions.Default,
     )

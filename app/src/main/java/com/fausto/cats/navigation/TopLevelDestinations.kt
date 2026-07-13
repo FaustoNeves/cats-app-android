@@ -11,7 +11,7 @@ import com.fausto.deeplink.LoginKey
 import com.fausto.designsystem.components.BottomBarItem
 
 internal val topLevelDestinations = listOf(
-    CatalogKey, AccountKey, LoginKey
+    CatalogKey, AccountKey, LoginKey()
 )
 
 internal fun bottomBarItems(
@@ -30,8 +30,8 @@ internal fun bottomBarItems(
         id = accountId,
         label = accountLabel,
         icon = Icons.Default.Person,
-        route = if (isAuthenticated) AccountKey else LoginKey,
-        isSelected = if (isAuthenticated) navBackStack.last() == AccountKey else navBackStack.last() == LoginKey,
+        route = if (isAuthenticated) AccountKey else LoginKey(),
+        isSelected = if (isAuthenticated) navBackStack.last() == AccountKey else navBackStack.last() == LoginKey(),
         onItemClick = {
             if (isAuthenticated) {
                 if (!navBackStack.contains(AccountKey)) navBackStack.add(

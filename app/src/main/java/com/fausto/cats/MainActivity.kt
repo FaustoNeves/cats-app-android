@@ -6,7 +6,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,9 +45,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             val mainViewModel: MainViewModel = hiltViewModel()
             val mainUIState by mainViewModel.mainUIState.collectAsStateWithLifecycle()
-            LaunchedEffect(mainViewModel.authUIState) {
-                mainViewModel.isAuthenticated()
-            }
             CatsAppTheme {
                 MainContainer(
                     uiState = mainUIState,

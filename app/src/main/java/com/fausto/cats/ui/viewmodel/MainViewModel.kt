@@ -18,13 +18,13 @@ class MainViewModel @Inject constructor(
     tokenRepository: TokenRepository
 ) : ViewModel() {
 
-    val authUIState = tokenRepository.authStateFlow
+    private val authUIState = tokenRepository.authStateFlow
     private val _mainUIState = MutableStateFlow(MainUIState())
     val mainUIState: StateFlow<MainUIState> = _mainUIState
 
-//    init {
-//        isAuthenticated()
-//    }
+    init {
+        isAuthenticated()
+    }
 
     fun isAuthenticated() = viewModelScope.launch {
         authUIState.collectLatest { authState ->

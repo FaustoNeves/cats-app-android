@@ -56,8 +56,8 @@ internal fun DetailsScreen(
 }
 
 @Composable
-private fun LoadingState(modifier: Modifier = Modifier) {
-    IndeterminateCircularIndicator(modifier = modifier)
+private fun LoadingState() {
+    IndeterminateCircularIndicator(modifier = Modifier.fillMaxSize())
 }
 
 @Composable

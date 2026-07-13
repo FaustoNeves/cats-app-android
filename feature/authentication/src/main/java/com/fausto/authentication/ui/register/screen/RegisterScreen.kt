@@ -2,6 +2,7 @@ package com.fausto.authentication.ui.register.screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -48,7 +49,7 @@ internal fun RegisterScreen(
     onResendVerification: () -> Unit,
     onBackButtonAction: () -> Unit,
 ) {
-    LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
+    LoadingOverlay(isContentDisabled = uiState.isLoading, content = {
         Column(
             modifier = modifier.padding(8.dp)
         ) {
@@ -115,7 +116,7 @@ private fun SetForms(
             userInput = emailInput,
             onValueChange = { updateEmailInput(it) },
             enabled = !isLoading,
-            errorMessage = formState.getErrorMessage(EMAIL_FIELD),
+            supportingText = formState.getErrorMessage(EMAIL_FIELD),
             isEmailField = true,
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -153,7 +154,7 @@ private fun SetForms(
 
 @Composable
 private fun LoadingState() {
-    IndeterminateCircularIndicator()
+    IndeterminateCircularIndicator(modifier = Modifier.fillMaxSize())
 }
 
 @Composable

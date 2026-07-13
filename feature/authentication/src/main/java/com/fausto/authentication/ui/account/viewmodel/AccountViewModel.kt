@@ -116,7 +116,7 @@ class AccountViewModel @Inject constructor(
 
     fun deleteAccount() {
         viewModelScope.launch {
-            _accountUIState.update { it.copy(isLoading = true) }
+            _accountUIState.update { it.copy(isDialogDisabled = true) }
             when (val response =
                 deleteUserProfileUseCase.deleteUserProfile(currentPassword = _accountUIState.value.inputConfirmPassword)) {
                 is ResultWrapper.Success -> {
@@ -125,16 +125,15 @@ class AccountViewModel @Inject constructor(
                 }
 
                 is ResultWrapper.Error -> {
-                    _accountUIState.update {
+                    _accountUIState.update { it.copy(isDialogDisabled = false) }
+                    if (response.formFieldErrorMessage.isNotEmpty()) _accountUIState.update {
                         it.copy(
-                            isLoading = false, errorMessage = response.message
+                            formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                formFieldErrorMessage.field to formFieldErrorMessage.description
+                            })
                         )
                     }
-                    _accountUIState.update {
-                        it.copy(formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
-                            formFieldErrorMessage.field to formFieldErrorMessage.description
-                        }))
-                    }
+                    else _accountUIState.update { it.copy(errorMessageInDialog = response.message) }
                 }
             }
         }

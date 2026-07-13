@@ -14,7 +14,7 @@ import com.fausto.designsystem.theme.CatsAppTheme
 
 @Composable
 fun IndeterminateCircularIndicator(modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
         CircularProgressIndicator(
             modifier = modifier.width(128.dp)
         )

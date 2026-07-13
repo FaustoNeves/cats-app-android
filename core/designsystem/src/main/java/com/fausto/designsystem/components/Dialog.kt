@@ -112,56 +112,68 @@ fun TextFieldDialog(
     userInput: String,
     updateUserInput: (String) -> Unit,
     message: String,
-    errorMessage: String?,
+    supportingText: String?,
     confirmButtonAction: (() -> Unit)? = null,
     dismissButtonAction: (() -> Unit)? = null,
     isPasswordTextField: Boolean = false,
     isPasswordVisible: Boolean = false,
     togglePasswordVisibility: (() -> Unit)? = null,
+    errorMessage: String? = null,
+    isContentDisabled: Boolean = false,
 ) {
     Dialog(
         onDismissRequest = onDismissRequest, properties = properties, content = {
-            Card {
-                Column(
-                    modifier = Modifier.padding(
-                        start = 12.dp,
-                        top = 12.dp,
-                        end = 12.dp,
-                        bottom = 8.dp,
-                    )
-                ) {
-                    Text(message)
-                    Spacer(Modifier.height(18.dp))
-                    if (isPasswordTextField) PasswordOutlinedTextField(
-                        userInput = userInput,
-                        onValueChange = updateUserInput,
-                        passwordVisible = isPasswordVisible,
-                        onPasswordVisibilityChange = { togglePasswordVisibility?.invoke() })
-                    else RegularOutlinedTextField(
-                        userInput = userInput,
-                        onValueChange = updateUserInput,
-                        errorMessage = errorMessage,
-                    )
-                    Spacer(Modifier.height(24.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(
-                            space = 16.dp, alignment = Alignment.End
+            LoadingOverlay(
+                isContentDisabled = isContentDisabled
+            ) {
+                Card {
+                    if (isContentDisabled) IndeterminateCircularIndicator()
+                    Column(
+                        modifier = Modifier.padding(
+                            start = 12.dp,
+                            top = 12.dp,
+                            end = 12.dp,
+                            bottom = 8.dp,
                         )
                     ) {
-                        OutlinedButton(onClick = {
-                            dismissButtonAction?.invoke()
-                        }, content = {
-                            Text(text = stringResource(textModule.string.dismiss_button))
-                        })
-                        Button(onClick = {
-                            dismissButtonAction?.invoke()
-                            confirmButtonAction?.invoke()
-                        }, content = {
-                            Text(
-                                text = stringResource(textModule.string.confirm_button)
+                        Text(message)
+                        Spacer(Modifier.height(18.dp))
+                        if (isPasswordTextField) PasswordOutlinedTextField(
+                            userInput = userInput,
+                            onValueChange = updateUserInput,
+                            passwordVisible = isPasswordVisible,
+                            onPasswordVisibilityChange = { togglePasswordVisibility?.invoke() },
+                            errorMessage = supportingText,
+                        )
+                        else RegularOutlinedTextField(
+                            userInput = userInput,
+                            onValueChange = updateUserInput,
+                            supportingText = supportingText,
+                        )
+                        Spacer(Modifier.height(24.dp))
+                        errorMessage?.let {
+                            Text(errorMessage)
+                            Spacer(Modifier.height(24.dp))
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(
+                                space = 16.dp, alignment = Alignment.End
                             )
-                        })
+                        ) {
+                            OutlinedButton(onClick = {
+                                dismissButtonAction?.invoke()
+                            }, content = {
+                                Text(text = stringResource(textModule.string.dismiss_button))
+                            })
+                            Button(onClick = {
+                                confirmButtonAction?.invoke()
+                            }, content = {
+                                Text(
+                                    text = stringResource(textModule.string.confirm_button)
+                                )
+                            })
+                        }
                     }
                 }
             }

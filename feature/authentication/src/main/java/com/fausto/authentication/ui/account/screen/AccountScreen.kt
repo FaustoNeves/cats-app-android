@@ -3,6 +3,7 @@ package com.fausto.authentication.ui.account.screen
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -19,7 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
-import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
@@ -43,7 +44,7 @@ internal fun AccountScreen(
     onUpdateUserProfile: () -> Unit,
 ) {
     LoadingOverlay(
-        isContentEnabled = uiState.isLoading
+        isContentDisabled = uiState.isLoading
     ) {
         Column(modifier = modifier.padding(8.dp)) {
             IconBackButton(backButtonAction = onBackButtonAction)
@@ -81,7 +82,9 @@ internal fun AccountScreen(
                     togglePasswordVisibility = togglePasswordVisibility,
                     onDeleteAccount = onDeleteAccount,
                     setShowDialogState = { showDialogForDeleteAccountState.value = false },
-                    errorMessage = uiState.formState.getErrorMessage(field = CONFIRM_PASSWORD_FIELD)
+                    supportingText = uiState.formState.getErrorMessage(field = CURRENT_PASSWORD_FIELD),
+                    errorMessage = uiState.errorMessageInDialog,
+                    isContentDisabled = uiState.isDialogDisabled
                 )
             }
             if (uiState.isLoading) LoadingState()
@@ -115,7 +118,7 @@ private fun SuccessState(
 
 @Composable
 private fun LoadingState() {
-    IndeterminateCircularIndicator()
+    IndeterminateCircularIndicator(modifier = Modifier.fillMaxSize())
 }
 
 @Composable
@@ -166,7 +169,7 @@ private fun ShowAlertDialogForNamingSet(
         message = stringResource(R.string.account_insert_name),
         confirmButtonAction = onUpdateUserProfile,
         dismissButtonAction = setShowDialogState,
-        errorMessage = errorMessage,
+        supportingText = errorMessage,
     )
 }
 
@@ -178,7 +181,9 @@ private fun ShowDialogForDeleteAccount(
     togglePasswordVisibility: () -> Unit,
     onDeleteAccount: () -> Unit,
     setShowDialogState: () -> Unit,
-    errorMessage: String?
+    supportingText: String?,
+    errorMessage: String? = null,
+    isContentDisabled: Boolean = false,
 ) {
     TextFieldDialog(
         onDismissRequest = setShowDialogState,
@@ -187,9 +192,11 @@ private fun ShowDialogForDeleteAccount(
         message = stringResource(R.string.account_confirm_password_to_delete),
         confirmButtonAction = onDeleteAccount,
         dismissButtonAction = setShowDialogState,
-        errorMessage = errorMessage,
+        supportingText = supportingText,
         isPasswordTextField = true,
         isPasswordVisible = isPasswordVisible,
-        togglePasswordVisibility = togglePasswordVisibility
+        togglePasswordVisibility = togglePasswordVisibility,
+        errorMessage = errorMessage,
+        isContentDisabled = isContentDisabled
     )
 }

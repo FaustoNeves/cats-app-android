@@ -3,7 +3,7 @@ package com.fausto.designsystem.components
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,10 +13,13 @@ import androidx.compose.ui.unit.dp
 import com.fausto.designsystem.theme.CatsAppTheme
 
 @Composable
-fun IndeterminateCircularIndicator(modifier: Modifier = Modifier) {
-    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+fun IndeterminateCircularIndicator(modifier: Modifier = Modifier, fillMaxSize: Boolean = true) {
+    Box(
+        modifier = if (fillMaxSize) modifier.fillMaxSize() else modifier,
+        contentAlignment = Alignment.Center
+    ) {
         CircularProgressIndicator(
-            modifier = modifier.width(128.dp)
+            modifier = modifier.size(128.dp)
         )
     }
 }

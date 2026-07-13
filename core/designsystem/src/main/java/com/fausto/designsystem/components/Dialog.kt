@@ -2,9 +2,11 @@ package com.fausto.designsystem.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -121,58 +123,69 @@ fun TextFieldDialog(
     errorMessage: String? = null,
     isContentDisabled: Boolean = false,
 ) {
+
     Dialog(
         onDismissRequest = onDismissRequest, properties = properties, content = {
             LoadingOverlay(
                 isContentDisabled = isContentDisabled
             ) {
-                Card {
-                    if (isContentDisabled) IndeterminateCircularIndicator()
-                    Column(
-                        modifier = Modifier.padding(
-                            start = 12.dp,
-                            top = 12.dp,
-                            end = 12.dp,
-                            bottom = 8.dp,
-                        )
+                Box(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Card(
+                        modifier = Modifier.align(Alignment.Center)
                     ) {
-                        Text(message)
-                        Spacer(Modifier.height(18.dp))
-                        if (isPasswordTextField) PasswordOutlinedTextField(
-                            userInput = userInput,
-                            onValueChange = updateUserInput,
-                            passwordVisible = isPasswordVisible,
-                            onPasswordVisibilityChange = { togglePasswordVisibility?.invoke() },
-                            errorMessage = supportingText,
-                        )
-                        else RegularOutlinedTextField(
-                            userInput = userInput,
-                            onValueChange = updateUserInput,
-                            supportingText = supportingText,
-                        )
-                        Spacer(Modifier.height(24.dp))
-                        errorMessage?.let {
-                            Text(errorMessage)
-                            Spacer(Modifier.height(24.dp))
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(
-                                space = 16.dp, alignment = Alignment.End
-                            )
-                        ) {
-                            OutlinedButton(onClick = {
-                                dismissButtonAction?.invoke()
-                            }, content = {
-                                Text(text = stringResource(textModule.string.dismiss_button))
-                            })
-                            Button(onClick = {
-                                confirmButtonAction?.invoke()
-                            }, content = {
-                                Text(
-                                    text = stringResource(textModule.string.confirm_button)
+                        if (isContentDisabled) IndeterminateCircularIndicator()
+                        Column(
+                            modifier = Modifier
+                                .padding(
+                                    start = 12.dp,
+                                    top = 12.dp,
+                                    end = 12.dp,
+                                    bottom = 8.dp,
                                 )
-                            })
+                                .align(Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(message)
+                            Spacer(Modifier.height(18.dp))
+                            if (isPasswordTextField) PasswordOutlinedTextField(
+                                userInput = userInput,
+                                onValueChange = updateUserInput,
+                                passwordVisible = isPasswordVisible,
+                                onPasswordVisibilityChange = { togglePasswordVisibility?.invoke() },
+                                errorMessage = supportingText,
+                            )
+                            else RegularOutlinedTextField(
+                                userInput = userInput,
+                                onValueChange = updateUserInput,
+                                supportingText = supportingText,
+                            )
+                            Spacer(Modifier.height(24.dp))
+                            errorMessage?.let {
+                                Text(errorMessage)
+                                Spacer(Modifier.height(24.dp))
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    space = 16.dp, alignment = Alignment.End
+                                )
+                            ) {
+                                OutlinedButton(onClick = {
+                                    dismissButtonAction?.invoke()
+                                }, content = {
+                                    Text(text = stringResource(textModule.string.dismiss_button))
+                                })
+                                Button(onClick = {
+                                    confirmButtonAction?.invoke()
+                                }, content = {
+                                    Text(
+                                        text = stringResource(textModule.string.confirm_button)
+                                    )
+                                })
+                            }
                         }
                     }
                 }

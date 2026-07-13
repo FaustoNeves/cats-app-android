@@ -3,7 +3,6 @@ package com.fausto.authentication.ui.account.screen
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -71,7 +70,7 @@ internal fun AccountScreen(
                     updateNameInput = updateNameInput,
                     onUpdateUserProfile = onUpdateUserProfile,
                     setShowDialogState = { showAlertDialogForNamingSetState.value = false },
-                    errorMessage = uiState.formState.getErrorMessage(field = NAME_FIELD),
+                    supportingText = uiState.formState.getErrorMessage(field = NAME_FIELD),
                 )
             }
             if (showDialogForDeleteAccountState.value) {
@@ -118,7 +117,7 @@ private fun SuccessState(
 
 @Composable
 private fun LoadingState() {
-    IndeterminateCircularIndicator(modifier = Modifier.fillMaxSize())
+    IndeterminateCircularIndicator()
 }
 
 @Composable
@@ -160,7 +159,9 @@ private fun ShowAlertDialogForNamingSet(
     updateNameInput: (String) -> Unit,
     onUpdateUserProfile: () -> Unit,
     setShowDialogState: () -> Unit,
-    errorMessage: String?,
+    supportingText: String?,
+    errorMessage: String? = null,
+    isContentDisabled: Boolean = false,
 ) {
     TextFieldDialog(
         onDismissRequest = setShowDialogState,
@@ -169,7 +170,7 @@ private fun ShowAlertDialogForNamingSet(
         message = stringResource(R.string.account_insert_name),
         confirmButtonAction = onUpdateUserProfile,
         dismissButtonAction = setShowDialogState,
-        supportingText = errorMessage,
+        supportingText = supportingText,
     )
 }
 

@@ -154,7 +154,7 @@ private fun SetForms(
 
 @Composable
 private fun LoadingState() {
-    IndeterminateCircularIndicator(modifier = Modifier.fillMaxSize())
+    IndeterminateCircularIndicator()
 }
 
 @Composable

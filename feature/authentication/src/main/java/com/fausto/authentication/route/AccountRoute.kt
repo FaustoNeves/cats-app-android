@@ -42,7 +42,11 @@ fun AccountRoute(
         onDeleteAccount = { accountViewModel.deleteAccount() },
         onBackButtonAction = { onBackButtonAction() },
         updateNameInput = { accountViewModel.updateNameInput(it) },
-        updateConfirmPasswordInput = { accountViewModel.updateConfirmPasswordInput(it) },
+        clearNameInput = { accountViewModel.clearNameInput() },
+        updateConfirmPasswordInput = { accountViewModel.updatePasswordInput(it) },
+        clearPasswordInput = { accountViewModel.clearPasswordInput() },
+        setShowAlertDialogForNamingSetState = { accountViewModel.setShowAlertDialogForNamingSetState() },
+        setShowDialogForDeleteAccountState = { accountViewModel.setShowDialogForDeleteAccountState() },
         togglePasswordVisibility = { accountViewModel.togglePasswordVisibility() },
         onUpdateUserProfile = { accountViewModel.updateUserProfile() },
     )

@@ -39,13 +39,29 @@ class AccountViewModel @Inject constructor(
         _accountUIState.update { it.copy(inputUserName = input) }
     }
 
-    fun updateConfirmPasswordInput(input: String) {
+    fun updatePasswordInput(input: String) {
         clearFormError(CURRENT_PASSWORD_FIELD)
-        _accountUIState.update { it.copy(inputConfirmPassword = input) }
+        _accountUIState.update { it.copy(inputPassword = input) }
+    }
+
+    fun setShowAlertDialogForNamingSetState() {
+        _accountUIState.update { it.copy(alertDialogForNamingSetState = !it.alertDialogForNamingSetState) }
+    }
+
+    fun setShowDialogForDeleteAccountState() {
+        _accountUIState.update { it.copy(dialogForDeleteAccountState = !it.dialogForDeleteAccountState) }
     }
 
     fun togglePasswordVisibility() {
         _accountUIState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+    }
+
+    fun clearNameInput() {
+        _accountUIState.update { it.copy(inputUserName = it.userName ?: "") }
+    }
+
+    fun clearPasswordInput() {
+        _accountUIState.update { it.copy(inputPassword = "") }
     }
 
     private fun clearFormError(field: String) {
@@ -62,27 +78,6 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun updateUserProfile() {
-        viewModelScope.launch {
-            _accountUIState.update { it.copy(isLoading = true) }
-            when (val response =
-                updateUserProfileUseCase.updateUserProfileUseCase(_accountUIState.value.inputUserName)) {
-                is ResultWrapper.Success -> {
-                    loadUserProfile()
-                }
-
-                is ResultWrapper.Error -> {
-                    _accountUIState.update {
-                        it.copy(
-                            isLoading = false, formState = FormState(
-                                formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
-                        )
-                    }
-                }
-            }
-        }
-    }
-
     fun loadUserProfile() {
         viewModelScope.launch {
             _accountUIState.update { it.copy(isLoading = true) }
@@ -94,7 +89,8 @@ class AccountViewModel @Inject constructor(
                             errorMessage = null,
                             isSuccess = true,
                             userEmail = response.data.email,
-                            userName = response.data.name
+                            userName = response.data.name,
+                            inputUserName = response.data.name ?: ""
                         )
                     }
                 }
@@ -114,11 +110,46 @@ class AccountViewModel @Inject constructor(
         }
     }
 
+    fun updateUserProfile() {
+        viewModelScope.launch {
+            _accountUIState.update {
+                it.copy(
+                    isDialogDisabled = true, formState = FormState(), errorMessageInDialog = null
+                )
+            }
+            when (val response =
+                updateUserProfileUseCase.updateUserProfileUseCase(_accountUIState.value.inputUserName)) {
+                is ResultWrapper.Success -> {
+                    _accountUIState.update {
+                        it.copy(
+                            isDialogDisabled = false, alertDialogForNamingSetState = false
+                        )
+                    }
+                    loadUserProfile()
+                }
+
+                is ResultWrapper.Error -> {
+                    if (response.formFieldErrorMessage.isNotEmpty()) _accountUIState.update {
+                        it.copy(
+                            isDialogDisabled = false, formState = FormState(
+                                formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
+                        )
+                    }
+                    else _accountUIState.update { it.copy(errorMessageInDialog = response.message) }
+                }
+            }
+        }
+    }
+
     fun deleteAccount() {
         viewModelScope.launch {
-            _accountUIState.update { it.copy(isDialogDisabled = true) }
+            _accountUIState.update {
+                it.copy(
+                    isDialogDisabled = true, formState = FormState(), errorMessageInDialog = null
+                )
+            }
             when (val response =
-                deleteUserProfileUseCase.deleteUserProfile(currentPassword = _accountUIState.value.inputConfirmPassword)) {
+                deleteUserProfileUseCase.deleteUserProfile(currentPassword = _accountUIState.value.inputPassword)) {
                 is ResultWrapper.Success -> {
                     tokenRepository.clearToken()
                     _accountUIState.value.accountUIChannel.send(AccountUIChannel.NavigateToLoginScreen)

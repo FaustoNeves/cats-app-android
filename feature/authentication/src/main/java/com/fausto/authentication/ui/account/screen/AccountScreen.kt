@@ -11,9 +11,6 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -38,7 +35,11 @@ internal fun AccountScreen(
     onDeleteAccount: () -> Unit,
     onBackButtonAction: () -> Unit,
     updateNameInput: (String) -> Unit,
+    clearNameInput: () -> Unit,
     updateConfirmPasswordInput: (String) -> Unit,
+    clearPasswordInput: () -> Unit,
+    setShowAlertDialogForNamingSetState: () -> Unit,
+    setShowDialogForDeleteAccountState: () -> Unit,
     togglePasswordVisibility: () -> Unit,
     onUpdateUserProfile: () -> Unit,
 ) {
@@ -47,12 +48,10 @@ internal fun AccountScreen(
     ) {
         Column(modifier = modifier.padding(8.dp)) {
             IconBackButton(backButtonAction = onBackButtonAction)
-            val showAlertDialogForNamingSetState = rememberSaveable { mutableStateOf(false) }
-            val showDialogForDeleteAccountState = rememberSaveable { mutableStateOf(false) }
             if (uiState.isSuccess == true) uiState.userEmail?.let {
                 SuccessState(
-                    showAlertDialogForNamingSetState = showAlertDialogForNamingSetState,
-                    showDialogForDeleteAccountState = showDialogForDeleteAccountState,
+                    setShowAlertDialogForNamingSetState = setShowAlertDialogForNamingSetState,
+                    setShowDialogForDeleteAccountState = setShowDialogForDeleteAccountState,
                     onLogout = onLogout,
                     onEditAccount = onEditAccount,
                     userEmail = it,
@@ -64,23 +63,31 @@ internal fun AccountScreen(
                     ErrorState(errorMessage)
                 }
             }
-            if (showAlertDialogForNamingSetState.value) {
+            if (uiState.alertDialogForNamingSetState) {
                 ShowAlertDialogForNamingSet(
                     inputUserName = uiState.inputUserName,
                     updateNameInput = updateNameInput,
                     onUpdateUserProfile = onUpdateUserProfile,
-                    setShowDialogState = { showAlertDialogForNamingSetState.value = false },
+                    setShowDialogState = {
+                        setShowAlertDialogForNamingSetState()
+                        clearNameInput()
+                    },
                     supportingText = uiState.formState.getErrorMessage(field = NAME_FIELD),
+                    errorMessage = uiState.errorMessageInDialog,
+                    isContentDisabled = uiState.isDialogDisabled,
                 )
             }
-            if (showDialogForDeleteAccountState.value) {
+            if (uiState.dialogForDeleteAccountState) {
                 ShowDialogForDeleteAccount(
-                    inputConfirmPassword = uiState.inputConfirmPassword,
+                    inputConfirmPassword = uiState.inputPassword,
                     updateConfirmPasswordInput = updateConfirmPasswordInput,
                     isPasswordVisible = uiState.isPasswordVisible,
                     togglePasswordVisibility = togglePasswordVisibility,
                     onDeleteAccount = onDeleteAccount,
-                    setShowDialogState = { showDialogForDeleteAccountState.value = false },
+                    setShowDialogState = {
+                        setShowDialogForDeleteAccountState()
+                        clearPasswordInput()
+                    },
                     supportingText = uiState.formState.getErrorMessage(field = CURRENT_PASSWORD_FIELD),
                     errorMessage = uiState.errorMessageInDialog,
                     isContentDisabled = uiState.isDialogDisabled
@@ -93,8 +100,8 @@ internal fun AccountScreen(
 
 @Composable
 private fun SuccessState(
-    showAlertDialogForNamingSetState: MutableState<Boolean>,
-    showDialogForDeleteAccountState: MutableState<Boolean>,
+    setShowAlertDialogForNamingSetState: () -> Unit,
+    setShowDialogForDeleteAccountState: () -> Unit,
     onLogout: () -> Unit,
     onEditAccount: (String) -> Unit,
     userEmail: String,
@@ -105,14 +112,14 @@ private fun SuccessState(
         ProfileAvatar(
             name = userName,
             imageUrl = null,
-            onEditClick = { showAlertDialogForNamingSetState.value = true })
+            onEditClick = { setShowAlertDialogForNamingSetState() })
     } else {
         Text(modifier = Modifier.clickable {
-            showAlertDialogForNamingSetState.value = true
+            setShowAlertDialogForNamingSetState()
         }, text = stringResource(R.string.account_provide_name))
     }
     Spacer(modifier = Modifier.height(24.dp))
-    SectionItems(userEmail, onLogout, onEditAccount, showDialogForDeleteAccountState)
+    SectionItems(userEmail, onLogout, onEditAccount, setShowDialogForDeleteAccountState)
 }
 
 @Composable
@@ -130,7 +137,7 @@ private fun SectionItems(
     userEmail: String,
     onLogout: () -> Unit,
     onEditAccount: (String) -> Unit,
-    showDialogForDeleteAccount: MutableState<Boolean>,
+    setShowDialogForDeleteAccountState: () -> Unit,
 ) {
     SectionItem(
         icon = Icons.Outlined.Edit,
@@ -150,7 +157,7 @@ private fun SectionItems(
         contentDescription = stringResource(R.string.account_logout_icon_content_description),
         contentColor = Color.Red,
         description = stringResource(R.string.account_delete),
-        onAction = { showDialogForDeleteAccount.value = true })
+        onAction = { setShowDialogForDeleteAccountState() })
 }
 
 @Composable
@@ -171,6 +178,8 @@ private fun ShowAlertDialogForNamingSet(
         confirmButtonAction = onUpdateUserProfile,
         dismissButtonAction = setShowDialogState,
         supportingText = supportingText,
+        errorMessage = errorMessage,
+        isContentDisabled = isContentDisabled
     )
 }
 

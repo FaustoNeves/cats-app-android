@@ -5,11 +5,13 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.DeleteUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
+import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
 import com.fausto.common.constants.TOKEN_EXPIRED
+import com.fausto.common.constants.USER_NOT_FOUND
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.persistence.repository.TokenRepository
@@ -98,20 +100,23 @@ class AccountViewModel @Inject constructor(
                 }
 
                 is ResultWrapper.Error -> {
-                    _accountUIState.update { it.copy(isLoading = false) }
-                    if (response.code == TOKEN_EXPIRED) _accountUIState.update {
+                    _accountUIState.update {
                         it.copy(
-                            isSessionExpired = true,
-                            errorMessage = response.message
-                        )
-                    }
-                    else _accountUIState.update {
-                        it.copy(
+                            isLoading = false,
                             errorMessage = response.message,
                             isProfileAvailable = false,
                             userEmail = null,
                             userName = null
                         )
+                    }
+                    when (response.code) {
+                        TOKEN_EXPIRED -> {
+                            _accountUIState.update { it.copy(errorType = AccountErrorType.TOKEN_EXPIRED) }
+                        }
+
+                        USER_NOT_FOUND -> {
+                            _accountUIState.update { it.copy(errorType = AccountErrorType.USER_NOT_FOUND) }
+                        }
                     }
                 }
             }

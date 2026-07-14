@@ -20,11 +20,6 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * After logged in, deal with the scenario where token is expired and user enters account screen
-     *
-     * Login bug: error message is "Attempt expired. Request a new verification email"
-     * Error message is misleading, it just needs the user to login again
-     *
      * Edit account screen
      *
      * Allow images to be favorited

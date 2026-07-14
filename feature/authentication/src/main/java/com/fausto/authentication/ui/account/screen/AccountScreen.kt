@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
@@ -87,9 +88,10 @@ internal fun AccountScreen(
                 isContentDisabled = uiState.isDialogDisabled
             )
         }
-        if (uiState.isSessionExpired) ExpiredSessionState(
+        if (uiState.errorMessage.isNotEmpty()) ErrorState(
             navigateToLoginScreen,
-            uiState.errorMessage
+            uiState.errorMessage,
+            uiState.errorType,
         )
         if (uiState.isLoading) LoadingState()
     }
@@ -211,11 +213,31 @@ private fun ShowDialogForDeleteAccount(
 }
 
 @Composable
-private fun ExpiredSessionState(navigateToLoginScreen: () -> Unit, message: String) {
+private fun ErrorState(
+    navigateToLoginScreen: () -> Unit, message: String, errorType: AccountErrorType? = null
+) {
+    var title: String?
+    var confirmButtonText: String?
+    when (errorType) {
+        AccountErrorType.TOKEN_EXPIRED -> {
+            title = stringResource(R.string.account_expired_session_title)
+            confirmButtonText = stringResource(R.string.account_expired_session_confirm_button)
+        }
+
+        AccountErrorType.USER_NOT_FOUND -> {
+            title = stringResource(R.string.account_user_not_found_title)
+            confirmButtonText = stringResource(R.string.account_user_not_found_confirm_button)
+        }
+
+        null -> {
+            title = stringResource(R.string.account_user_error_title)
+            confirmButtonText = stringResource(R.string.account_user_error_confirm_button)
+        }
+    }
     RegularDialog(
         confirmButtonAction = navigateToLoginScreen,
-        title = stringResource(R.string.account_expired_session_title),
+        title = title,
         message = message,
-        confirmButtonText = stringResource(R.string.account_expired_session_confirm_button),
+        confirmButtonText = confirmButtonText,
     )
 }

@@ -6,6 +6,7 @@ import kotlinx.coroutines.channels.Channel
 data class AccountUIState(
     val isLoading: Boolean = false,
     var errorMessage: String = "",
+    val errorType: AccountErrorType? = null,
     var errorMessageInDialog: String? = null,
     var isDialogDisabled: Boolean = false,
     val isProfileAvailable: Boolean? = null,
@@ -23,6 +24,10 @@ data class AccountUIState(
     val isSessionExpired: Boolean = false,
     val accountUIChannel: Channel<AccountUIChannel> = Channel()
 )
+
+enum class AccountErrorType {
+    TOKEN_EXPIRED, USER_NOT_FOUND
+}
 
 sealed interface AccountUIChannel {
     object NavigateToLoginScreen : AccountUIChannel

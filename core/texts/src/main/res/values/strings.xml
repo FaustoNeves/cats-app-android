@@ -45,6 +45,10 @@
     <string name="account_deleted_countdown">Taking you back in %s</string>
     <string name="account_expired_session_title">Time out</string>
     <string name="account_expired_session_confirm_button">Log in</string>
+    <string name="account_user_not_found_title">User not found</string>
+    <string name="account_user_not_found_confirm_button">Retry</string>
+    <string name="account_user_error_title">Something went wrong</string>
+    <string name="account_user_error_confirm_button">Retry</string>
 
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>

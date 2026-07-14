@@ -21,6 +21,7 @@ import com.fausto.common.constants.NAME_FIELD
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.ProfileAvatar
+import com.fausto.designsystem.components.RegularDialog
 import com.fausto.designsystem.components.SectionItem
 import com.fausto.designsystem.components.TextFieldDialog
 import com.fausto.texts.R
@@ -29,7 +30,7 @@ import com.fausto.texts.R
 internal fun AccountScreen(
     modifier: Modifier = Modifier,
     uiState: AccountUIState,
-    onLogout: () -> Unit,
+    navigateToLoginScreen: () -> Unit,
     onEditAccount: (String) -> Unit,
     onDeleteAccount: () -> Unit,
     onBackButtonAction: () -> Unit,
@@ -49,16 +50,11 @@ internal fun AccountScreen(
             ProfileAvailableState(
                 setShowAlertDialogForNamingSetState = setShowAlertDialogForNamingSetState,
                 setShowDialogForDeleteAccountState = setShowDialogForDeleteAccountState,
-                onLogout = onLogout,
+                onLogout = navigateToLoginScreen,
                 onEditAccount = onEditAccount,
                 userEmail = it,
                 userName = uiState.userName,
             )
-        }
-        if (uiState.errorMessage != null) {
-            uiState.errorMessage?.let { errorMessage ->
-                ErrorState(errorMessage)
-            }
         }
         if (uiState.isAccountDeleted == true) AccountDeleteSuccessState(uiState.accountDeletedCountdown)
         if (uiState.alertDialogForNamingSetState) {
@@ -91,6 +87,10 @@ internal fun AccountScreen(
                 isContentDisabled = uiState.isDialogDisabled
             )
         }
+        if (uiState.isSessionExpired) ExpiredSessionState(
+            navigateToLoginScreen,
+            uiState.errorMessage
+        )
         if (uiState.isLoading) LoadingState()
     }
 }
@@ -98,11 +98,6 @@ internal fun AccountScreen(
 @Composable
 private fun LoadingState() {
     IndeterminateCircularIndicator()
-}
-
-@Composable
-private fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
 }
 
 @Composable
@@ -212,5 +207,15 @@ private fun ShowDialogForDeleteAccount(
         togglePasswordVisibility = togglePasswordVisibility,
         errorMessage = errorMessage,
         isContentDisabled = isContentDisabled
+    )
+}
+
+@Composable
+private fun ExpiredSessionState(navigateToLoginScreen: () -> Unit, message: String) {
+    RegularDialog(
+        confirmButtonAction = navigateToLoginScreen,
+        title = stringResource(R.string.account_expired_session_title),
+        message = message,
+        confirmButtonText = stringResource(R.string.account_expired_session_confirm_button),
     )
 }

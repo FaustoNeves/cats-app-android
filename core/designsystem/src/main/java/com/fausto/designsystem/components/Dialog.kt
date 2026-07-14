@@ -13,20 +13,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.fausto.designsystem.R
 import com.fausto.designsystem.theme.CatsAppTheme
 import com.fausto.texts.R as textModule
 
@@ -42,33 +38,31 @@ import com.fausto.texts.R as textModule
  * @param title title which should specify the purpose of the dialog. The title is not mandatory,
  *   because there may be sufficient information inside the error message.
  * @param message text which presents the details regarding the dialog's purpose.
- * @param buttonText confirm button's text.
+ * @param confirmButtonText confirm button's text.
  */
 
 @Composable
-fun ErrorDialog(
+fun RegularDialog(
     modifier: Modifier = Modifier,
     onDismissRequest: (() -> Unit)? = null,
     confirmButtonAction: (() -> Unit)? = null,
     dismissButtonAction: (() -> Unit)? = null,
-    contentDescriptionIcon: String? = null,
-    title: String? = null,
+    icon: @Composable (() -> Unit)? = null,
+    title: String,
     message: String,
-    buttonText: String? = null,
+    confirmButtonText: String,
+    dismissButtonText: String? = null,
+    dialogProperties: DialogProperties? = null,
 ) {
     AlertDialog(
-        modifier = modifier.padding(top = 12.dp, bottom = 12.dp), text = {
-            Text(
-                text = message
-            )
-        }, onDismissRequest = {
+        modifier = modifier.padding(top = 12.dp, bottom = 12.dp), onDismissRequest = {
             onDismissRequest?.invoke()
         }, confirmButton = {
             Button(onClick = {
                 confirmButtonAction?.invoke()
             }, content = {
                 Text(
-                    text = buttonText ?: stringResource(textModule.string.try_again_button)
+                    text = confirmButtonText
                 )
             })
         }, dismissButton = {
@@ -76,33 +70,35 @@ fun ErrorDialog(
                 OutlinedButton(onClick = {
                     dismissAction.invoke()
                 }, content = {
-                    Text(text = stringResource(textModule.string.dismiss_button))
+                    Text(
+                        text = dismissButtonText ?: stringResource(textModule.string.dismiss_button)
+                    )
                 })
             }
-        }, icon = {
-            Icon(
-                painter = painterResource(R.drawable.baseline_error_24),
-                contentDescription = contentDescriptionIcon,
-                tint = MaterialTheme.colorScheme.error
+        }, icon = icon, title = {
+            Text(text = title)
+        }, text = {
+            Text(
+                text = message
             )
-        }, title = {
-            Text(text = title ?: stringResource(textModule.string.error_dialog_title))
-        }, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+        }, properties = dialogProperties ?: DialogProperties(
+            dismissOnBackPress = false, dismissOnClickOutside = false
+        )
     )
 }
 
 @Preview(name = "light mode")
 @Preview(name = "dark mode", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
-fun ErrorScreenPreview() {
+fun RegularScreenPreview() {
     CatsAppTheme {
-        ErrorDialog(
+        RegularDialog(
             onDismissRequest = {},
             confirmButtonAction = {},
             dismissButtonAction = {},
             title = "Error title",
             message = "Failed to retrieve cats",
-            buttonText = "Try again"
+            confirmButtonText = "Try again",
         )
     }
 }
@@ -130,12 +126,10 @@ fun TextFieldDialog(
                 isContentDisabled = isContentDisabled
             ) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     Card(
-                        modifier = Modifier
-                            .align(Alignment.Center)
+                        modifier = Modifier.align(Alignment.Center)
                     ) {
                         Column(
                             modifier = Modifier

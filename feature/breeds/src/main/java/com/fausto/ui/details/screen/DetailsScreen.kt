@@ -11,19 +11,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.data.mapper.toUIModel
 import com.fausto.designsystem.components.DetailsBreedCard
 import com.fausto.designsystem.components.DetailsScreenTab
-import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.GalleryHorizontalPager
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.designsystem.components.RegularDialog
 import com.fausto.domain.model.BreedImageModel
 import com.fausto.domain.model.BreedModel
 import com.fausto.texts.R
@@ -67,11 +69,20 @@ private fun ErrorState(
     backButtonAction: () -> Unit,
     retryAction: () -> Unit,
 ) {
-    ErrorDialog(
+    RegularDialog(
         modifier = modifier,
         confirmButtonAction = retryAction,
         dismissButtonAction = backButtonAction,
+        icon = {
+            Icon(
+                painter = painterResource(com.fausto.designsystem.R.drawable.baseline_error_24),
+                contentDescription = stringResource(R.string.error_content_description),
+                tint = MaterialTheme.colorScheme.error
+            )
+        },
+        title = stringResource(R.string.error_dialog_title),
         message = errorMessage,
+        confirmButtonText = stringResource(R.string.try_again_button),
     )
 }
 

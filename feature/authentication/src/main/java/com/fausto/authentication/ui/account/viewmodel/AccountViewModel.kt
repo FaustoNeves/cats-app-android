@@ -9,6 +9,7 @@ import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
+import com.fausto.common.constants.TOKEN_EXPIRED
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.persistence.repository.TokenRepository
@@ -87,7 +88,7 @@ class AccountViewModel @Inject constructor(
                     _accountUIState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = null,
+                            errorMessage = "",
                             isProfileAvailable = true,
                             userEmail = response.data.email,
                             userName = response.data.name,
@@ -97,9 +98,15 @@ class AccountViewModel @Inject constructor(
                 }
 
                 is ResultWrapper.Error -> {
-                    _accountUIState.update {
+                    _accountUIState.update { it.copy(isLoading = false) }
+                    if (response.code == TOKEN_EXPIRED) _accountUIState.update {
                         it.copy(
-                            isLoading = false,
+                            isSessionExpired = true,
+                            errorMessage = response.message
+                        )
+                    }
+                    else _accountUIState.update {
+                        it.copy(
                             errorMessage = response.message,
                             isProfileAvailable = false,
                             userEmail = null,
@@ -190,7 +197,7 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun logout() {
+    fun navigateToLoginScreen() {
         viewModelScope.launch {
             tokenRepository.clearToken()
             _accountUIState.value.accountUIChannel.send(AccountUIChannel.NavigateToLoginScreen)

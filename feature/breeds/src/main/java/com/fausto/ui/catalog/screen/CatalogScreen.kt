@@ -7,15 +7,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.data.mapper.toUIModel
 import com.fausto.designsystem.components.BreedCard
-import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.designsystem.components.RegularDialog
 import com.fausto.designsystem.components.RegularOutlinedTextField
 import com.fausto.domain.model.SectionModel
 import com.fausto.texts.R
@@ -70,10 +72,19 @@ private fun ErrorState(
     errorMessage: String,
     retryAction: () -> Unit,
 ) {
-    ErrorDialog(
+    RegularDialog(
         modifier = modifier,
         confirmButtonAction = retryAction,
+        icon = {
+            Icon(
+                painter = painterResource(com.fausto.designsystem.R.drawable.baseline_error_24),
+                contentDescription = stringResource(R.string.error_content_description),
+                tint = MaterialTheme.colorScheme.error
+            )
+        },
+        title = stringResource(R.string.error_dialog_title),
         message = errorMessage,
+        confirmButtonText = stringResource(R.string.try_again_button),
     )
 }
 

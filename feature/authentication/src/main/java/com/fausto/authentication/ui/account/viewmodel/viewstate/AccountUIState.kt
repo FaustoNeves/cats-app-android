@@ -5,7 +5,7 @@ import kotlinx.coroutines.channels.Channel
 
 data class AccountUIState(
     val isLoading: Boolean = false,
-    var errorMessage: String? = null,
+    var errorMessage: String = "",
     var errorMessageInDialog: String? = null,
     var isDialogDisabled: Boolean = false,
     val isProfileAvailable: Boolean? = null,
@@ -20,6 +20,7 @@ data class AccountUIState(
     val alertDialogForDeleteAccountState: Boolean = false,
     val isPasswordVisible: Boolean = false,
     val formState: FormState = FormState(),
+    val isSessionExpired: Boolean = false,
     val accountUIChannel: Channel<AccountUIChannel> = Channel()
 )
 

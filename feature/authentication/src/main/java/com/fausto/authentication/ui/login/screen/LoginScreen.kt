@@ -3,7 +3,6 @@ package com.fausto.authentication.ui.login.screen
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -94,7 +93,7 @@ private fun SetForms(
         onPasswordVisibilityChange = {
             togglePasswordVisibility()
         },
-        errorMessage = formState.getErrorMessage(PASSWORD_FIELD),
+        supportingText = formState.getErrorMessage(PASSWORD_FIELD),
     )
     Spacer(modifier = Modifier.height(16.dp))
     Button(onClick = { onLogin() }, content = {

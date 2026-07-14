@@ -2,7 +2,6 @@ package com.fausto.authentication.ui.register.screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -129,7 +128,7 @@ private fun SetForms(
             onPasswordVisibilityChange = {
                 togglePasswordVisibility()
             },
-            errorMessage = formState.getErrorMessage(PASSWORD_FIELD)
+            supportingText = formState.getErrorMessage(PASSWORD_FIELD)
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(confirm_password_text_field_label))
@@ -141,7 +140,7 @@ private fun SetForms(
             onPasswordVisibilityChange = {
                 toggleConfirmPasswordVisibility()
             },
-            errorMessage = formState.getErrorMessage(CONFIRM_PASSWORD_FIELD)
+            supportingText = formState.getErrorMessage(CONFIRM_PASSWORD_FIELD)
         )
         Spacer(modifier = Modifier.height(18.dp))
         Button(onClick = {

@@ -15,8 +15,8 @@ import com.fausto.authentication.domain.model.UserProfileModel
 import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import com.fausto.network.cats.apihelper.isRequestSuccessful
-import com.fausto.network.cats.apihelper.validateRequestAndFetchBody
 import com.fausto.network.cats.apihelper.safeApiCall
+import com.fausto.network.cats.apihelper.validateRequestAndFetchBody
 import javax.inject.Inject
 
 class AuthenticationRepositoryImpl @Inject constructor(private val authenticationService: AuthenticationService) :
@@ -43,15 +43,15 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
 
     override suspend fun resendVerification(email: String): ResultWrapper<MessageModel> {
         return safeApiCall(apiCall = {
-            authenticationService.resendVerification(UserRequestDTO(email = email)).validateRequestAndFetchBody()
-                .toModel()
+            authenticationService.resendVerification(UserRequestDTO(email = email))
+                .validateRequestAndFetchBody().toModel()
         })
     }
 
     override suspend fun forgotPassword(email: String): ResultWrapper<MessageModel> {
         return safeApiCall(apiCall = {
-            authenticationService.forgotPassword(UserRequestDTO(email = email)).validateRequestAndFetchBody()
-                .toModel()
+            authenticationService.forgotPassword(UserRequestDTO(email = email))
+                .validateRequestAndFetchBody().toModel()
         })
     }
 
@@ -69,13 +69,13 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
     }
 
     override suspend fun updateCredentials(
-        currentPassword: String, newEmail: String?, newPassword: String?
+        newEmail: String?, currentPassword: String, newPassword: String?
     ): ResultWrapper<UpdateCredentialsModel> {
         return safeApiCall(apiCall = {
             authenticationService.updateCredentials(
                 UpdateCredentialsRequestDTO(
-                    currentPassword = currentPassword,
                     newEmail = newPassword,
+                    currentPassword = currentPassword,
                     newPassword = newPassword,
                 )
             ).validateRequestAndFetchBody().toModel()

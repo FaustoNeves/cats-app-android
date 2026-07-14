@@ -4,5 +4,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class UpdateCredentialsRequestDTO(
-    val currentPassword: String, val newEmail: String?, val newPassword: String?
+    val newEmail: String?, val currentPassword: String, val newPassword: String?
 )

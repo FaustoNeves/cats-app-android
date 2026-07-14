@@ -150,7 +150,7 @@ fun TextFieldDialog(
                                 onValueChange = updateUserInput,
                                 passwordVisible = isPasswordVisible,
                                 onPasswordVisibilityChange = { togglePasswordVisibility?.invoke() },
-                                errorMessage = supportingText,
+                                supportingText = supportingText,
                             )
                             else RegularOutlinedTextField(
                                 userInput = userInput,

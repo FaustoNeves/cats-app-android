@@ -119,8 +119,8 @@ fun MainNavHost(
                 val viewModel = hiltViewModel<EditAccountViewModel, EditAccountViewModel.Factory>(
                     creationCallback = { factory -> factory.create(editAccountKey) })
                 EditAccountRoute(
-                    editAccountViewModel = viewModel
-                )
+                    editAccountViewModel = viewModel,
+                    onBackButtonAction = { navBackStack.removeLastOrNull() })
             }
         },
     )

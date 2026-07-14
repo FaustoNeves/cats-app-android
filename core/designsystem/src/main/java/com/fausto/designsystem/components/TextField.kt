@@ -67,7 +67,7 @@ fun PasswordOutlinedTextField(
     onValueChange: (String) -> Unit,
     enabled: Boolean = true,
     label: @Composable (() -> Unit)? = null,
-    errorMessage: String? = null,
+    supportingText: String? = null,
     passwordVisible: Boolean,
     onPasswordVisibilityChange: () -> Unit,
 ) {
@@ -83,7 +83,7 @@ fun PasswordOutlinedTextField(
         } else {
             PasswordVisualTransformation()
         },
-        isError = errorMessage != null,
+        isError = supportingText != null,
         trailingIcon = {
             IconButton(onClick = onPasswordVisibilityChange) {
                 Icon(
@@ -95,7 +95,7 @@ fun PasswordOutlinedTextField(
             }
         },
         supportingText = {
-            errorMessage?.let { Text(text = it) }
+            supportingText?.let { Text(text = it) }
         },
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password, imeAction = ImeAction.Done

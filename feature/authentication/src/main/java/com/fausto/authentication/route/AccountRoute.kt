@@ -1,7 +1,5 @@
 package com.fausto.authentication.route
 
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +19,6 @@ fun AccountRoute(
     onLogin: () -> Unit,
     onEditAccount: (String) -> Unit,
     onBackButtonAction: () -> Unit,
-    snackbarHostState: SnackbarHostState
 ) {
     val accountUIState by accountViewModel.accountUIState.collectAsStateWithLifecycle()
 
@@ -31,11 +28,6 @@ fun AccountRoute(
         accountUIState.accountUIChannel.receiveAsFlow().collectLatest { event ->
             when (event) {
                 AccountUIChannel.NavigateToLoginScreen -> {
-                    snackbarHostState.showSnackbar(
-                        message = "Account successfully deleted",
-                        withDismissAction = true,
-                        duration = SnackbarDuration.Short
-                    )
                     onLogin()
                 }
             }

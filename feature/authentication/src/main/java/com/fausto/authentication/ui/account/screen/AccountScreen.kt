@@ -20,7 +20,6 @@ import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
-import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.ProfileAvatar
 import com.fausto.designsystem.components.SectionItem
 import com.fausto.designsystem.components.TextFieldDialog
@@ -43,63 +42,78 @@ internal fun AccountScreen(
     togglePasswordVisibility: () -> Unit,
     onUpdateUserProfile: () -> Unit,
 ) {
-    LoadingOverlay(
-        isContentDisabled = uiState.isLoading
-    ) {
-        Column(modifier = modifier.padding(8.dp)) {
-            IconBackButton(backButtonAction = onBackButtonAction)
-            if (uiState.isSuccess == true) uiState.userEmail?.let {
-                SuccessState(
-                    setShowAlertDialogForNamingSetState = setShowAlertDialogForNamingSetState,
-                    setShowDialogForDeleteAccountState = setShowDialogForDeleteAccountState,
-                    onLogout = onLogout,
-                    onEditAccount = onEditAccount,
-                    userEmail = it,
-                    userName = uiState.userName,
-                )
-            }
-            if (uiState.errorMessage != null) {
-                uiState.errorMessage?.let { errorMessage ->
-                    ErrorState(errorMessage)
-                }
-            }
-            if (uiState.alertDialogForNamingSetState) {
-                ShowAlertDialogForNamingSet(
-                    inputUserName = uiState.inputUserName,
-                    updateNameInput = updateNameInput,
-                    onUpdateUserProfile = onUpdateUserProfile,
-                    setShowDialogState = {
-                        setShowAlertDialogForNamingSetState()
-                        clearNameInput()
-                    },
-                    supportingText = uiState.formState.getErrorMessage(field = NAME_FIELD),
-                    errorMessage = uiState.errorMessageInDialog,
-                    isContentDisabled = uiState.isDialogDisabled,
-                )
-            }
-            if (uiState.dialogForDeleteAccountState) {
-                ShowDialogForDeleteAccount(
-                    inputConfirmPassword = uiState.inputPassword,
-                    updateConfirmPasswordInput = updateConfirmPasswordInput,
-                    isPasswordVisible = uiState.isPasswordVisible,
-                    togglePasswordVisibility = togglePasswordVisibility,
-                    onDeleteAccount = onDeleteAccount,
-                    setShowDialogState = {
-                        setShowDialogForDeleteAccountState()
-                        clearPasswordInput()
-                    },
-                    supportingText = uiState.formState.getErrorMessage(field = CURRENT_PASSWORD_FIELD),
-                    errorMessage = uiState.errorMessageInDialog,
-                    isContentDisabled = uiState.isDialogDisabled
-                )
-            }
-            if (uiState.isLoading) LoadingState()
+    Column(modifier = modifier.padding(8.dp)) {
+        Spacer(modifier = Modifier.height(24.dp))
+        IconBackButton(backButtonAction = onBackButtonAction)
+        if (uiState.isProfileAvailable == true) uiState.userEmail?.let {
+            ProfileAvailableState(
+                setShowAlertDialogForNamingSetState = setShowAlertDialogForNamingSetState,
+                setShowDialogForDeleteAccountState = setShowDialogForDeleteAccountState,
+                onLogout = onLogout,
+                onEditAccount = onEditAccount,
+                userEmail = it,
+                userName = uiState.userName,
+            )
         }
+        if (uiState.errorMessage != null) {
+            uiState.errorMessage?.let { errorMessage ->
+                ErrorState(errorMessage)
+            }
+        }
+        if (uiState.isAccountDeleted == true) AccountDeleteSuccessState(uiState.accountDeletedCountdown)
+        if (uiState.alertDialogForNamingSetState) {
+            ShowAlertDialogForNamingSet(
+                inputUserName = uiState.inputUserName,
+                updateNameInput = updateNameInput,
+                onUpdateUserProfile = onUpdateUserProfile,
+                setShowDialogState = {
+                    setShowAlertDialogForNamingSetState()
+                    clearNameInput()
+                },
+                supportingText = uiState.formState.getErrorMessage(field = NAME_FIELD),
+                errorMessage = uiState.errorMessageInDialog,
+                isContentDisabled = uiState.isDialogDisabled,
+            )
+        }
+        if (uiState.alertDialogForDeleteAccountState) {
+            ShowDialogForDeleteAccount(
+                inputConfirmPassword = uiState.inputPassword,
+                updateConfirmPasswordInput = updateConfirmPasswordInput,
+                isPasswordVisible = uiState.isPasswordVisible,
+                togglePasswordVisibility = togglePasswordVisibility,
+                onDeleteAccount = onDeleteAccount,
+                setShowDialogState = {
+                    setShowDialogForDeleteAccountState()
+                    clearPasswordInput()
+                },
+                supportingText = uiState.formState.getErrorMessage(field = CURRENT_PASSWORD_FIELD),
+                errorMessage = uiState.errorMessageInDialog,
+                isContentDisabled = uiState.isDialogDisabled
+            )
+        }
+        if (uiState.isLoading) LoadingState()
     }
 }
 
 @Composable
-private fun SuccessState(
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun AccountDeleteSuccessState(accountDeletedCountdown: Int) {
+    Spacer(modifier = Modifier.height(24.dp))
+    Text(stringResource(R.string.account_deleted))
+    Text(stringResource(R.string.account_deleted_countdown, accountDeletedCountdown.toString()))
+}
+
+@Composable
+private fun ProfileAvailableState(
     setShowAlertDialogForNamingSetState: () -> Unit,
     setShowDialogForDeleteAccountState: () -> Unit,
     onLogout: () -> Unit,
@@ -120,16 +134,6 @@ private fun SuccessState(
     }
     Spacer(modifier = Modifier.height(24.dp))
     SectionItems(userEmail, onLogout, onEditAccount, setShowDialogForDeleteAccountState)
-}
-
-@Composable
-private fun LoadingState() {
-    IndeterminateCircularIndicator()
-}
-
-@Composable
-private fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
 }
 
 @Composable

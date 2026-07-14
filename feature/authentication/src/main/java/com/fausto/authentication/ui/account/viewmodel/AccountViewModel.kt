@@ -13,6 +13,7 @@ import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -49,7 +50,7 @@ class AccountViewModel @Inject constructor(
     }
 
     fun setShowDialogForDeleteAccountState() {
-        _accountUIState.update { it.copy(dialogForDeleteAccountState = !it.dialogForDeleteAccountState) }
+        _accountUIState.update { it.copy(alertDialogForDeleteAccountState = !it.alertDialogForDeleteAccountState) }
     }
 
     fun togglePasswordVisibility() {
@@ -87,7 +88,7 @@ class AccountViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             errorMessage = null,
-                            isSuccess = true,
+                            isProfileAvailable = true,
                             userEmail = response.data.email,
                             userName = response.data.name,
                             inputUserName = response.data.name ?: ""
@@ -100,7 +101,7 @@ class AccountViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             errorMessage = response.message,
-                            isSuccess = false,
+                            isProfileAvailable = false,
                             userEmail = null,
                             userName = null
                         )
@@ -152,6 +153,14 @@ class AccountViewModel @Inject constructor(
                 deleteUserProfileUseCase.deleteUserProfile(currentPassword = _accountUIState.value.inputPassword)) {
                 is ResultWrapper.Success -> {
                     tokenRepository.clearToken()
+                    _accountUIState.update {
+                        it.copy(
+                            isProfileAvailable = false,
+                            isAccountDeleted = true,
+                            alertDialogForDeleteAccountState = false
+                        )
+                    }
+                    startCountdown()
                     _accountUIState.value.accountUIChannel.send(AccountUIChannel.NavigateToLoginScreen)
                 }
 
@@ -166,6 +175,17 @@ class AccountViewModel @Inject constructor(
                     }
                     else _accountUIState.update { it.copy(errorMessageInDialog = response.message) }
                 }
+            }
+        }
+    }
+
+    fun startCountdown() {
+        viewModelScope.launch {
+            var currentCountdown = _accountUIState.value.accountDeletedCountdown
+            while (currentCountdown > _accountUIState.value.accountDeletedCountdownEnd) {
+                _accountUIState.update { it.copy(accountDeletedCountdown = currentCountdown) }
+                delay(1000)
+                currentCountdown--
             }
         }
     }

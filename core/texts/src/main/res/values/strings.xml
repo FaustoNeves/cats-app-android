@@ -41,6 +41,8 @@
     <string name="account_delete">"Delete account"</string>
     <string name="account_insert_name">What is your name?</string>
     <string name="account_confirm_password_to_delete">We need your password in order to proceed</string>
+    <string name="account_deleted">Your account has been deleted</string>
+    <string name="account_deleted_countdown">Taking you back in %s</string>
 
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>

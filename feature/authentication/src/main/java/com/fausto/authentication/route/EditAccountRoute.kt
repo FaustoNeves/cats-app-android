@@ -18,10 +18,14 @@ fun EditAccountRoute(
         modifier = modifier,
         uiState = editAccountUIState,
         onBackButtonAction = onBackButtonAction,
-        updateCredentials = { editAccountViewModel.updateCredentials() },
+        setShowConfirmDialog = { editAccountViewModel.setShowConfirmDialog() },
+        onUpdateCredentials = { editAccountViewModel.updateCredentials() },
         updateCurrentEmailInput = { editAccountViewModel.updateCurrentEmailInput(it) },
         updateCurrentPasswordInput = { editAccountViewModel.updateCurrentPasswordInput(it) },
         changeCurrentPasswordVisibility = { editAccountViewModel.changeCurrentPasswordVisibility() },
         updateNewPasswordInput = { editAccountViewModel.updateNewPasswordInput(it) },
-        changeNewPasswordVisibility = { editAccountViewModel.changeNewPasswordVisibility() })
+        changeNewPasswordVisibility = { editAccountViewModel.changeNewPasswordVisibility() },
+        updateConfirmNewPasswordInput = { editAccountViewModel.updateConfirmNewPasswordInput(it) },
+        changeConfirmNewPasswordVisibility = { editAccountViewModel.changeConfirmNewPasswordVisibility() },
+    )
 }

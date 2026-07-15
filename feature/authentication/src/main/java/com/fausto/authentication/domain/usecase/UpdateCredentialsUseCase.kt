@@ -7,17 +7,26 @@ import javax.inject.Inject
 
 fun interface UpdateCredentialsUseCase {
     suspend fun updateCredentials(
-        newEmail: String?, currentPassword: String, newPassword: String?
+        newEmail: String?,
+        currentPassword: String,
+        newPassword: String?,
+        confirmNewPassword: String?,
     ): ResultWrapper<UpdateCredentialsModel>
 }
 
 class UpdateCredentialsUseCaseImpl @Inject constructor(private val repository: AuthenticationRepository) :
     UpdateCredentialsUseCase {
     override suspend fun updateCredentials(
-        newEmail: String?, currentPassword: String, newPassword: String?
+        newEmail: String?,
+        currentPassword: String,
+        newPassword: String?,
+        confirmNewPassword: String?
     ): ResultWrapper<UpdateCredentialsModel> {
         return repository.updateCredentials(
-            newEmail = newEmail, currentPassword = currentPassword, newPassword = newPassword
+            newEmail = newEmail,
+            currentPassword = currentPassword,
+            newPassword = newPassword,
+            confirmNewPassword = confirmNewPassword,
         )
     }
 }

@@ -106,7 +106,7 @@ fun RegularScreenPreview() {
 @Composable
 fun TextFieldDialog(
     onDismissRequest: () -> Unit,
-    properties: DialogProperties = DialogProperties(),
+    properties: DialogProperties? = null,
     userInput: String,
     updateUserInput: (String) -> Unit,
     message: String,
@@ -121,7 +121,9 @@ fun TextFieldDialog(
 ) {
 
     Dialog(
-        onDismissRequest = onDismissRequest, properties = properties, content = {
+        onDismissRequest = onDismissRequest, properties = properties ?: DialogProperties(
+            dismissOnBackPress = true, dismissOnClickOutside = true
+        ), content = {
             LoadingOverlay(
                 isContentDisabled = isContentDisabled
             ) {

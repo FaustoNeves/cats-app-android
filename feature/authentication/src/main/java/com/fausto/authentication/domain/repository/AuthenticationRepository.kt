@@ -24,7 +24,10 @@ interface AuthenticationRepository {
     ): ResultWrapper<AccessTokenModel>
 
     suspend fun updateCredentials(
-        newEmail: String?, currentPassword: String, newPassword: String?
+        newEmail: String?,
+        currentPassword: String,
+        newPassword: String?,
+        confirmNewPassword: String?
     ): ResultWrapper<UpdateCredentialsModel>
 
     suspend fun userProfile(): ResultWrapper<UserProfileModel>

@@ -10,26 +10,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.editaccount.viewmodel.viewstate.EditAccountUIState
+import com.fausto.common.constants.CONFIRM_NEW_PASSWORD
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NEW_EMAIL_FIELD
-import com.fausto.common.constants.NEW_PASSWORD
+import com.fausto.common.constants.NEW_PASSWORD_FIELD
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularOutlinedTextField
+import com.fausto.designsystem.components.TextFieldDialog
 
 @Composable
 fun EditAccountScreen(
     modifier: Modifier = Modifier,
     uiState: EditAccountUIState,
     onBackButtonAction: () -> Unit,
-    updateCredentials: () -> Unit,
+    setShowConfirmDialog: () -> Unit,
+    onUpdateCredentials: () -> Unit,
     updateCurrentEmailInput: (String) -> Unit,
     updateCurrentPasswordInput: (String) -> Unit,
     changeCurrentPasswordVisibility: () -> Unit,
     updateNewPasswordInput: (String) -> Unit,
     changeNewPasswordVisibility: () -> Unit,
+    updateConfirmNewPasswordInput: (String) -> Unit,
+    changeConfirmNewPasswordVisibility: () -> Unit,
 ) {
     LoadingOverlay(
         isContentDisabled = uiState.isLoading
@@ -40,26 +45,46 @@ fun EditAccountScreen(
             Spacer(modifier.height(24.dp))
             if (uiState.isLoading) LoadingState()
             if (uiState.errorMessage.isNotBlank()) ErrorState(uiState.errorMessage)
-            if (uiState.isSuccess == true) SuccessState()
+            if (uiState.isSuccess == true) SuccessState(uiState.successMessage)
             SetForms(
-                updateCredentials = updateCredentials,
+                setShowConfirmDialog = setShowConfirmDialog,
                 updateCurrentEmailInput = updateCurrentEmailInput,
                 currentEmail = uiState.currentEmail,
                 userEmailInput = uiState.inputNewEmail,
                 emailFormErrorMessage = uiState.formState.getErrorMessage(NEW_EMAIL_FIELD),
-                updateCurrentPasswordInput = updateCurrentPasswordInput,
-                userCurrentPasswordInput = uiState.inputCurrentPassword,
-                currentPasswordFormErrorMessage = uiState.formState.getErrorMessage(
-                    CURRENT_PASSWORD_FIELD
-                ),
-                isCurrentPasswordVisible = uiState.isCurrentPasswordVisible,
-                changeCurrentPasswordVisibility = changeCurrentPasswordVisibility,
                 updateNewPasswordInput = updateNewPasswordInput,
                 userNewPasswordInput = uiState.inputNewPassword,
-                userNewPasswordFormErrorMessage = uiState.formState.getErrorMessage(NEW_PASSWORD),
+                newPasswordFormErrorMessage = uiState.formState.getErrorMessage(
+                    NEW_PASSWORD_FIELD
+                ),
                 isNewPasswordVisible = uiState.isNewPasswordVisible,
                 changeNewPasswordVisibility = changeNewPasswordVisibility,
+                updateConfirmNewPasswordInput = updateConfirmNewPasswordInput,
+                userConfirmNewPasswordInput = uiState.inputConfirmNewPassword,
+                userConfirmNewPasswordFormErrorMessage = uiState.formState.getErrorMessage(
+                    CONFIRM_NEW_PASSWORD
+                ),
+                isConfirmNewPasswordVisible = uiState.isConfirmNewPasswordVisible,
+                changeConfirmNewPasswordVisibility = changeConfirmNewPasswordVisibility,
             )
+            if (uiState.showConfirmDialog) {
+                TextFieldDialog(
+                    onDismissRequest = {
+                        setShowConfirmDialog()
+                    },
+                    userInput = uiState.inputCurrentPassword,
+                    updateUserInput = updateCurrentPasswordInput,
+                    message = "We need your password in order to proceed",
+                    supportingText = uiState.formState.getErrorMessage(CURRENT_PASSWORD_FIELD),
+                    confirmButtonAction = { onUpdateCredentials() },
+                    dismissButtonAction = { setShowConfirmDialog() },
+                    isPasswordTextField = true,
+                    isPasswordVisible = uiState.isCurrentPasswordVisible,
+                    togglePasswordVisibility = changeCurrentPasswordVisibility,
+                    errorMessage = uiState.dialogErrorMessage,
+                    isContentDisabled = uiState.isLoading,
+                )
+            }
         }
     }
 }
@@ -75,51 +100,55 @@ private fun ErrorState(errorMessage: String) {
 }
 
 @Composable
-private fun SuccessState() {
+private fun SuccessState(successMessage: String) {
+    Text("Success")
+    Text(successMessage)
 }
 
 @Composable
 private fun SetForms(
-    updateCredentials: () -> Unit,
+    setShowConfirmDialog: () -> Unit,
     updateCurrentEmailInput: (String) -> Unit,
     currentEmail: String,
     userEmailInput: String,
     emailFormErrorMessage: String?,
-    updateCurrentPasswordInput: (String) -> Unit,
-    userCurrentPasswordInput: String,
-    currentPasswordFormErrorMessage: String?,
-    isCurrentPasswordVisible: Boolean,
-    changeCurrentPasswordVisibility: () -> Unit,
     updateNewPasswordInput: (String) -> Unit,
     userNewPasswordInput: String,
-    userNewPasswordFormErrorMessage: String?,
+    newPasswordFormErrorMessage: String?,
     isNewPasswordVisible: Boolean,
     changeNewPasswordVisibility: () -> Unit,
+    updateConfirmNewPasswordInput: (String) -> Unit,
+    userConfirmNewPasswordInput: String,
+    userConfirmNewPasswordFormErrorMessage: String?,
+    isConfirmNewPasswordVisible: Boolean,
+    changeConfirmNewPasswordVisibility: () -> Unit,
 ) {
+    Text("Your email:")
     Text(currentEmail)
+    Spacer(Modifier.height(12.dp))
     RegularOutlinedTextField(
         onValueChange = { updateCurrentEmailInput(it) },
         userInput = userEmailInput,
         supportingText = emailFormErrorMessage
     )
     Spacer(Modifier.height(24.dp))
-    Text("Current password")
-    PasswordOutlinedTextField(
-        userInput = userCurrentPasswordInput,
-        onValueChange = { updateCurrentPasswordInput(it) },
-        supportingText = currentPasswordFormErrorMessage,
-        passwordVisible = isCurrentPasswordVisible,
-    ) { changeCurrentPasswordVisibility() }
-    Spacer(Modifier.height(12.dp))
     Text("New password")
     PasswordOutlinedTextField(
-        onValueChange = { updateNewPasswordInput(it) },
         userInput = userNewPasswordInput,
-        supportingText = userNewPasswordFormErrorMessage,
-        passwordVisible = isNewPasswordVisible
+        onValueChange = { updateNewPasswordInput(it) },
+        supportingText = newPasswordFormErrorMessage,
+        passwordVisible = isNewPasswordVisible,
     ) { changeNewPasswordVisibility() }
+    Spacer(Modifier.height(12.dp))
+    Text("Confirm new password")
+    PasswordOutlinedTextField(
+        onValueChange = { updateConfirmNewPasswordInput(it) },
+        userInput = userConfirmNewPasswordInput,
+        supportingText = userConfirmNewPasswordFormErrorMessage,
+        passwordVisible = isConfirmNewPasswordVisible
+    ) { changeConfirmNewPasswordVisibility() }
     Spacer(Modifier.height(24.dp))
     Button(onClick = {
-        updateCredentials()
+        setShowConfirmDialog()
     }, content = { Text("Update, lets go!!") })
 }

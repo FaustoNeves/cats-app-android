@@ -69,14 +69,18 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
     }
 
     override suspend fun updateCredentials(
-        newEmail: String?, currentPassword: String, newPassword: String?
+        newEmail: String?,
+        currentPassword: String,
+        newPassword: String?,
+        confirmNewPassword: String?
     ): ResultWrapper<UpdateCredentialsModel> {
         return safeApiCall(apiCall = {
             authenticationService.updateCredentials(
                 UpdateCredentialsRequestDTO(
-                    newEmail = newPassword,
+                    newEmail = newEmail,
                     currentPassword = currentPassword,
                     newPassword = newPassword,
+                    confirmNewPassword = confirmNewPassword,
                 )
             ).validateRequestAndFetchBody().toModel()
         })

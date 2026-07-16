@@ -55,6 +55,22 @@ fun ResetPasswordScreen(
 }
 
 @Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SuccessState(successMessage: String, countdownToRedirectToAccount: Int) {
+    Text(successMessage)
+    Text(stringResource(R.string.redirect_to_account, countdownToRedirectToAccount))
+}
+
+@Composable
 private fun SetForms(
     uiState: ResetPasswordUIState,
     formState: FormState,
@@ -88,20 +104,4 @@ private fun SetForms(
     Button(
         onClick = { onConfirmResetPassword() },
         content = { Text(stringResource(R.string.password_reset_confirm)) })
-}
-
-@Composable
-private fun LoadingState() {
-    IndeterminateCircularIndicator()
-}
-
-@Composable
-private fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
-}
-
-@Composable
-private fun SuccessState(successMessage: String, countdownToRedirectToAccount: Int) {
-    Text(successMessage)
-    Text(stringResource(R.string.redirect_to_account, countdownToRedirectToAccount))
 }

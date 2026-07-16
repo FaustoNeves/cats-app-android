@@ -94,6 +94,42 @@ internal fun RegisterScreen(
 }
 
 @Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SuccessState(
+    isResendingAvailable: Boolean,
+    successMessage: String,
+    resendVerificationCooldown: Int,
+    onResendVerification: () -> Unit
+) {
+    Column {
+        Text(
+            successMessage
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(didnot_receive_an_email))
+        if (isResendingAvailable) {
+            stringResource(request_another_email_available)
+        } else {
+            Text(stringResource(request_another_email, resendVerificationCooldown))
+        }
+        CooldownButton(enabled = isResendingAvailable, onClick = {
+            onResendVerification()
+        }, content = {
+            Text(stringResource(request_confirm))
+        })
+    }
+}
+
+@Composable
 private fun SetForms(
     formState: FormState,
     onConfirmRegister: () -> Unit,
@@ -148,41 +184,5 @@ private fun SetForms(
         }, content = {
             Text(stringResource(register_confirm_button))
         }, enabled = !isLoading)
-    }
-}
-
-@Composable
-private fun LoadingState() {
-    IndeterminateCircularIndicator()
-}
-
-@Composable
-private fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
-}
-
-@Composable
-private fun SuccessState(
-    isResendingAvailable: Boolean,
-    successMessage: String,
-    resendVerificationCooldown: Int,
-    onResendVerification: () -> Unit
-) {
-    Column {
-        Text(
-            successMessage
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(stringResource(didnot_receive_an_email))
-        if (isResendingAvailable) {
-            stringResource(request_another_email_available)
-        } else {
-            Text(stringResource(request_another_email, resendVerificationCooldown))
-        }
-        CooldownButton(enabled = isResendingAvailable, onClick = {
-            onResendVerification()
-        }, content = {
-            Text(stringResource(request_confirm))
-        })
     }
 }

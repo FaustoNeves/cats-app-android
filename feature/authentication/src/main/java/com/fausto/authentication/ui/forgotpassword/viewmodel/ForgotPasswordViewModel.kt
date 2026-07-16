@@ -19,9 +19,9 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
     private val _forgotPasswordUIState = MutableStateFlow(ForgotPasswordUIState())
     val forgotPasswordUIState: StateFlow<ForgotPasswordUIState> = _forgotPasswordUIState
 
-    fun updateUserEmailInput(input: String) {
+    fun updateEmailInput(input: String) {
         _forgotPasswordUIState.update {
-            it.copy(emailUserInput = input)
+            it.copy(emailInput = input)
         }
     }
 
@@ -45,7 +45,7 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
         viewModelScope.launch {
             _forgotPasswordUIState.update { it.copy(isLoading = true) }
             when (val response =
-                forgotPasswordUseCase.forgotPassword(_forgotPasswordUIState.value.emailUserInput)) {
+                forgotPasswordUseCase.forgotPassword(_forgotPasswordUIState.value.emailInput)) {
                 is ResultWrapper.Error -> {
                     _forgotPasswordUIState.update {
                         it.copy(

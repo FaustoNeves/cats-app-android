@@ -63,6 +63,16 @@ fun LoginScreen(
 }
 
 @Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
 private fun SetForms(
     formState: FormState,
     emailInput: String,
@@ -108,14 +118,4 @@ private fun SetForms(
         modifier = Modifier.clickable { onForgotPassword() },
         text = stringResource(R.string.forgot_password)
     )
-}
-
-@Composable
-private fun LoadingState() {
-    IndeterminateCircularIndicator()
-}
-
-@Composable
-private fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
 }

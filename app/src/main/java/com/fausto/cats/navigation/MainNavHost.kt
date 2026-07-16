@@ -12,15 +12,18 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.fausto.authentication.route.AccountRoute
+import com.fausto.authentication.route.ChangeEmailRoute
 import com.fausto.authentication.route.EditAccountRoute
 import com.fausto.authentication.route.ForgotPasswordRoute
 import com.fausto.authentication.route.LoginRoute
 import com.fausto.authentication.route.RegisterRoute
 import com.fausto.authentication.route.ResetPasswordRoute
+import com.fausto.authentication.ui.changeemail.viewmodel.ChangeEmailViewModel
 import com.fausto.authentication.ui.editaccount.viewmodel.EditAccountViewModel
 import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
 import com.fausto.deeplink.AccountKey
 import com.fausto.deeplink.CatalogKey
+import com.fausto.deeplink.ChangeEmailKey
 import com.fausto.deeplink.DetailsKey
 import com.fausto.deeplink.EditAccountKey
 import com.fausto.deeplink.ForgotPasswordKey
@@ -120,7 +123,15 @@ fun MainNavHost(
                     creationCallback = { factory -> factory.create(editAccountKey) })
                 EditAccountRoute(
                     editAccountViewModel = viewModel,
-                    onBackButtonAction = { navBackStack.removeLastOrNull() })
+                    onBackButtonAction = { navBackStack.removeLastOrNull() },
+                    onChangeEmailAction = { userEmail -> navBackStack.add(ChangeEmailKey(userEmail)) },
+                    onChangePasswordAction = {},
+                )
+            }
+            entry<ChangeEmailKey> { changeEmailKey ->
+                val viewModel = hiltViewModel<ChangeEmailViewModel, ChangeEmailViewModel.Factory>(
+                    creationCallback = { factory -> factory.create(changeEmailKey) })
+                ChangeEmailRoute(changeEmailViewModel = viewModel)
             }
         },
     )

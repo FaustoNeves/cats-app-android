@@ -40,14 +40,14 @@ class ResetPasswordViewModel @AssistedInject constructor(
     val resetPasswordUIState: StateFlow<ResetPasswordUIState> = _resetPasswordUIState
 
     fun updatePasswordInput(input: String) {
-        clearFormFieldError(PASSWORD_FIELD)
+        clearFormError(PASSWORD_FIELD)
         _resetPasswordUIState.update {
             it.copy(passwordInput = input)
         }
     }
 
     fun updateConfirmPasswordInput(input: String) {
-        clearFormFieldError(CONFIRM_PASSWORD_FIELD)
+        clearFormError(CONFIRM_PASSWORD_FIELD)
         _resetPasswordUIState.update {
             it.copy(confirmPasswordInput = input)
         }
@@ -65,7 +65,7 @@ class ResetPasswordViewModel @AssistedInject constructor(
         }
     }
 
-    private fun clearFormFieldError(field: String) {
+    private fun clearFormError(field: String) {
         if (_resetPasswordUIState.value.formState.hasError(field)) {
             _resetPasswordUIState.update {
                 it.copy(

@@ -40,3 +40,6 @@ data class ResetPasswordKey(val token: String) : NavDeepLinkRecipeKey {
 
 @Serializable
 data class EditAccountKey(val userEmail: String) : NavKey
+
+@Serializable
+data class ChangeEmailKey(val userEmail: String) : NavKey

@@ -18,7 +18,7 @@ fun ForgotPasswordRoute(
     ForgotPasswordScreen(
         modifier = modifier,
         uiState = forgotPasswordUIState,
-        onUpdateEmailUserInput = { viewModel.updateUserEmailInput(it) },
+        updateEmailInput = { viewModel.updateEmailInput(it) },
         onSendPasswordResetEmail = { viewModel.sendPasswordEmailVerification() },
         onBackButtonAction = { onBackButtonAction() },
     )

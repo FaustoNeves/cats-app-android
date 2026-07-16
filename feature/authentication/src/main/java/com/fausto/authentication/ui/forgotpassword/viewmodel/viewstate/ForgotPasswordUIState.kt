@@ -2,7 +2,7 @@ package com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate
 
 data class ForgotPasswordUIState(
     val isLoading: Boolean = false,
-    var emailUserInput: String = "",
+    var emailInput: String = "",
     var errorMessage: String? = null,
     var successMessage: String? = null,
     var cooldownLimit: Int = 5,

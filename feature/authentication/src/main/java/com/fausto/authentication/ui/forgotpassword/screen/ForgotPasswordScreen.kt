@@ -2,7 +2,6 @@ package com.fausto.authentication.ui.forgotpassword.screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -26,7 +25,7 @@ import com.fausto.texts.R
 fun ForgotPasswordScreen(
     modifier: Modifier = Modifier,
     uiState: ForgotPasswordUIState,
-    onUpdateEmailUserInput: (String) -> Unit,
+    updateEmailInput: (String) -> Unit,
     onSendPasswordResetEmail: () -> Unit,
     onBackButtonAction: () -> Unit,
 ) {
@@ -43,8 +42,8 @@ fun ForgotPasswordScreen(
                 )
             }
             if (uiState.successMessage.isNullOrEmpty()) SetForms(
-                email = uiState.emailUserInput,
-                onUpdateEmail = onUpdateEmailUserInput,
+                email = uiState.emailInput,
+                onUpdateEmail = updateEmailInput,
                 onSendPasswordResetEmail = onSendPasswordResetEmail
             )
             if (uiState.isLoading) LoadingState()

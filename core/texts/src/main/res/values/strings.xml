@@ -34,11 +34,12 @@
     <string name="account_email_label">Your email</string>
     <string name="account_email_icon_content_description">Email icon</string>
     <string name="account_logout_icon_content_description">Logout icon</string>
+    <string name="account_delete_icon_content_description">Delete account icon</string>
     <string name="account_logout_description">Logout</string>
     <string name="account_edit_icon_content_description">Edit account icon</string>
     <string name="account_edit_description">Edit account</string>
     <string name="account_provide_name">We don\'t know your name yet! Click here to tell us</string>
-    <string name="account_delete">"Delete account"</string>
+    <string name="account_delete">Delete account</string>
     <string name="account_insert_name">What is your name?</string>
     <string name="account_confirm_password_to_delete">We need your password in order to proceed</string>
     <string name="account_deleted">Your account has been deleted</string>
@@ -49,6 +50,11 @@
     <string name="account_user_not_found_confirm_button">Retry</string>
     <string name="account_user_error_title">Something went wrong</string>
     <string name="account_user_error_confirm_button">Retry</string>
+
+    <!-- Edit account -->
+    <string name="edit_account_email_icon">Email icon</string>
+    <string name="edit_account_password_icon">Password icon</string>
+    <string name="edit_forward_navigation_account_icon">Forward navigation icon</string>
 
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>

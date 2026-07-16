@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Text
@@ -23,7 +25,7 @@ import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.ProfileAvatar
 import com.fausto.designsystem.components.RegularDialog
-import com.fausto.designsystem.components.SectionItem
+import com.fausto.designsystem.components.SectionCard
 import com.fausto.designsystem.components.TextFieldDialog
 import com.fausto.texts.R
 
@@ -140,25 +142,33 @@ private fun SectionItems(
     onEditAccount: (String) -> Unit,
     setShowDialogForDeleteAccountState: () -> Unit,
 ) {
-    SectionItem(
-        icon = Icons.Outlined.Edit,
-        contentDescription = stringResource(R.string.account_edit_icon_content_description),
-        description = stringResource(R.string.account_edit_description),
-        onAction = { onEditAccount(userEmail) })
-    Spacer(modifier = Modifier.height(24.dp))
-    SectionItem(
-        icon = Icons.AutoMirrored.Outlined.Logout,
-        contentDescription = stringResource(R.string.account_logout_icon_content_description),
-        description = stringResource(R.string.account_logout_description),
-        onAction = onLogout
+    SectionCard(
+        onClick = { onEditAccount(userEmail) },
+        primaryIcon = Icons.Outlined.Edit,
+        primaryIconContentDescription = stringResource(R.string.account_edit_icon_content_description),
+        secondaryIcon = Icons.Outlined.ChevronRight,
+        secondaryIconContentDescription = stringResource(R.string.edit_forward_navigation_account_icon),
+        description = stringResource(R.string.account_edit_description)
     )
-    Spacer(modifier = Modifier.height(24.dp))
-    SectionItem(
-        icon = Icons.Outlined.Delete,
-        contentDescription = stringResource(R.string.account_logout_icon_content_description),
-        contentColor = Color.Red,
+    Spacer(modifier = Modifier.height(18.dp))
+    SectionCard(
+        onClick = onLogout,
+        primaryIcon = Icons.AutoMirrored.Outlined.Logout,
+        primaryIconContentDescription = stringResource(R.string.account_logout_icon_content_description),
+        secondaryIcon = Icons.Outlined.ChevronRight,
+        secondaryIconContentDescription = stringResource(R.string.edit_forward_navigation_account_icon),
+        description = stringResource(R.string.account_logout_description)
+    )
+    Spacer(modifier = Modifier.height(18.dp))
+    SectionCard(
+        onClick = setShowDialogForDeleteAccountState,
+        primaryIcon = Icons.Outlined.Delete,
+        primaryIconContentDescription = stringResource(R.string.account_delete_icon_content_description),
+        secondaryIcon = Icons.Outlined.Clear,
+        secondaryIconContentDescription = stringResource(R.string.account_delete),
         description = stringResource(R.string.account_delete),
-        onAction = { setShowDialogForDeleteAccountState() })
+        contentColor = Color.Red,
+    )
 }
 
 @Composable

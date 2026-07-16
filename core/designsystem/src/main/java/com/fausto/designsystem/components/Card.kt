@@ -5,21 +5,31 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
@@ -51,16 +61,16 @@ fun BreedCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
     ) {
         Text(
-            modifier = Modifier.padding(all = 8.dp),
-            text = currentSection
+            modifier = Modifier.padding(all = 8.dp), text = currentSection
         )
         HorizontalDivider(modifier = Modifier.padding(bottom = 2.dp), thickness = 2.dp)
         breedsCollection.forEach {
-            Text(modifier = modifier
-                .padding(all = 8.dp)
-                .clickable {
-                    onItemClick(it.queryBreedId, it.referenceImageId)
-                }, text = it.name
+            Text(
+                modifier = modifier
+                    .padding(all = 8.dp)
+                    .clickable {
+                        onItemClick(it.queryBreedId, it.referenceImageId)
+                    }, text = it.name
             )
         }
     }
@@ -75,20 +85,11 @@ fun BreedCardPreview() {
             currentSection = "A",
             breedsCollection = listOf(
                 UIBreedsModel(
-                    section = "A",
-                    queryBreedId = "",
-                    referenceImageId = "",
-                    "Abyssinian"
+                    section = "A", queryBreedId = "", referenceImageId = "", "Abyssinian"
                 ), UIBreedsModel(
-                    section = "A",
-                    queryBreedId = "",
-                    referenceImageId = "",
-                    "Aegean"
+                    section = "A", queryBreedId = "", referenceImageId = "", "Aegean"
                 ), UIBreedsModel(
-                    section = "A",
-                    queryBreedId = "",
-                    referenceImageId = "",
-                    "American Bobtail"
+                    section = "A", queryBreedId = "", referenceImageId = "", "American Bobtail"
                 )
             ),
             onItemClick = { _, _ -> },
@@ -104,9 +105,7 @@ private fun BreedInfoText(
     modifier: Modifier = Modifier, text: String, fontSize: TextUnit = TextUnit.Unspecified
 ) {
     Text(
-        modifier = modifier.padding(horizontal = 6.dp),
-        fontSize = fontSize,
-        text = text
+        modifier = modifier.padding(horizontal = 6.dp), fontSize = fontSize, text = text
     )
 }
 
@@ -120,7 +119,8 @@ private fun BreedInfoText(
 fun DetailsBreedCard(
     modifier: Modifier = Modifier,
     imageUrl: String,
-    contentDescription: String, uiBreedDetailModel: UIBreedDetailModel
+    contentDescription: String,
+    uiBreedDetailModel: UIBreedDetailModel
 ) {
     Column {
         Box(
@@ -147,8 +147,7 @@ fun DetailsBreedCard(
                 BreedInfoText(text = uiBreedDetailModel.name, fontSize = 30.sp)
                 BreedInfoText(
                     text = stringResource(
-                        id = R.string.origin,
-                        uiBreedDetailModel.origin
+                        id = R.string.origin, uiBreedDetailModel.origin
                     )
                 )
                 BreedInfoText(
@@ -169,14 +168,12 @@ fun DetailsBreedCard(
                 )
                 BreedInfoText(
                     text = stringResource(
-                        R.string.temperament,
-                        uiBreedDetailModel.temperament
+                        R.string.temperament, uiBreedDetailModel.temperament
                     )
                 )
                 BreedInfoText(
                     text = stringResource(
-                        R.string.description,
-                        uiBreedDetailModel.description
+                        R.string.description, uiBreedDetailModel.description
                     )
                 )
             }
@@ -192,10 +189,10 @@ fun DetailsBreedCardPreview() {
         DetailsBreedCard(
             modifier = Modifier.padding(12.dp),
             imageUrl = "https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg",
-            contentDescription = "description", uiBreedDetailModel = UIBreedDetailModel(
+            contentDescription = "description",
+            uiBreedDetailModel = UIBreedDetailModel(
                 weight = UIWeightModel(
-                    imperial = "7  -  10",
-                    metric = "3 - 5"
+                    imperial = "7  -  10", metric = "3 - 5"
                 ),
                 id = "abys",
                 name = "Abyssinian",
@@ -204,6 +201,67 @@ fun DetailsBreedCardPreview() {
                 description = "The Abyssinian is easy to care for, and a joy to have in your home. They’re affectionate cats and love both people and other animals.",
                 lifeSpan = "14 - 15"
             )
+        )
+    }
+}
+
+@Composable
+fun SectionCard(
+    onClick: () -> Unit,
+    primaryIcon: ImageVector,
+    primaryIconContentDescription: String,
+    secondaryIcon: ImageVector,
+    secondaryIconContentDescription: String,
+    description: String,
+    contentColor: Color? = null,
+) {
+    OutlinedCard(onClick = { onClick() }) {
+        Row(
+            modifier = Modifier
+                .padding(8.dp)
+                .fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.Start
+            ) {
+                Icon(
+                    modifier = Modifier.padding(4.dp),
+                    imageVector = primaryIcon,
+                    contentDescription = primaryIconContentDescription,
+                    tint = contentColor ?: LocalContentColor.current
+                )
+                Text(
+                    modifier = Modifier.padding(4.dp),
+                    text = description,
+                    color = contentColor ?: LocalContentColor.current
+                )
+            }
+            Row(
+                modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.End
+            ) {
+                Icon(
+                    modifier = Modifier.padding(4.dp),
+                    imageVector = secondaryIcon,
+                    contentDescription = secondaryIconContentDescription,
+                    tint = contentColor ?: LocalContentColor.current
+                )
+            }
+        }
+    }
+}
+
+@Preview(name = "light mode")
+@Preview(name = "dark mode", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+fun SectionCardPreview() {
+    CatsAppTheme {
+        SectionCard(
+            onClick = {},
+            primaryIcon = Icons.Default.Android,
+            primaryIconContentDescription = "primaryIconContentDescription",
+            secondaryIcon = Icons.Default.PhoneAndroid,
+            secondaryIconContentDescription = "secondaryIconContentDescription",
+            description = "description"
         )
     }
 }

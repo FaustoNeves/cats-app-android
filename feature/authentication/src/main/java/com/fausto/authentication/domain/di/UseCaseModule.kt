@@ -14,6 +14,8 @@ import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
 import com.fausto.authentication.domain.usecase.ResetPasswordUseCaseImpl
 import com.fausto.authentication.domain.usecase.UpdateEmailUseCase
 import com.fausto.authentication.domain.usecase.UpdateEmailUseCaseImpl
+import com.fausto.authentication.domain.usecase.UpdatePasswordUseCase
+import com.fausto.authentication.domain.usecase.UpdatePasswordUseCaseImpl
 import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCaseImpl
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
@@ -43,7 +45,10 @@ interface UseCaseModule {
     fun bindsResetPasswordUseCase(resetPasswordUseCaseImpl: ResetPasswordUseCaseImpl): ResetPasswordUseCase
 
     @Binds
-    fun bindsUpdateCredentialsUseCase(updateCredentialsUseCaseImpl: UpdateEmailUseCaseImpl): UpdateEmailUseCase
+    fun bindsUpdateEmailUseCase(updateEmailUseCaseImpl: UpdateEmailUseCaseImpl): UpdateEmailUseCase
+
+    @Binds
+    fun bindsUpdatePasswordUseCase(updatePasswordUseCaseImpl: UpdatePasswordUseCaseImpl): UpdatePasswordUseCase
 
     @Binds
     fun bindsUserProfileUseCase(userProfileUseCaseImpl: UserProfileUseCaseImpl): UserProfileUseCase

@@ -67,7 +67,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
     fun changeEmail() {
         viewModelScope.launch {
             _changeEmailUIState.update { it.copy(isLoading = true) }
-            val response = updateEmailUseCase.updateCredentials(
+            val response = updateEmailUseCase.updateEmail(
                 newEmail = _changeEmailUIState.value.emailInput,
                 currentPassword = _changeEmailUIState.value.passwordInput,
             )

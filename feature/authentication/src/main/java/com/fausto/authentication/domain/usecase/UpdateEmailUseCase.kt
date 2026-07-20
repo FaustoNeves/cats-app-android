@@ -6,21 +6,17 @@ import com.fausto.common.result.ResultWrapper
 import javax.inject.Inject
 
 fun interface UpdateEmailUseCase {
-    suspend fun updateCredentials(
+    suspend fun updateEmail(
         newEmail: String?,
         currentPassword: String,
-        newPassword: String?,
-        confirmNewPassword: String?,
     ): ResultWrapper<UpdateCredentialsModel>
 }
 
 class UpdateEmailUseCaseImpl @Inject constructor(private val repository: AuthenticationRepository) :
     UpdateEmailUseCase {
-    override suspend fun updateCredentials(
+    override suspend fun updateEmail(
         newEmail: String?,
         currentPassword: String,
-        newPassword: String?,
-        confirmNewPassword: String?
     ): ResultWrapper<UpdateCredentialsModel> {
         return repository.updateEmail(
             newEmail = newEmail,

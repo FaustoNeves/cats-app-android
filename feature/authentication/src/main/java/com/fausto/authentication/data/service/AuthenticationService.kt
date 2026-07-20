@@ -2,7 +2,8 @@ package com.fausto.authentication.data.service
 
 import com.fausto.authentication.data.dto.request.DeleteUserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
-import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
+import com.fausto.authentication.data.dto.request.UpdateEmailRequestDTO
+import com.fausto.authentication.data.dto.request.UpdatePasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.dto.response.AccessTokenDTO
@@ -34,8 +35,11 @@ interface AuthenticationService {
     @POST("auth/reset-password")
     suspend fun resetPassword(@Body resetPasswordRequestDTO: ResetPasswordRequestDTO): Response<AccessTokenDTO>
 
-    @POST("auth/update-credentials")
-    suspend fun updateCredentials(@Body updateCredentialsDTO: UpdateCredentialsRequestDTO): Response<UpdateCredentialsResponseDTO>
+    @PATCH("auth/me/email")
+    suspend fun updateEmail(@Body updateCredentialsDTO: UpdateEmailRequestDTO): Response<UpdateCredentialsResponseDTO>
+
+    @PATCH("auth/me/password")
+    suspend fun updatePassword(@Body updateCredentialsDTO: UpdatePasswordRequestDTO): Response<UpdateCredentialsResponseDTO>
 
     @GET("auth/me")
     suspend fun userProfile(): Response<UserProfileResponseDTO>

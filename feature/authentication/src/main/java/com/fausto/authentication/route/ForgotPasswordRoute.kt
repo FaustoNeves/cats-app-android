@@ -11,15 +11,15 @@ import com.fausto.authentication.ui.forgotpassword.viewmodel.ForgotPasswordViewM
 @Composable
 fun ForgotPasswordRoute(
     modifier: Modifier = Modifier,
-    viewModel: ForgotPasswordViewModel = hiltViewModel(),
+    forgotPasswordViewModel: ForgotPasswordViewModel = hiltViewModel(),
     onBackButtonAction: () -> Unit
 ) {
-    val forgotPasswordUIState by viewModel.forgotPasswordUIState.collectAsStateWithLifecycle()
+    val forgotPasswordUIState by forgotPasswordViewModel.forgotPasswordUIState.collectAsStateWithLifecycle()
     ForgotPasswordScreen(
         modifier = modifier,
         uiState = forgotPasswordUIState,
-        updateEmailInput = { viewModel.updateEmailInput(it) },
-        onSendPasswordResetEmail = { viewModel.sendPasswordEmailVerification() },
+        updateEmailInput = { forgotPasswordViewModel.updateEmailInput(it) },
+        onSendPasswordResetEmail = { forgotPasswordViewModel.sendPasswordEmailVerification() },
         onBackButtonAction = { onBackButtonAction() },
     )
 }

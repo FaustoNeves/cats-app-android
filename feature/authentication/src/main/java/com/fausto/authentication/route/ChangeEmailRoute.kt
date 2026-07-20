@@ -8,7 +8,14 @@ import com.fausto.authentication.ui.changeemail.viewmodel.ChangeEmailViewModel
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
 
 @Composable
-fun ChangeEmailRoute(changeEmailViewModel: ChangeEmailViewModel) {
+fun ChangeEmailRoute(changeEmailViewModel: ChangeEmailViewModel, onBackButtonAction: () -> Unit) {
     val changeEmailUIState: ChangeEmailUIState by changeEmailViewModel.changeEmailUIState.collectAsStateWithLifecycle()
-    ChangeEmailScreen(uiState = changeEmailUIState)
+    ChangeEmailScreen(
+        uiState = changeEmailUIState,
+        onBackButtonAction = onBackButtonAction,
+        updateEmailInput = { changeEmailViewModel.updateEmailInput(it) },
+        updatePasswordInput = { changeEmailViewModel.updatePasswordInput(it) },
+        onChangeEmail = { changeEmailViewModel.changeEmail() },
+        togglePasswordVisibility = { changeEmailViewModel.togglePasswordVisibility() },
+    )
 }

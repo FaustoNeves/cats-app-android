@@ -149,7 +149,7 @@ private fun SetForms(
         Text(stringResource(email_text_field_label))
         RegularOutlinedTextField(
             userInput = emailInput,
-            onValueChange = { updateEmailInput(it) },
+            onValueChange = updateEmailInput,
             enabled = !isLoading,
             supportingText = formState.getErrorMessage(EMAIL_FIELD),
             isEmailField = true,

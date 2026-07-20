@@ -55,6 +55,15 @@
     <string name="edit_account_email_icon">Email icon</string>
     <string name="edit_account_password_icon">Password icon</string>
     <string name="edit_forward_navigation_account_icon">Forward navigation icon</string>
+    <string name="edit_email_section_description">Change email</string>
+    <string name="edit_password_section_description">Change password</string>
+
+    <!-- -->
+    <string name="change_email_title">Inform your new email</string>
+    <string name="change_email_password">We need your password in order to proceed</string>
+    <string name="change_email_email_label">Email</string>
+    <string name="change_email_password_label">Password</string>
+    <string name="change_email_confirm">Confirm</string>
 
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>

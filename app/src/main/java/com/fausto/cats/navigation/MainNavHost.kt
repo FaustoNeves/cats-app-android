@@ -97,11 +97,11 @@ fun MainNavHost(
             entry<RegisterKey> {
                 RegisterRoute(
                     onBackButtonAction = {
-                        navBackStack.removeLastOrNull()
+                        onBackAction()
                     })
             }
             entry<ForgotPasswordKey> {
-                ForgotPasswordRoute(onBackButtonAction = { navBackStack.removeLastOrNull() })
+                ForgotPasswordRoute(onBackButtonAction = { onBackAction() })
             }
             entry<ResetPasswordKey> { resetPasswordKey ->
                 val viewModel =
@@ -123,7 +123,7 @@ fun MainNavHost(
                     creationCallback = { factory -> factory.create(editAccountKey) })
                 EditAccountRoute(
                     editAccountViewModel = viewModel,
-                    onBackButtonAction = { navBackStack.removeLastOrNull() },
+                    onBackButtonAction = { onBackAction() },
                     onChangeEmailAction = { userEmail -> navBackStack.add(ChangeEmailKey(userEmail)) },
                     onChangePasswordAction = {},
                 )
@@ -131,7 +131,9 @@ fun MainNavHost(
             entry<ChangeEmailKey> { changeEmailKey ->
                 val viewModel = hiltViewModel<ChangeEmailViewModel, ChangeEmailViewModel.Factory>(
                     creationCallback = { factory -> factory.create(changeEmailKey) })
-                ChangeEmailRoute(changeEmailViewModel = viewModel)
+                ChangeEmailRoute(
+                    changeEmailViewModel = viewModel,
+                    onBackButtonAction = { onBackAction() })
             }
         },
     )

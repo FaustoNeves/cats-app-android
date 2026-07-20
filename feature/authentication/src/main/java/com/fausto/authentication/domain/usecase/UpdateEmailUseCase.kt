@@ -5,7 +5,7 @@ import com.fausto.authentication.domain.repository.AuthenticationRepository
 import com.fausto.common.result.ResultWrapper
 import javax.inject.Inject
 
-fun interface UpdateCredentialsUseCase {
+fun interface UpdateEmailUseCase {
     suspend fun updateCredentials(
         newEmail: String?,
         currentPassword: String,
@@ -14,19 +14,17 @@ fun interface UpdateCredentialsUseCase {
     ): ResultWrapper<UpdateCredentialsModel>
 }
 
-class UpdateCredentialsUseCaseImpl @Inject constructor(private val repository: AuthenticationRepository) :
-    UpdateCredentialsUseCase {
+class UpdateEmailUseCaseImpl @Inject constructor(private val repository: AuthenticationRepository) :
+    UpdateEmailUseCase {
     override suspend fun updateCredentials(
         newEmail: String?,
         currentPassword: String,
         newPassword: String?,
         confirmNewPassword: String?
     ): ResultWrapper<UpdateCredentialsModel> {
-        return repository.updateCredentials(
+        return repository.updateEmail(
             newEmail = newEmail,
             currentPassword = currentPassword,
-            newPassword = newPassword,
-            confirmNewPassword = confirmNewPassword,
         )
     }
 }

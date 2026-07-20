@@ -1,8 +1,13 @@
 package com.fausto.authentication.ui.changeemail.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.fausto.authentication.domain.usecase.UpdateCredentialsUseCase
+import androidx.lifecycle.viewModelScope
+import com.fausto.authentication.domain.usecase.UpdateEmailUseCase
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
+import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.common.constants.NEW_EMAIL_FIELD
+import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FormState
 import com.fausto.deeplink.ChangeEmailKey
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -11,10 +16,11 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = ChangeEmailViewModel.Factory::class)
 class ChangeEmailViewModel @AssistedInject constructor(
-    private val updateCredentialsUseCase: UpdateCredentialsUseCase,
+    private val updateEmailUseCase: UpdateEmailUseCase,
     @Assisted private val navKey: ChangeEmailKey
 ) : ViewModel() {
 
@@ -30,5 +36,66 @@ class ChangeEmailViewModel @AssistedInject constructor(
 
     init {
         _changeEmailUIState.update { it.copy(currentEmail = navKey.userEmail) }
+    }
+
+    fun updateEmailInput(input: String) {
+        clearFormError(NEW_EMAIL_FIELD)
+        _changeEmailUIState.update { it.copy(emailInput = input) }
+    }
+
+    fun updatePasswordInput(input: String) {
+        clearFormError(CURRENT_PASSWORD_FIELD)
+        _changeEmailUIState.update { it.copy(passwordInput = input) }
+    }
+
+    fun togglePasswordVisibility() {
+        _changeEmailUIState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
+    }
+
+    fun clearFormError(field: String) {
+        _changeEmailUIState.update {
+            it.copy(
+                formState = FormState(
+                    formFieldErrors = it.formState.clearFormError(
+                        field
+                    )
+                )
+            )
+        }
+    }
+
+    fun changeEmail() {
+        viewModelScope.launch {
+            _changeEmailUIState.update { it.copy(isLoading = true) }
+            val response = updateEmailUseCase.updateCredentials(
+                newEmail = _changeEmailUIState.value.emailInput,
+                currentPassword = _changeEmailUIState.value.passwordInput,
+            )
+            when (response) {
+                is ResultWrapper.Success -> {
+                    _changeEmailUIState.update {
+                        it.copy(
+                            isLoading = false,
+                            successMessage = response.data.message,
+                            errorMessage = null
+                        )
+                    }
+                }
+
+                is ResultWrapper.Error -> {
+                    _changeEmailUIState.update {
+                        it.copy(
+                            isLoading = false,
+                            successMessage = null,
+                            errorMessage = response.message,
+                            formState = FormState(
+                                formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                    formFieldErrorMessage.field to formFieldErrorMessage.description
+                                })
+                        )
+                    }
+                }
+            }
+        }
     }
 }

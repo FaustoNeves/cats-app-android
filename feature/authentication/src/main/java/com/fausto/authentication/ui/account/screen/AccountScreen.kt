@@ -76,18 +76,18 @@ internal fun AccountScreen(
         }
         if (uiState.alertDialogForDeleteAccountState) {
             ShowDialogForDeleteAccount(
+                setShowDialogState = {
+                    setShowDialogForDeleteAccountState()
+                    clearPasswordInput()
+                },
                 inputConfirmPassword = uiState.inputPassword,
                 updateConfirmPasswordInput = updateConfirmPasswordInput,
                 isPasswordVisible = uiState.isPasswordVisible,
                 togglePasswordVisibility = togglePasswordVisibility,
                 onDeleteAccount = onDeleteAccount,
-                setShowDialogState = {
-                    setShowDialogForDeleteAccountState()
-                    clearPasswordInput()
-                },
                 supportingText = uiState.formState.getErrorMessage(field = CURRENT_PASSWORD_FIELD),
                 errorMessage = uiState.errorMessageInDialog,
-                isContentDisabled = uiState.isDialogDisabled
+                isContentDisabled = uiState.isDialogDisabled,
             )
         }
         if (uiState.errorMessage.isNotEmpty()) ErrorState(
@@ -196,12 +196,12 @@ private fun ShowAlertDialogForNamingSet(
 
 @Composable
 private fun ShowDialogForDeleteAccount(
+    setShowDialogState: () -> Unit,
     inputConfirmPassword: String,
     updateConfirmPasswordInput: (String) -> Unit,
     isPasswordVisible: Boolean,
     togglePasswordVisibility: () -> Unit,
     onDeleteAccount: () -> Unit,
-    setShowDialogState: () -> Unit,
     supportingText: String?,
     errorMessage: String? = null,
     isContentDisabled: Boolean = false,

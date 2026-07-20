@@ -87,9 +87,8 @@ private fun SetForms(
 ) {
     Text(stringResource(email_text_field_label))
     RegularOutlinedTextField(
-        modifier = Modifier,
         userInput = emailInput,
-        onValueChange = { updateEmailInput(it) },
+        onValueChange = updateEmailInput,
         supportingText = formState.getErrorMessage(EMAIL_FIELD),
         isEmailField = true,
     )
@@ -98,7 +97,7 @@ private fun SetForms(
     PasswordOutlinedTextField(
         modifier = Modifier,
         userInput = passwordInput,
-        onValueChange = { updatePasswordInput(it) },
+        onValueChange = updatePasswordInput,
         passwordVisible = isPasswordVisible,
         onPasswordVisibilityChange = {
             togglePasswordVisibility()

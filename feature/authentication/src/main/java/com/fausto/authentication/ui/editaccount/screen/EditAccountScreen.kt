@@ -36,7 +36,7 @@ fun EditAccountScreen(
             primaryIconContentDescription = stringResource(R.string.edit_account_email_icon),
             secondaryIcon = Icons.Default.ChevronRight,
             secondaryIconContentDescription = stringResource(R.string.edit_forward_navigation_account_icon),
-            description = "Change email"
+            description = stringResource(R.string.edit_email_section_description)
         )
         Spacer(modifier.height(12.dp))
         SectionCard(
@@ -45,7 +45,7 @@ fun EditAccountScreen(
             primaryIconContentDescription = stringResource(R.string.edit_account_password_icon),
             secondaryIcon = Icons.Default.ChevronRight,
             secondaryIconContentDescription = stringResource(R.string.edit_forward_navigation_account_icon),
-            description = "Change password"
+            description = stringResource(R.string.edit_password_section_description)
         )
     }
 }

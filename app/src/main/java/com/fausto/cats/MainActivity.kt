@@ -20,6 +20,8 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
+     * Forgot password screen setforms doesn't have a formState, understand why
+     *
      * Edit account screen
      *
      * Allow images to be favorited

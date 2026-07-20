@@ -23,11 +23,13 @@ interface AuthenticationRepository {
         token: String, newPassword: String, confirmPassword: String
     ): ResultWrapper<AccessTokenModel>
 
-    suspend fun updateCredentials(
+    suspend fun updateEmail(
         newEmail: String?,
         currentPassword: String,
-        newPassword: String?,
-        confirmNewPassword: String?
+    ): ResultWrapper<UpdateCredentialsModel>
+
+    suspend fun updatePassword(
+        currentPassword: String?, newPassword: String?, confirmNewPassword: String?
     ): ResultWrapper<UpdateCredentialsModel>
 
     suspend fun userProfile(): ResultWrapper<UserProfileModel>

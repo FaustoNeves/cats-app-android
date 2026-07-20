@@ -2,7 +2,8 @@ package com.fausto.authentication.data.repository
 
 import com.fausto.authentication.data.dto.request.DeleteUserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.ResetPasswordRequestDTO
-import com.fausto.authentication.data.dto.request.UpdateCredentialsRequestDTO
+import com.fausto.authentication.data.dto.request.UpdateEmailRequestDTO
+import com.fausto.authentication.data.dto.request.UpdatePasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.mapper.toModel
@@ -68,16 +69,26 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
             })
     }
 
-    override suspend fun updateCredentials(
+    override suspend fun updateEmail(
         newEmail: String?,
         currentPassword: String,
-        newPassword: String?,
-        confirmNewPassword: String?
     ): ResultWrapper<UpdateCredentialsModel> {
         return safeApiCall(apiCall = {
-            authenticationService.updateCredentials(
-                UpdateCredentialsRequestDTO(
+            authenticationService.updateEmail(
+                UpdateEmailRequestDTO(
                     newEmail = newEmail,
+                    currentPassword = currentPassword,
+                )
+            ).validateRequestAndFetchBody().toModel()
+        })
+    }
+
+    override suspend fun updatePassword(
+        currentPassword: String?, newPassword: String?, confirmNewPassword: String?
+    ): ResultWrapper<UpdateCredentialsModel> {
+        return safeApiCall(apiCall = {
+            authenticationService.updatePassword(
+                updateCredentialsDTO = UpdatePasswordRequestDTO(
                     currentPassword = currentPassword,
                     newPassword = newPassword,
                     confirmNewPassword = confirmNewPassword,

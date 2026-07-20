@@ -1,21 +1,107 @@
 package com.fausto.authentication.ui.changeemail.screen
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
+import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.common.constants.NEW_EMAIL_FIELD
+import com.fausto.common.state.FormState
+import com.fausto.designsystem.components.IconBackButton
+import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
+import com.fausto.designsystem.components.PasswordOutlinedTextField
+import com.fausto.designsystem.components.RegularOutlinedTextField
+import com.fausto.texts.R
 
 @Composable
-fun ChangeEmailScreen(modifier: Modifier = Modifier, uiState: ChangeEmailUIState) {
+fun ChangeEmailScreen(
+    modifier: Modifier = Modifier,
+    uiState: ChangeEmailUIState,
+    updateEmailInput: (String) -> Unit,
+    updatePasswordInput: (String) -> Unit,
+    onChangeEmail: () -> Unit,
+    togglePasswordVisibility: () -> Unit,
+    onBackButtonAction: () -> Unit
+) {
     LoadingOverlay(
         isContentDisabled = uiState.isLoading
     ) {
         Column(modifier = modifier.padding(8.dp)) {
+            IconBackButton { onBackButtonAction() }
             Text(uiState.currentEmail)
+            Spacer(Modifier.height(24.dp))
+            SetForms(
+                formState = uiState.formState,
+                emailInput = uiState.emailInput,
+                updateEmailInput = updateEmailInput,
+                passwordInput = uiState.passwordInput,
+                updatePasswordInput = updatePasswordInput,
+                isPasswordVisible = uiState.isPasswordVisible,
+                togglePasswordVisibility = togglePasswordVisibility,
+                onChangeEmail = onChangeEmail,
+            )
+            Spacer(Modifier.height(18.dp))
+            if (uiState.errorMessage != null) ErrorState(errorMessage = uiState.errorMessage)
+            if (uiState.successMessage != null) SuccessState(successMessage = uiState.successMessage)
+            if (uiState.isLoading) LoadingState()
         }
     }
+}
+
+@Composable
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState(
+    errorMessage: String,
+) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SuccessState(successMessage: String) {
+    Text(successMessage)
+}
+
+@Composable
+private fun SetForms(
+    formState: FormState,
+    emailInput: String,
+    updateEmailInput: (String) -> Unit,
+    passwordInput: String,
+    updatePasswordInput: (String) -> Unit,
+    isPasswordVisible: Boolean,
+    togglePasswordVisibility: () -> Unit,
+    onChangeEmail: () -> Unit
+) {
+    Text(stringResource(R.string.change_email_title))
+    RegularOutlinedTextField(
+        userInput = emailInput,
+        onValueChange = updateEmailInput,
+        label = { Text(stringResource(R.string.change_email_email_label)) },
+        supportingText = formState.getErrorMessage(NEW_EMAIL_FIELD),
+        isEmailField = true
+    )
+    Spacer(Modifier.height(18.dp))
+    Text(stringResource(R.string.change_email_password))
+    PasswordOutlinedTextField(
+        userInput = passwordInput,
+        onValueChange = updatePasswordInput,
+        supportingText = formState.getErrorMessage(CURRENT_PASSWORD_FIELD),
+        passwordVisible = isPasswordVisible,
+        onPasswordVisibilityChange = togglePasswordVisibility,
+        label = { Text(stringResource(R.string.change_email_password_label)) })
+    Spacer(Modifier.height(24.dp))
+    Button(
+        onClick = { onChangeEmail() }) { Text(stringResource(R.string.change_email_confirm)) }
 }

@@ -72,8 +72,8 @@ private fun SuccessState(successMessage: String, countdownToRedirectToAccount: I
 
 @Composable
 private fun SetForms(
-    uiState: ResetPasswordUIState,
     formState: FormState,
+    uiState: ResetPasswordUIState,
     updatePasswordInput: (String) -> Unit,
     updateConfirmPasswordInput: (String) -> Unit,
     togglePasswordVisibility: () -> Unit,

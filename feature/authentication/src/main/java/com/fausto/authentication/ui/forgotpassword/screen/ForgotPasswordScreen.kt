@@ -42,8 +42,8 @@ fun ForgotPasswordScreen(
                 )
             }
             if (uiState.successMessage.isNullOrEmpty()) SetForms(
-                email = uiState.emailInput,
-                onUpdateEmail = updateEmailInput,
+                emailInput = uiState.emailInput,
+                updateEmailInput = updateEmailInput,
                 onSendPasswordResetEmail = onSendPasswordResetEmail
             )
             if (uiState.isLoading) LoadingState()
@@ -64,13 +64,13 @@ fun ForgotPasswordScreen(
 
 @Composable
 private fun SetForms(
-    email: String, onUpdateEmail: (String) -> Unit, onSendPasswordResetEmail: () -> Unit
+    emailInput: String, updateEmailInput: (String) -> Unit, onSendPasswordResetEmail: () -> Unit
 ) {
     Text(stringResource(R.string.forgot_password_inform_registered_email))
     Spacer(modifier = Modifier.height(8.dp))
     RegularOutlinedTextField(
-        userInput = email,
-        onValueChange = onUpdateEmail,
+        userInput = emailInput,
+        onValueChange = updateEmailInput,
         isEmailField = true,
         label = { Text(stringResource(R.string.forgot_password_email_field)) })
     Spacer(modifier = Modifier.height(8.dp))

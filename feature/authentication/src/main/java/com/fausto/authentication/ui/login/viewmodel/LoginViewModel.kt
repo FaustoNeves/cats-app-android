@@ -9,20 +9,36 @@ import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
+import com.fausto.deeplink.LoginKey
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class LoginViewModel @Inject constructor(
-    private val loginUseCase: LoginUseCase
+@HiltViewModel(assistedFactory = LoginViewModel.Factory::class)
+class LoginViewModel @AssistedInject constructor(
+    private val loginUseCase: LoginUseCase, @Assisted private val navKey: LoginKey
 ) : ViewModel() {
+
+    @AssistedFactory
+    interface Factory {
+        fun create(navKey: LoginKey): LoginViewModel
+    }
 
     private val _loginUIState: MutableStateFlow<LoginUIState> = MutableStateFlow(LoginUIState())
     val loginUIState: StateFlow<LoginUIState> = _loginUIState
+
+    init {
+        if (navKey.accountVerified) {
+            viewModelScope.launch {
+                _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayAccountVerifiedSnackbar)
+            }
+        }
+    }
 
     fun updateEmailInput(input: String) {
         clearFormError(EMAIL_FIELD)

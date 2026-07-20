@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.net.toUri
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -21,6 +22,7 @@ import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
 import com.fausto.deeplink.CatalogKey
 import com.fausto.deeplink.DeepLinkMatcher
 import com.fausto.deeplink.DeepLinkRequest
+import com.fausto.deeplink.EMAIL_CHANGE_SUCCESS_URL
 import com.fausto.deeplink.KeyDecoder
 import com.fausto.deeplink.buildBackStack
 import com.fausto.deeplink.deepLinkPatterns
@@ -57,6 +59,9 @@ fun MainContainer(
         if (deepLinkUri != null) {
             navBackStack.clear()
             navBackStack.addAll(syntheticBackStack.toTypedArray())
+            if (deepLinkUri.pathSegments.first() == "email-change-success") {
+                snackbarHostState.showSnackbar(message = "Oi!")
+            }
         }
     }
 

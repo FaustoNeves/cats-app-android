@@ -20,6 +20,7 @@ import com.fausto.authentication.route.RegisterRoute
 import com.fausto.authentication.route.ResetPasswordRoute
 import com.fausto.authentication.ui.changeemail.viewmodel.ChangeEmailViewModel
 import com.fausto.authentication.ui.editaccount.viewmodel.EditAccountViewModel
+import com.fausto.authentication.ui.login.viewmodel.LoginViewModel
 import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
 import com.fausto.deeplink.AccountKey
 import com.fausto.deeplink.CatalogKey
@@ -82,17 +83,23 @@ fun MainNavHost(
                     onBackAction()
                 })
             }
-            entry<LoginKey> {
-                LoginRoute(onLoginSuccess = {
-                    navBackStack.removeLastOrNull()
-                    navBackStack.add(AccountKey)
-                }, onRegister = {
-                    navBackStack.add(RegisterKey)
-                }, onForgotPassword = {
-                    navBackStack.add(ForgotPasswordKey)
-                }, onBackButtonAction = {
-                    onBackAction()
-                }, accountVerified = it.accountVerified, snackbarHostState = snackbarHostState)
+            entry<LoginKey> { loginKey ->
+                val viewModel =
+                    hiltViewModel<LoginViewModel, LoginViewModel.Factory>(creationCallback = { factory ->
+                        factory.create(loginKey)
+                    })
+                LoginRoute(
+                    loginViewModel = viewModel, onLoginSuccess = {
+                        navBackStack.removeLastOrNull()
+                        navBackStack.add(AccountKey)
+                    }, onRegister = {
+                        navBackStack.add(RegisterKey)
+                    }, onForgotPassword = {
+                        navBackStack.add(ForgotPasswordKey)
+                    }, onBackButtonAction = {
+                        onBackAction()
+                    }, snackbarHostState = snackbarHostState
+                )
             }
             entry<RegisterKey> {
                 RegisterRoute(
@@ -132,8 +139,7 @@ fun MainNavHost(
                 val viewModel = hiltViewModel<ChangeEmailViewModel, ChangeEmailViewModel.Factory>(
                     creationCallback = { factory -> factory.create(changeEmailKey) })
                 ChangeEmailRoute(
-                    changeEmailViewModel = viewModel,
-                    onBackButtonAction = { onBackAction() })
+                    changeEmailViewModel = viewModel, onBackButtonAction = { onBackAction() })
             }
         },
     )

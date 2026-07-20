@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
@@ -19,24 +18,15 @@ import kotlinx.coroutines.flow.receiveAsFlow
 @Composable
 fun LoginRoute(
     modifier: Modifier = Modifier,
-    loginViewModel: LoginViewModel = hiltViewModel(),
+    loginViewModel: LoginViewModel,
     onLoginSuccess: () -> Unit,
     onRegister: () -> Unit,
     onForgotPassword: () -> Unit,
     onBackButtonAction: () -> Unit,
-    accountVerified: Boolean?,
     snackbarHostState: SnackbarHostState
 ) {
     val loginUIState by loginViewModel.loginUIState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
-
-    LaunchedEffect(accountVerified) {
-        if (accountVerified == true) snackbarHostState.showSnackbar(
-            message = "Account successfully verified",
-            withDismissAction = true,
-            duration = SnackbarDuration.Short
-        )
-    }
 
     LaunchedEffect(loginUIState.loginUIChannel, lifecycleOwner) {
         loginUIState.loginUIChannel.receiveAsFlow().flowWithLifecycle(
@@ -44,6 +34,13 @@ fun LoginRoute(
         ).collectLatest { event ->
             when (event) {
                 is LoginUIChannel.NavigateToAccountScreen -> onLoginSuccess()
+                is LoginUIChannel.DisplayAccountVerifiedSnackbar -> {
+                    snackbarHostState.showSnackbar(
+                        message = "Account successfully verified",
+                        withDismissAction = true,
+                        duration = SnackbarDuration.Short
+                    )
+                }
             }
         }
     }

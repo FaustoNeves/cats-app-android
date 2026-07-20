@@ -9,7 +9,7 @@ import kotlinx.serialization.encoding.CompositeDecoder
 import java.io.Serializable
 
 /**
- * Parse a supported deeplink and stores its metadata as a easily readable format
+ * Parse a supported deeplink and stores its metadata as an easily readable format
  *
  * The following notes applies specifically to this particular sample implementation:
  *

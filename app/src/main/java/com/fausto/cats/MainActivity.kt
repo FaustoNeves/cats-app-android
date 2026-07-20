@@ -20,6 +20,9 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
+     *
+     * When entering in account screen (logged in), the screen is blank for a few moments, taking too long to display data
+     *
      * Forgot password screen setforms doesn't have a formState, understand why
      *
      * Edit account screen

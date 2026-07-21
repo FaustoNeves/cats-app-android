@@ -21,11 +21,19 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
      *
+     * After verifying its account, user is redirect to login screen but there is no navigation bar
+     *
+     * When receiving a deeplink that doesn't correspond to a particular screen (nav key), a snackbar must be shown.
+     * In this situation, the deeplink is recreating the backstack and is pushing the user to the
+     * catalog screen (home screen) POSSIBLE SOLUTION: change email verification success just returns user to the account screen with a param, just like we do with login key
+     *
      * When entering in account screen (logged in), the screen is blank for a few moments, taking too long to display data
      *
      * Forgot password screen setforms doesn't have a formState, understand why
      *
      * Edit account screen
+     *
+     * Add structure for invalid deeplink
      *
      * Allow images to be favorited
      * Add favorite section in navigation bar

@@ -31,7 +31,7 @@ internal fun bottomBarItems(
         label = accountLabel,
         icon = Icons.Default.Person,
         route = if (isAuthenticated) AccountKey else LoginKey(),
-        isSelected = if (isAuthenticated) navBackStack.last() == AccountKey else navBackStack.last() == LoginKey(),
+        isSelected = if (isAuthenticated) navBackStack.last().javaClass == AccountKey.javaClass else navBackStack.last().javaClass == LoginKey().javaClass,
         onItemClick = {
             if (isAuthenticated) {
                 if (!navBackStack.contains(AccountKey)) navBackStack.add(

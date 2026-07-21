@@ -10,5 +10,9 @@ data class ChangeEmailUIState(
     val emailInput: String = "",
     val passwordInput: String = "",
     val isPasswordVisible: Boolean = false,
+    val countdownStartsAt: Int = 5,
+    val countdownEndsAt: Int = 0,
+    val currentCountdown: Int? = null,
+    val requestAgainAvailable: Boolean = false,
     val formState: FormState = FormState(),
 )

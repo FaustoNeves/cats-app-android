@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,6 +16,7 @@ import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailU
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NEW_EMAIL_FIELD
 import com.fausto.common.state.FormState
+import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
@@ -36,9 +39,18 @@ fun ChangeEmailScreen(
     ) {
         Column(modifier = modifier.padding(8.dp)) {
             IconBackButton { onBackButtonAction() }
-            Text(uiState.currentEmail)
+            Card {
+                Column(modifier = modifier.padding(8.dp)) {
+                    Text(
+                        text = "Email address",
+                        color = MaterialTheme.colorScheme.secondary,
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                    Text(uiState.currentEmail)
+                }
+            }
             Spacer(Modifier.height(24.dp))
-            SetForms(
+            if (uiState.successMessage == null) SetForms(
                 formState = uiState.formState,
                 emailInput = uiState.emailInput,
                 updateEmailInput = updateEmailInput,
@@ -50,7 +62,12 @@ fun ChangeEmailScreen(
             )
             Spacer(Modifier.height(18.dp))
             if (uiState.errorMessage != null) ErrorState(errorMessage = uiState.errorMessage)
-            if (uiState.successMessage != null) SuccessState(successMessage = uiState.successMessage)
+            if (uiState.successMessage != null) SuccessState(
+                successMessage = uiState.successMessage,
+                currentCountdown = uiState.currentCountdown,
+                requestAgainAvailable = uiState.requestAgainAvailable,
+                onChangeEmail = onChangeEmail,
+            )
             if (uiState.isLoading) LoadingState()
         }
     }
@@ -69,8 +86,19 @@ private fun ErrorState(
 }
 
 @Composable
-private fun SuccessState(successMessage: String) {
+private fun SuccessState(
+    successMessage: String,
+    currentCountdown: Int?,
+    requestAgainAvailable: Boolean,
+    onChangeEmail: () -> Unit,
+) {
     Text(successMessage)
+    Spacer(Modifier.height(18.dp))
+    if (requestAgainAvailable) Text(stringResource(R.string.change_email_request_again_available))
+    else Text(stringResource(R.string.change_email_request_countdown, currentCountdown.toString()))
+    CooldownButton(
+        enabled = requestAgainAvailable, onClick = onChangeEmail
+    ) { Text(stringResource(R.string.change_email_request_again)) }
 }
 
 @Composable

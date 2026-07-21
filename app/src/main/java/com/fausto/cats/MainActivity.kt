@@ -20,9 +20,6 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     *
-     * After verifying its account, user is redirect to login screen but there is no navigation bar
-     *
      * When receiving a deeplink that doesn't correspond to a particular screen (nav key), a snackbar must be shown.
      * In this situation, the deeplink is recreating the backstack and is pushing the user to the
      * catalog screen (home screen) POSSIBLE SOLUTION: change email verification success just returns user to the account screen with a param, just like we do with login key

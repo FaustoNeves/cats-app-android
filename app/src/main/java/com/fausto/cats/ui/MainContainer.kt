@@ -78,13 +78,6 @@ fun MainContainer(
                     ),
                 )
             }
-//        if (topLevelDestinations.contains(navBackStack.last())) {
-//            BottomNavigationBar(
-//                availableRoutes = bottomBarItems(
-//                    isAuthenticated = uiState.isAuthenticated, navBackStack = navBackStack
-//                ),
-//            )
-//        }
     }, content = { paddingValues ->
         MainNavHost(
             modifier = Modifier.padding(paddingValues),

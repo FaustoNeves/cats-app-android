@@ -64,6 +64,9 @@
     <string name="change_email_email_label">Email</string>
     <string name="change_email_password_label">Password</string>
     <string name="change_email_confirm">Confirm</string>
+    <string name="change_email_request_countdown">You may try again in %s</string>
+    <string name="change_email_request_again_available">You may request another verification</string>
+    <string name="change_email_request_again">Request</string>
 
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>

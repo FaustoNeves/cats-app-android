@@ -13,6 +13,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -20,8 +21,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = ChangeEmailViewModel.Factory::class)
 class ChangeEmailViewModel @AssistedInject constructor(
-    private val updateEmailUseCase: UpdateEmailUseCase,
-    @Assisted private val navKey: ChangeEmailKey
+    private val updateEmailUseCase: UpdateEmailUseCase, @Assisted private val navKey: ChangeEmailKey
 ) : ViewModel() {
 
     @AssistedFactory
@@ -64,6 +64,22 @@ class ChangeEmailViewModel @AssistedInject constructor(
         }
     }
 
+    private fun startCountdown() {
+        viewModelScope.launch {
+            var currentCountdown = _changeEmailUIState.value.countdownStartsAt
+            while (currentCountdown > _changeEmailUIState.value.countdownEndsAt) {
+                _changeEmailUIState.update {
+                    it.copy(
+                        currentCountdown = currentCountdown
+                    )
+                }
+                delay(1000)
+                currentCountdown--
+            }
+            _changeEmailUIState.update { it.copy(requestAgainAvailable = true) }
+        }
+    }
+
     fun changeEmail() {
         viewModelScope.launch {
             _changeEmailUIState.update { it.copy(isLoading = true) }
@@ -77,9 +93,11 @@ class ChangeEmailViewModel @AssistedInject constructor(
                         it.copy(
                             isLoading = false,
                             successMessage = response.data.message,
-                            errorMessage = null
+                            errorMessage = null,
+                            requestAgainAvailable = false
                         )
                     }
+                    startCountdown()
                 }
 
                 is ResultWrapper.Error -> {

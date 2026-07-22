@@ -31,6 +31,7 @@ class TokenRepositoryImpl @Inject constructor(
             }
             AuthState.Authenticated
         } else AuthState.Unauthenticated
+
     }
 
     override suspend fun saveToken(token: String) {

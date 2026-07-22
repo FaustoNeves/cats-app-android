@@ -1,6 +1,5 @@
 package com.fausto.deeplink
 
-import android.util.Log
 import androidx.core.net.toUri
 import androidx.navigation3.runtime.NavKey
 
@@ -14,12 +13,7 @@ fun DeepLinkPatterns.deepLinkPatterns(): List<DeepLinkPattern<out NavKey>> = lis
     DeepLinkPattern(LoginKey.serializer(), (LOGIN_DEEP_LINK_URL.toUri())),
     /**catsapp://auth/email-change-success*/
     DeepLinkPattern(
-        if (isAuthenticated) {
-            Log.e("DeepLinkPatterns", "isAuthenticated: $isAuthenticated ")
-            AccountKey.serializer()
-        } else {
-            Log.e("DeepLinkPatterns", "isAuthenticated: $isAuthenticated ")
-            LoginKey.serializer()
-        }, EMAIL_CHANGE_SUCCESS_URL.toUri()
+        if (isAuthenticated) AccountKey.serializer()
+        else LoginKey.serializer(), EMAIL_CHANGE_SUCCESS_URL.toUri()
     )
 )

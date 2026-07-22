@@ -29,8 +29,13 @@ class MainViewModel @Inject constructor(
     fun isAuthenticated() = viewModelScope.launch {
         authUIState.collectLatest { authState ->
             when (authState) {
-                AuthState.Authenticated -> _mainUIState.update { it.copy(isAuthenticated = true) }
-                AuthState.Unauthenticated -> _mainUIState.update { it.copy(isAuthenticated = false) }
+                AuthState.Authenticated -> _mainUIState.update {
+                    it.copy(isAuthenticated = true)
+                }
+
+                AuthState.Unauthenticated -> _mainUIState.update {
+                    it.copy(isAuthenticated = false)
+                }
             }
         }
     }

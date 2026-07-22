@@ -15,7 +15,7 @@ internal val topLevelDestinations = listOf(
 )
 
 internal fun bottomBarItems(
-    isAuthenticated: Boolean = false, navBackStack: NavBackStack<NavKey>
+    isAuthenticated: Boolean, navBackStack: NavBackStack<NavKey>
 ): List<BottomBarItem> = listOf(
     BottomBarItem(
         id = catalogId,
@@ -24,19 +24,25 @@ internal fun bottomBarItems(
         route = CatalogKey,
         isSelected = navBackStack.last() == CatalogKey,
         onItemClick = {
-            if (!navBackStack.contains(CatalogKey)) navBackStack.add(CatalogKey)
-            else navBackStack.removeAll { navKey -> navKey != CatalogKey }
+            if (!navBackStack.contains(CatalogKey)) {
+                navBackStack.clear()
+                navBackStack.add(CatalogKey)
+            } else navBackStack.removeAll { navKey -> navKey != CatalogKey }
         }), BottomBarItem(
         id = accountId,
         label = accountLabel,
         icon = Icons.Default.Person,
-        route = if (isAuthenticated) AccountKey else LoginKey(),
-        isSelected = if (isAuthenticated) navBackStack.last().javaClass == AccountKey.javaClass else navBackStack.last().javaClass == LoginKey().javaClass,
+        route = if (isAuthenticated) AccountKey
+        else LoginKey(),
+        isSelected = if (isAuthenticated) navBackStack.last().javaClass == AccountKey.javaClass
+        else navBackStack.last().javaClass == LoginKey().javaClass,
         onItemClick = {
             if (isAuthenticated) {
-                if (!navBackStack.contains(AccountKey)) navBackStack.add(
-                    AccountKey
-                ) else {
+                if (!navBackStack.contains(AccountKey)) {
+                    navBackStack.add(
+                        AccountKey
+                    )
+                } else {
                     navBackStack.clear()
                     navBackStack.addAll(listOf(CatalogKey, AccountKey))
                 }
@@ -49,8 +55,8 @@ internal fun bottomBarItems(
         })
 )
 
-val catalogId = "catalogId"
-val catalogLabel = "Home"
+const val catalogId = "catalogId"
+const val catalogLabel = "Home"
 
-val accountId = "accountId"
-val accountLabel = "Account"
+const val accountId = "accountId"
+const val accountLabel = "Account"

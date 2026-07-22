@@ -1,6 +1,7 @@
 package com.fausto.cats.ui
 
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api

@@ -23,7 +23,6 @@ fun AccountRoute(
     onBackButtonAction: () -> Unit,
 ) {
     val accountUIState by accountViewModel.accountUIState.collectAsStateWithLifecycle()
-
     LifecycleEventEffect(
         event = Lifecycle.Event.ON_RESUME
     ) {

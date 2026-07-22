@@ -36,8 +36,16 @@ internal fun bottomBarItems(
             if (isAuthenticated) {
                 if (!navBackStack.contains(AccountKey)) navBackStack.add(
                     AccountKey
-                )
-            } else if (!navBackStack.contains(LoginKey())) navBackStack.add(LoginKey())
+                ) else {
+                    navBackStack.clear()
+                    navBackStack.addAll(listOf(CatalogKey, AccountKey))
+                }
+            } else if (!navBackStack.contains(LoginKey())) {
+                navBackStack.add(LoginKey())
+            } else {
+                navBackStack.clear()
+                navBackStack.addAll(listOf(CatalogKey, LoginKey()))
+            }
         })
 )
 

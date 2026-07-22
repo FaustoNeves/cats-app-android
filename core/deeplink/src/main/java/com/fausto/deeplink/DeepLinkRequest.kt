@@ -3,7 +3,7 @@ package com.fausto.deeplink
 import android.net.Uri
 
 /**
- * Parse the requested Uri and store it in a easily readable format
+ * Parse the requested Uri and store it in an easily readable format
  *
  * @param uri the target deeplink uri to link to
  */

@@ -52,7 +52,7 @@ fun MainNavHost(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
         ),
-        entryProvider = entryProvider {
+        entryProvider = entryProvider(builder = {
             entry<CatalogKey> {
                 CatalogRoute(
                     onBreedClick = { breedId, referenceImageId ->
@@ -90,15 +90,15 @@ fun MainNavHost(
                     })
                 LoginRoute(
                     loginViewModel = viewModel, onLoginSuccess = {
-                        navBackStack.removeLastOrNull()
-                        navBackStack.add(AccountKey)
-                    }, onRegister = {
-                        navBackStack.add(RegisterKey)
-                    }, onForgotPassword = {
-                        navBackStack.add(ForgotPasswordKey)
-                    }, onBackButtonAction = {
-                        onBackAction()
-                    }, snackbarHostState = snackbarHostState
+                    navBackStack.removeLastOrNull()
+                    navBackStack.add(AccountKey)
+                }, onRegister = {
+                    navBackStack.add(RegisterKey)
+                }, onForgotPassword = {
+                    navBackStack.add(ForgotPasswordKey)
+                }, onBackButtonAction = {
+                    onBackAction()
+                }, snackbarHostState = snackbarHostState
                 )
             }
             entry<RegisterKey> {
@@ -141,6 +141,6 @@ fun MainNavHost(
                 ChangeEmailRoute(
                     changeEmailViewModel = viewModel, onBackButtonAction = { onBackAction() })
             }
-        },
+        }),
     )
 }

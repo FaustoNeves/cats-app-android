@@ -20,9 +20,10 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * When receiving a deeplink that doesn't correspond to a particular screen (nav key), a snackbar must be shown.
-     * In this situation, the deeplink is recreating the backstack and is pushing the user to the
-     * catalog screen (home screen) POSSIBLE SOLUTION: change email verification success just returns user to the account screen with a param, just like we do with login key
+     * Deeplink for cold start when authenticated is moving the user to login screen. After going back to catalog and going back to account navigation
+     * button, user is pushed to account screen (works for hot start)
+     * In this situation, the account bar item in navigation bar is selected and then,
+     * its not selected (happens very quickly)
      *
      * When entering in account screen (logged in), the screen is blank for a few moments, taking too long to display data
      *

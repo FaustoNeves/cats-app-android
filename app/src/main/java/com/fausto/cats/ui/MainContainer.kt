@@ -20,6 +20,7 @@ import com.fausto.cats.navigation.topLevelDestinations
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
 import com.fausto.deeplink.CatalogKey
 import com.fausto.deeplink.DeepLinkMatcher
+import com.fausto.deeplink.DeepLinkPatterns
 import com.fausto.deeplink.DeepLinkRequest
 import com.fausto.deeplink.KeyDecoder
 import com.fausto.deeplink.buildBackStack
@@ -38,9 +39,10 @@ fun MainContainer(
 ) {
     val deepLinkNavKey = deepLinkUri?.let {
         val request = DeepLinkRequest(it)
-        val match = deepLinkPatterns.firstNotNullOfOrNull { pattern ->
-            DeepLinkMatcher(request, pattern).match()
-        }
+        val match = DeepLinkPatterns(uiState.isAuthenticated).deepLinkPatterns()
+            .firstNotNullOfOrNull { pattern ->
+                DeepLinkMatcher(request, pattern).match()
+            }
         match?.let {
             KeyDecoder(match.args).decodeSerializableValue(match.serializer)
         }
@@ -57,9 +59,6 @@ fun MainContainer(
         if (deepLinkUri != null) {
             navBackStack.clear()
             navBackStack.addAll(syntheticBackStack.toTypedArray())
-            if (deepLinkUri.pathSegments.first() == "email-change-success") {
-                snackbarHostState.showSnackbar(message = "Oi!")
-            }
         }
     }
 

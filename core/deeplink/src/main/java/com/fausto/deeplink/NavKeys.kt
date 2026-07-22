@@ -10,7 +10,11 @@ data object CatalogKey : NavKey
 data class DetailsKey(val breedId: String, val referenceImageId: String) : NavKey
 
 @Serializable
-data object AccountKey : NavKey
+data object AccountKey : NavDeepLinkRecipeKey {
+    override val parent: NavKey = CatalogKey
+    override val deeplinkUrl: String = EMAIL_CHANGE_SUCCESS_URL
+    override val name: String = "account"
+}
 
 @Serializable
 data object ForgotPasswordKey : NavKey

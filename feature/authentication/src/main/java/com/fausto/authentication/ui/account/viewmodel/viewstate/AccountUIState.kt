@@ -21,14 +21,8 @@ data class AccountUIState(
     val alertDialogForDeleteAccountState: Boolean = false,
     val isPasswordVisible: Boolean = false,
     val formState: FormState = FormState(),
-    val isSessionExpired: Boolean = false,
-    val accountUIChannel: Channel<AccountUIChannel> = Channel()
 )
 
 enum class AccountErrorType {
     TOKEN_EXPIRED, USER_NOT_FOUND
-}
-
-sealed interface AccountUIChannel {
-    object NavigateToLoginScreen : AccountUIChannel
 }

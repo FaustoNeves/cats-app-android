@@ -29,18 +29,6 @@ fun AccountRoute(
         accountViewModel.loadUserProfile()
     }
 
-    LaunchedEffect(
-        accountUIState.accountUIChannel,
-    ) {
-        accountUIState.accountUIChannel.receiveAsFlow().collectLatest { event ->
-            when (event) {
-                AccountUIChannel.NavigateToLoginScreen -> {
-                    onLogin()
-                }
-            }
-        }
-    }
-
     AccountScreen(
         modifier = modifier,
         uiState = accountUIState,

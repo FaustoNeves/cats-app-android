@@ -1,7 +1,6 @@
 package com.fausto.cats.ui
 
 import android.net.Uri
-import android.util.Log
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -19,11 +18,13 @@ import com.fausto.cats.navigation.MainNavHost
 import com.fausto.cats.navigation.bottomBarItems
 import com.fausto.cats.navigation.topLevelDestinations
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
+import com.fausto.deeplink.AccountKey
 import com.fausto.deeplink.CatalogKey
 import com.fausto.deeplink.DeepLinkMatcher
 import com.fausto.deeplink.DeepLinkPatterns
 import com.fausto.deeplink.DeepLinkRequest
 import com.fausto.deeplink.KeyDecoder
+import com.fausto.deeplink.LoginKey
 import com.fausto.deeplink.buildBackStack
 import com.fausto.deeplink.deepLinkPatterns
 import com.fausto.deeplink.navigateUp
@@ -40,10 +41,11 @@ fun MainContainer(
 ) {
     val deepLinkNavKey = deepLinkUri?.let {
         val request = DeepLinkRequest(it)
-        val match = DeepLinkPatterns(uiState.isAuthenticated).deepLinkPatterns()
-            .firstNotNullOfOrNull { pattern ->
-                DeepLinkMatcher(request, pattern).match()
-            }
+        val match =
+            uiState.isAuthenticated?.let { isAuthenticated -> DeepLinkPatterns(isAuthenticated) }
+                ?.deepLinkPatterns()?.firstNotNullOfOrNull { pattern ->
+                    DeepLinkMatcher(request, pattern).match()
+                }
         match?.let {
             KeyDecoder(match.args).decodeSerializableValue(match.serializer)
         }
@@ -56,10 +58,23 @@ fun MainContainer(
     val navBackStack: NavBackStack<NavKey> =
         rememberNavBackStack(*(syntheticBackStack.toTypedArray()))
 
-    LaunchedEffect(deepLinkUri) {
+    LaunchedEffect(deepLinkUri, uiState.isAuthenticated) {
         if (deepLinkUri != null) {
             navBackStack.clear()
             navBackStack.addAll(syntheticBackStack.toTypedArray())
+        }
+        uiState.isAuthenticated?.let { isUserAuthenticated ->
+            if (isUserAuthenticated) {
+                if (navBackStack.last().javaClass == LoginKey().javaClass) {
+                    navBackStack.removeIf { navKey -> navKey.javaClass == LoginKey().javaClass }
+                    navBackStack.add(AccountKey)
+                }
+            } else {
+                if (navBackStack.last().javaClass == AccountKey.javaClass) {
+                    navBackStack.removeLastOrNull()
+                    navBackStack.add(LoginKey())
+                }
+            }
         }
     }
 
@@ -72,23 +87,27 @@ fun MainContainer(
     }, bottomBar = {
         topLevelDestinations.any { topLevelDestination -> topLevelDestination.javaClass == navBackStack.last().javaClass }
             .let { isTopLevelNavigation ->
-                if (isTopLevelNavigation) BottomNavigationBar(
-                    availableRoutes = bottomBarItems(
-                        isAuthenticated = uiState.isAuthenticated, navBackStack = navBackStack
-                    ),
-                )
+                if (isTopLevelNavigation) uiState.isAuthenticated?.let {
+                    BottomNavigationBar(
+                        availableRoutes = bottomBarItems(
+                            isAuthenticated = it, navBackStack = navBackStack
+                        ),
+                    )
+                }
             }
     }, content = { paddingValues ->
-        MainNavHost(
-            modifier = Modifier.padding(paddingValues),
-            snackbarHostState = snackbarHostState,
-            navBackStack = navBackStack,
-            onBackAction = {
-                navBackStack.navigateUp(
-                    activity!!, context
-                )
-            },
-            isAuthenticated = uiState.isAuthenticated,
-        )
+        uiState.isAuthenticated?.let {
+            MainNavHost(
+                modifier = Modifier.padding(paddingValues),
+                snackbarHostState = snackbarHostState,
+                navBackStack = navBackStack,
+                onBackAction = {
+                    navBackStack.navigateUp(
+                        activity!!, context
+                    )
+                },
+                isAuthenticated = it,
+            )
+        }
     })
 }

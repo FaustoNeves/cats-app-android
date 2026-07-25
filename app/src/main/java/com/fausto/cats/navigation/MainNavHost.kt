@@ -42,7 +42,7 @@ fun MainNavHost(
     snackbarHostState: SnackbarHostState,
     navBackStack: NavBackStack<NavKey>,
     onBackAction: () -> Unit,
-    isAuthenticated: Boolean
+    isAuthenticated: Boolean,
 ) {
     NavDisplay(
         modifier = modifier,
@@ -74,14 +74,18 @@ fun MainNavHost(
                     })
             }
             entry<AccountKey> {
-                AccountRoute(onLogin = {
-                    navBackStack.removeLastOrNull()
-                    navBackStack.add(LoginKey())
-                }, onEditAccount = { userEmail ->
-                    navBackStack.add(EditAccountKey(userEmail = userEmail))
-                }, onBackButtonAction = {
-                    onBackAction()
-                })
+                AccountRoute(
+                    onLogin = {
+                        navBackStack.removeLastOrNull()
+                        navBackStack.add(LoginKey())
+                    },
+                    onEditAccount = { userEmail ->
+                        navBackStack.add(EditAccountKey(userEmail = userEmail))
+                    },
+                    onBackButtonAction = {
+                        onBackAction()
+                    },
+                )
             }
             entry<LoginKey> { loginKey ->
                 val viewModel =
@@ -90,15 +94,15 @@ fun MainNavHost(
                     })
                 LoginRoute(
                     loginViewModel = viewModel, onLoginSuccess = {
-                    navBackStack.removeLastOrNull()
-                    navBackStack.add(AccountKey)
-                }, onRegister = {
-                    navBackStack.add(RegisterKey)
-                }, onForgotPassword = {
-                    navBackStack.add(ForgotPasswordKey)
-                }, onBackButtonAction = {
-                    onBackAction()
-                }, snackbarHostState = snackbarHostState
+                        navBackStack.removeLastOrNull()
+                        navBackStack.add(AccountKey)
+                    }, onRegister = {
+                        navBackStack.add(RegisterKey)
+                    }, onForgotPassword = {
+                        navBackStack.add(ForgotPasswordKey)
+                    }, onBackButtonAction = {
+                        onBackAction()
+                    }, snackbarHostState = snackbarHostState
                 )
             }
             entry<RegisterKey> {

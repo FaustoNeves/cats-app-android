@@ -6,7 +6,6 @@ import com.fausto.authentication.domain.usecase.DeleteUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
-import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
@@ -16,6 +15,7 @@ import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -160,7 +160,6 @@ class AccountViewModel @Inject constructor(
             when (val response =
                 deleteUserProfileUseCase.deleteUserProfile(currentPassword = _accountUIState.value.inputPassword)) {
                 is ResultWrapper.Success -> {
-                    tokenRepository.clearToken()
                     _accountUIState.update {
                         it.copy(
                             isProfileAvailable = false,
@@ -168,8 +167,8 @@ class AccountViewModel @Inject constructor(
                             alertDialogForDeleteAccountState = false
                         )
                     }
-                    startCountdown()
-                    _accountUIState.value.accountUIChannel.send(AccountUIChannel.NavigateToLoginScreen)
+                    startCountdown().join()
+                    tokenRepository.clearToken()
                 }
 
                 is ResultWrapper.Error -> {
@@ -187,8 +186,8 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun startCountdown() {
-        viewModelScope.launch {
+    fun startCountdown(): Job {
+        return viewModelScope.launch {
             var currentCountdown = _accountUIState.value.accountDeletedCountdown
             while (currentCountdown > _accountUIState.value.accountDeletedCountdownEnd) {
                 _accountUIState.update { it.copy(accountDeletedCountdown = currentCountdown) }
@@ -201,7 +200,6 @@ class AccountViewModel @Inject constructor(
     fun navigateToLoginScreen() {
         viewModelScope.launch {
             tokenRepository.clearToken()
-            _accountUIState.value.accountUIChannel.send(AccountUIChannel.NavigateToLoginScreen)
         }
     }
 }

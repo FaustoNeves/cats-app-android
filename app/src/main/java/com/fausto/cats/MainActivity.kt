@@ -20,18 +20,15 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * When entering in account screen (logged in), the screen is blank for a few moments, taking too long to display data
-     *
-     * Forgot password screen setforms doesn't have a formState, understand why
-     *
-     * Edit account screen
+     * Edit password screen
      *
      * Add structure for invalid deeplink
+     *
+     * A second hot deeplink won't work properly because, onCreate will not be called twice
      *
      * Allow images to be favorited
      * Add favorite section in navigation bar
      * Only authenticated users can favorite
-     *
      * */
     private var deepLink by mutableStateOf<Uri?>(null)
 
@@ -53,6 +50,10 @@ class MainActivity : ComponentActivity() {
                     snackbarHostState = remember { SnackbarHostState() },
                     isNewTask = isNewTask,
                 )
+                /**
+                 * Search for a "better" solution
+                 * */
+                deepLink = null
             }
         }
     }

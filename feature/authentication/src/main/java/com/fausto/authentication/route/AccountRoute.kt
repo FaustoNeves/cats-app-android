@@ -1,38 +1,26 @@
 package com.fausto.authentication.route
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fausto.authentication.ui.account.screen.AccountScreen
 import com.fausto.authentication.ui.account.viewmodel.AccountViewModel
-import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.receiveAsFlow
 
 @Composable
 fun AccountRoute(
     modifier: Modifier = Modifier,
     accountViewModel: AccountViewModel = hiltViewModel(),
-    onLogin: () -> Unit,
     onEditAccount: (String) -> Unit,
     onBackButtonAction: () -> Unit,
 ) {
     val accountUIState by accountViewModel.accountUIState.collectAsStateWithLifecycle()
-    LifecycleEventEffect(
-        event = Lifecycle.Event.ON_RESUME
-    ) {
-        accountViewModel.loadUserProfile()
-    }
 
     AccountScreen(
         modifier = modifier,
         uiState = accountUIState,
-        navigateToLoginScreen = {
+        onNavigateToLoginScreen = {
             accountViewModel.navigateToLoginScreen()
         },
         onEditAccount = { userEmail -> onEditAccount(userEmail) },

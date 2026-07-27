@@ -95,7 +95,6 @@ private fun SetForms(
     Spacer(modifier = Modifier.height(8.dp))
     Text(stringResource(password_text_field_label))
     PasswordOutlinedTextField(
-        modifier = Modifier,
         userInput = passwordInput,
         onValueChange = updatePasswordInput,
         passwordVisible = isPasswordVisible,

@@ -33,7 +33,7 @@ import com.fausto.texts.R
 internal fun AccountScreen(
     modifier: Modifier = Modifier,
     uiState: AccountUIState,
-    navigateToLoginScreen: () -> Unit,
+    onNavigateToLoginScreen: () -> Unit,
     onEditAccount: (String) -> Unit,
     onDeleteAccount: () -> Unit,
     onBackButtonAction: () -> Unit,
@@ -53,7 +53,7 @@ internal fun AccountScreen(
             ProfileAvailableState(
                 setShowAlertDialogForNamingSetState = setShowAlertDialogForNamingSetState,
                 setShowDialogForDeleteAccountState = setShowDialogForDeleteAccountState,
-                onLogout = navigateToLoginScreen,
+                onLogout = onNavigateToLoginScreen,
                 onEditAccount = onEditAccount,
                 userEmail = it,
                 userName = uiState.userName,
@@ -91,7 +91,7 @@ internal fun AccountScreen(
             )
         }
         if (uiState.errorMessage.isNotEmpty()) ErrorState(
-            navigateToLoginScreen,
+            onNavigateToLoginScreen,
             uiState.errorMessage,
             uiState.errorType,
         )

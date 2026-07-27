@@ -41,3 +41,6 @@ data class EditAccountKey(val userEmail: String) : NavKey
 
 @Serializable
 data class ChangeEmailKey(val userEmail: String) : NavKey
+
+@Serializable
+data object ChangePasswordKey : NavKey

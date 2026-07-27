@@ -34,6 +34,10 @@ class AccountViewModel @Inject constructor(
     private val _accountUIState = MutableStateFlow(AccountUIState())
     val accountUIState: StateFlow<AccountUIState> = _accountUIState
 
+    init {
+        loadUserProfile()
+    }
+
     fun updateNameInput(input: String) {
         clearFormError(NAME_FIELD)
         _accountUIState.update { it.copy(inputUserName = input) }
@@ -78,7 +82,7 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun loadUserProfile() {
+    private fun loadUserProfile() {
         viewModelScope.launch {
             _accountUIState.update { it.copy(isLoading = true) }
             when (val response = userProfileUseCase.userProfile()) {

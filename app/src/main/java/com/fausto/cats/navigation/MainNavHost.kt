@@ -75,10 +75,6 @@ fun MainNavHost(
             }
             entry<AccountKey> {
                 AccountRoute(
-                    onLogin = {
-                        navBackStack.removeLastOrNull()
-                        navBackStack.add(LoginKey())
-                    },
                     onEditAccount = { userEmail ->
                         navBackStack.add(EditAccountKey(userEmail = userEmail))
                     },

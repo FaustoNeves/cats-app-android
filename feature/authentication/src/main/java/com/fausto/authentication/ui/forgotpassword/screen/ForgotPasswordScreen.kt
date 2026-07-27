@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPasswordUIState
+import com.fausto.common.constants.EMAIL_FIELD
+import com.fausto.common.state.FormState
 import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
@@ -44,7 +46,8 @@ fun ForgotPasswordScreen(
             if (uiState.successMessage.isNullOrEmpty()) SetForms(
                 emailInput = uiState.emailInput,
                 updateEmailInput = updateEmailInput,
-                onSendPasswordResetEmail = onSendPasswordResetEmail
+                onSendPasswordResetEmail = onSendPasswordResetEmail,
+                formState = uiState.formState
             )
             if (uiState.isLoading) LoadingState()
             uiState.successMessage?.let {
@@ -64,15 +67,20 @@ fun ForgotPasswordScreen(
 
 @Composable
 private fun SetForms(
-    emailInput: String, updateEmailInput: (String) -> Unit, onSendPasswordResetEmail: () -> Unit
+    emailInput: String,
+    updateEmailInput: (String) -> Unit,
+    onSendPasswordResetEmail: () -> Unit,
+    formState: FormState
 ) {
     Text(stringResource(R.string.forgot_password_inform_registered_email))
     Spacer(modifier = Modifier.height(8.dp))
     RegularOutlinedTextField(
         userInput = emailInput,
         onValueChange = updateEmailInput,
+        label = { Text(stringResource(R.string.forgot_password_email_field)) },
+        supportingText = formState.getErrorMessage(EMAIL_FIELD),
         isEmailField = true,
-        label = { Text(stringResource(R.string.forgot_password_email_field)) })
+    )
     Spacer(modifier = Modifier.height(8.dp))
     Button(onClick = { onSendPasswordResetEmail() }, content = {
         Text(stringResource(R.string.forgot_password_confirm))

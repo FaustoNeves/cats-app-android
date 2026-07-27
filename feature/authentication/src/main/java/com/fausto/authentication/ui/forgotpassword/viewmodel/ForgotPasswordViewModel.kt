@@ -4,7 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.ForgotPasswordUseCase
 import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPasswordUIState
+import com.fausto.common.constants.EMAIL_FIELD
+import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FormState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +23,7 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
     val forgotPasswordUIState: StateFlow<ForgotPasswordUIState> = _forgotPasswordUIState
 
     fun updateEmailInput(input: String) {
+        clearFormError(EMAIL_FIELD)
         _forgotPasswordUIState.update {
             it.copy(emailInput = input)
         }
@@ -41,6 +45,14 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
         }
     }
 
+    fun clearFormError(field: String) {
+        if (_forgotPasswordUIState.value.formState.hasError(field)) _forgotPasswordUIState.update {
+            it.copy(
+                formState = FormState()
+            )
+        }
+    }
+
     fun sendPasswordEmailVerification() {
         viewModelScope.launch {
             _forgotPasswordUIState.update { it.copy(isLoading = true) }
@@ -49,7 +61,9 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
                 is ResultWrapper.Error -> {
                     _forgotPasswordUIState.update {
                         it.copy(
-                            isLoading = false, errorMessage = response.message
+                            isLoading = false,
+                            errorMessage = if (response.code != VALIDATION_ERROR) response.message else null,
+                            formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
                         )
                     }
                 }

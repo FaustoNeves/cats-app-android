@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NEW_EMAIL_FIELD
@@ -61,7 +62,11 @@ fun ChangeEmailScreen(
                 onChangeEmail = onChangeEmail,
             )
             Spacer(Modifier.height(18.dp))
-            if (uiState.errorMessage != null) ErrorState(errorMessage = uiState.errorMessage)
+            if (uiState.errorType != null) ErrorState(
+                errorType = uiState.errorType,
+                errorMessage = uiState.errorMessage,
+                errorMessageInDialog = uiState.errorMessageInDialog
+            )
             if (uiState.successMessage != null) SuccessState(
                 successMessage = uiState.successMessage,
                 currentCountdown = uiState.currentCountdown,
@@ -80,7 +85,9 @@ private fun LoadingState() {
 
 @Composable
 private fun ErrorState(
+    errorType: AccountErrorType,
     errorMessage: String,
+    errorMessageInDialog: String,
 ) {
     Text(errorMessage)
 }

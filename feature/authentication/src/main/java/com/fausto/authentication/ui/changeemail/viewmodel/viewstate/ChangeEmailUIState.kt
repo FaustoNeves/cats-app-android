@@ -5,7 +5,9 @@ import com.fausto.common.state.FormState
 data class ChangeEmailUIState(
     val isLoading: Boolean = false,
     val successMessage: String? = null,
+    val errorType: AccountErrorType? = null,
     val errorMessage: String? = null,
+    var errorMessageInDialog: String? = null,
     val currentEmail: String = "",
     val emailInput: String = "",
     val passwordInput: String = "",
@@ -16,3 +18,7 @@ data class ChangeEmailUIState(
     val requestAgainAvailable: Boolean = false,
     val formState: FormState = FormState(),
 )
+
+enum class AccountErrorType {
+    TOKEN_EXPIRED, USER_NOT_FOUND, INVALID_PASSWORD, VALIDATION_ERROR
+}

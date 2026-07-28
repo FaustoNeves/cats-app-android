@@ -4,8 +4,8 @@ import com.fausto.common.state.FormState
 
 data class AccountUIState(
     val isLoading: Boolean = false,
-    var errorMessage: String = "",
     val errorType: AccountErrorType? = null,
+    var errorMessage: String = "",
     var errorMessageInDialog: String? = null,
     var isDialogDisabled: Boolean = false,
     val isProfileAvailable: Boolean? = null,

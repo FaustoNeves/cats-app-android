@@ -77,7 +77,6 @@ internal fun AccountScreen(
             ShowDialogForDeleteAccount(
                 setShowDialogState = {
                     setShowDialogForDeleteAccountState()
-                    onCloseDialog()
                 },
                 inputConfirmPassword = uiState.inputPassword,
                 updateConfirmPasswordInput = updateConfirmPasswordInput,

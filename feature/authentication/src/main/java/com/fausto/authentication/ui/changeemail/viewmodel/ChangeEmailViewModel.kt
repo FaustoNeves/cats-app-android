@@ -3,9 +3,14 @@ package com.fausto.authentication.ui.changeemail.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.UpdateEmailUseCase
+import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.common.constants.INVALID_PASSWORD
 import com.fausto.common.constants.NEW_EMAIL_FIELD
+import com.fausto.common.constants.TOKEN_EXPIRED
+import com.fausto.common.constants.USER_NOT_FOUND
+import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.deeplink.ChangeEmailKey
@@ -105,12 +110,51 @@ class ChangeEmailViewModel @AssistedInject constructor(
                         it.copy(
                             isLoading = false,
                             successMessage = null,
-                            errorMessage = response.message,
-                            formState = FormState(
-                                formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
-                                    formFieldErrorMessage.field to formFieldErrorMessage.description
-                                })
                         )
+                    }
+                    when (response.code) {
+                        TOKEN_EXPIRED -> {
+                            _changeEmailUIState.update {
+                                it.copy(
+                                    errorType = AccountErrorType.TOKEN_EXPIRED,
+                                    errorMessageInDialog = response.message,
+                                    formState = FormState()
+                                )
+                            }
+                        }
+
+                        USER_NOT_FOUND -> {
+                            _changeEmailUIState.update {
+                                it.copy(
+                                    errorType = AccountErrorType.USER_NOT_FOUND,
+                                    errorMessageInDialog = response.message,
+                                    formState = FormState()
+                                )
+                            }
+                        }
+
+                        INVALID_PASSWORD -> {
+                            _changeEmailUIState.update {
+                                it.copy(
+                                    errorType = AccountErrorType.INVALID_PASSWORD,
+                                    errorMessage = response.message,
+                                    formState = FormState()
+                                )
+                            }
+                        }
+
+                        VALIDATION_ERROR -> {
+                            _changeEmailUIState.update {
+                                it.copy(
+                                    errorType = AccountErrorType.VALIDATION_ERROR,
+                                    errorMessage = response.message,
+                                    formState = FormState(
+                                        formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                            formFieldErrorMessage.field to formFieldErrorMessage.description
+                                        })
+                                )
+                            }
+                        }
                     }
                 }
             }

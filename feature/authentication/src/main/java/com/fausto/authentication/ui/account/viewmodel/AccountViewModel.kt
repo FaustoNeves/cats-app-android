@@ -145,8 +145,8 @@ class AccountViewModel @Inject constructor(
                         TOKEN_EXPIRED -> {
                             _accountUIState.update {
                                 it.copy(
-                                    errorMessage = response.message,
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
+                                    errorMessage = response.message,
                                     alertDialogForNamingSetState = false,
                                 )
                             }
@@ -155,8 +155,8 @@ class AccountViewModel @Inject constructor(
                         USER_NOT_FOUND -> {
                             _accountUIState.update {
                                 it.copy(
-                                    errorMessage = response.message,
                                     errorType = AccountErrorType.USER_NOT_FOUND,
+                                    errorMessage = response.message,
                                     alertDialogForNamingSetState = false
                                 )
                             }
@@ -206,8 +206,8 @@ class AccountViewModel @Inject constructor(
                         TOKEN_EXPIRED -> {
                             _accountUIState.update {
                                 it.copy(
-                                    errorMessage = response.message,
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
+                                    errorMessage = response.message,
                                     alertDialogForDeleteAccountState = false,
                                 )
                             }
@@ -216,8 +216,8 @@ class AccountViewModel @Inject constructor(
                         USER_NOT_FOUND -> {
                             _accountUIState.update {
                                 it.copy(
-                                    errorMessage = response.message,
                                     errorType = AccountErrorType.USER_NOT_FOUND,
+                                    errorMessage = response.message,
                                     alertDialogForDeleteAccountState = false,
                                 )
                             }

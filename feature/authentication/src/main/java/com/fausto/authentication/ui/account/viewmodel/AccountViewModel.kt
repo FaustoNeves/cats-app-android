@@ -8,9 +8,11 @@ import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.common.constants.INVALID_PASSWORD
 import com.fausto.common.constants.NAME_FIELD
 import com.fausto.common.constants.TOKEN_EXPIRED
 import com.fausto.common.constants.USER_NOT_FOUND
+import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.persistence.repository.TokenRepository
@@ -58,14 +60,6 @@ class AccountViewModel @Inject constructor(
 
     fun togglePasswordVisibility() {
         _accountUIState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
-    }
-
-    fun clearNameInput() {
-        _accountUIState.update { it.copy(inputUserName = it.userName ?: "") }
-    }
-
-    fun clearPasswordInput() {
-        _accountUIState.update { it.copy(inputPassword = "") }
     }
 
     private fun clearFormError(field: String) {
@@ -142,13 +136,44 @@ class AccountViewModel @Inject constructor(
                 }
 
                 is ResultWrapper.Error -> {
-                    if (response.formFieldErrorMessage.isNotEmpty()) _accountUIState.update {
+                    _accountUIState.update {
                         it.copy(
-                            isDialogDisabled = false, formState = FormState(
-                                formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
+                            isDialogDisabled = false,
                         )
                     }
-                    else _accountUIState.update { it.copy(errorMessageInDialog = response.message) }
+                    when (response.code) {
+                        TOKEN_EXPIRED -> {
+                            _accountUIState.update {
+                                it.copy(
+                                    errorMessage = response.message,
+                                    errorType = AccountErrorType.TOKEN_EXPIRED,
+                                    alertDialogForNamingSetState = false,
+                                )
+                            }
+                        }
+
+                        USER_NOT_FOUND -> {
+                            _accountUIState.update {
+                                it.copy(
+                                    errorMessage = response.message,
+                                    errorType = AccountErrorType.USER_NOT_FOUND,
+                                    alertDialogForNamingSetState = false
+                                )
+                            }
+                        }
+
+                        VALIDATION_ERROR -> {
+                            _accountUIState.update {
+                                it.copy(
+                                    errorType = null,
+                                    errorMessageInDialog = if (response.formFieldErrorMessage.isEmpty()) response.message else null,
+                                    formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                        formFieldErrorMessage.field to formFieldErrorMessage.description
+                                    })
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -177,14 +202,46 @@ class AccountViewModel @Inject constructor(
 
                 is ResultWrapper.Error -> {
                     _accountUIState.update { it.copy(isDialogDisabled = false) }
-                    if (response.formFieldErrorMessage.isNotEmpty()) _accountUIState.update {
-                        it.copy(
-                            formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
-                                formFieldErrorMessage.field to formFieldErrorMessage.description
-                            })
-                        )
+                    when (response.code) {
+                        TOKEN_EXPIRED -> {
+                            _accountUIState.update {
+                                it.copy(
+                                    errorMessage = response.message,
+                                    errorType = AccountErrorType.TOKEN_EXPIRED,
+                                    alertDialogForDeleteAccountState = false,
+                                )
+                            }
+                        }
+
+                        USER_NOT_FOUND -> {
+                            _accountUIState.update {
+                                it.copy(
+                                    errorMessage = response.message,
+                                    errorType = AccountErrorType.USER_NOT_FOUND,
+                                    alertDialogForDeleteAccountState = false,
+                                )
+                            }
+                        }
+
+                        VALIDATION_ERROR -> {
+                            _accountUIState.update {
+                                it.copy(
+                                    errorType = null,
+                                    formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                        formFieldErrorMessage.field to formFieldErrorMessage.description
+                                    }),
+                                )
+                            }
+                        }
+
+                        INVALID_PASSWORD -> {
+                            _accountUIState.update {
+                                it.copy(
+                                    errorType = null, errorMessageInDialog = response.message
+                                )
+                            }
+                        }
                     }
-                    else _accountUIState.update { it.copy(errorMessageInDialog = response.message) }
                 }
             }
         }
@@ -204,6 +261,19 @@ class AccountViewModel @Inject constructor(
     fun navigateToLoginScreen() {
         viewModelScope.launch {
             tokenRepository.clearToken()
+        }
+    }
+
+    fun onCloseDialog() {
+        _accountUIState.update {
+            it.copy(
+                errorType = null,
+                errorMessage = "",
+                errorMessageInDialog = null,
+                inputUserName = it.userName ?: "",
+                inputPassword = "",
+                formState = FormState(),
+            )
         }
     }
 }

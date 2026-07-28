@@ -1,7 +1,6 @@
 package com.fausto.authentication.ui.account.viewmodel.viewstate
 
 import com.fausto.common.state.FormState
-import kotlinx.coroutines.channels.Channel
 
 data class AccountUIState(
     val isLoading: Boolean = false,

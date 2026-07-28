@@ -38,13 +38,12 @@ internal fun AccountScreen(
     onDeleteAccount: () -> Unit,
     onBackButtonAction: () -> Unit,
     updateNameInput: (String) -> Unit,
-    clearNameInput: () -> Unit,
     updateConfirmPasswordInput: (String) -> Unit,
-    clearPasswordInput: () -> Unit,
     setShowAlertDialogForNamingSetState: () -> Unit,
     setShowDialogForDeleteAccountState: () -> Unit,
     togglePasswordVisibility: () -> Unit,
     onUpdateUserProfile: () -> Unit,
+    onCloseDialog: () -> Unit,
 ) {
     Column(modifier = modifier.padding(8.dp)) {
         Spacer(modifier = Modifier.height(24.dp))
@@ -62,13 +61,13 @@ internal fun AccountScreen(
         if (uiState.isAccountDeleted == true) AccountDeleteSuccessState(uiState.accountDeletedCountdown)
         if (uiState.alertDialogForNamingSetState) {
             ShowAlertDialogForNamingSet(
+                setShowDialogState = {
+                    setShowAlertDialogForNamingSetState()
+                    onCloseDialog()
+                },
                 inputUserName = uiState.inputUserName,
                 updateNameInput = updateNameInput,
                 onUpdateUserProfile = onUpdateUserProfile,
-                setShowDialogState = {
-                    setShowAlertDialogForNamingSetState()
-                    clearNameInput()
-                },
                 supportingText = uiState.formState.getErrorMessage(field = NAME_FIELD),
                 errorMessage = uiState.errorMessageInDialog,
                 isContentDisabled = uiState.isDialogDisabled,
@@ -78,7 +77,7 @@ internal fun AccountScreen(
             ShowDialogForDeleteAccount(
                 setShowDialogState = {
                     setShowDialogForDeleteAccountState()
-                    clearPasswordInput()
+                    onCloseDialog()
                 },
                 inputConfirmPassword = uiState.inputPassword,
                 updateConfirmPasswordInput = updateConfirmPasswordInput,
@@ -90,10 +89,8 @@ internal fun AccountScreen(
                 isContentDisabled = uiState.isDialogDisabled,
             )
         }
-        if (uiState.errorMessage.isNotEmpty()) ErrorState(
-            onNavigateToLoginScreen,
-            uiState.errorMessage,
-            uiState.errorType,
+        if (uiState.errorType != null) ErrorState(
+            onNavigateToLoginScreen, uiState.errorMessage, uiState.errorType
         )
         if (uiState.isLoading) LoadingState()
     }
@@ -102,6 +99,38 @@ internal fun AccountScreen(
 @Composable
 private fun LoadingState() {
     IndeterminateCircularIndicator()
+}
+
+@Composable
+private fun ErrorState(
+    navigateToLoginScreen: () -> Unit,
+    message: String,
+    errorType: AccountErrorType? = null,
+) {
+    var title: String?
+    var confirmButtonText: String?
+    when (errorType) {
+        AccountErrorType.TOKEN_EXPIRED -> {
+            title = stringResource(R.string.account_expired_session_title)
+            confirmButtonText = stringResource(R.string.account_expired_session_confirm_button)
+        }
+
+        AccountErrorType.USER_NOT_FOUND -> {
+            title = stringResource(R.string.account_user_not_found_title)
+            confirmButtonText = stringResource(R.string.account_user_not_found_confirm_button)
+        }
+
+        null -> {
+            title = stringResource(R.string.account_user_error_title)
+            confirmButtonText = stringResource(R.string.account_user_error_confirm_button)
+        }
+    }
+    RegularDialog(
+        confirmButtonAction = navigateToLoginScreen,
+        title = title,
+        message = message,
+        confirmButtonText = confirmButtonText,
+    )
 }
 
 @Composable
@@ -173,10 +202,10 @@ private fun SectionItems(
 
 @Composable
 private fun ShowAlertDialogForNamingSet(
+    setShowDialogState: () -> Unit,
     inputUserName: String,
     updateNameInput: (String) -> Unit,
     onUpdateUserProfile: () -> Unit,
-    setShowDialogState: () -> Unit,
     supportingText: String?,
     errorMessage: String? = null,
     isContentDisabled: Boolean = false,
@@ -219,35 +248,5 @@ private fun ShowDialogForDeleteAccount(
         togglePasswordVisibility = togglePasswordVisibility,
         errorMessage = errorMessage,
         isContentDisabled = isContentDisabled
-    )
-}
-
-@Composable
-private fun ErrorState(
-    navigateToLoginScreen: () -> Unit, message: String, errorType: AccountErrorType? = null
-) {
-    var title: String?
-    var confirmButtonText: String?
-    when (errorType) {
-        AccountErrorType.TOKEN_EXPIRED -> {
-            title = stringResource(R.string.account_expired_session_title)
-            confirmButtonText = stringResource(R.string.account_expired_session_confirm_button)
-        }
-
-        AccountErrorType.USER_NOT_FOUND -> {
-            title = stringResource(R.string.account_user_not_found_title)
-            confirmButtonText = stringResource(R.string.account_user_not_found_confirm_button)
-        }
-
-        null -> {
-            title = stringResource(R.string.account_user_error_title)
-            confirmButtonText = stringResource(R.string.account_user_error_confirm_button)
-        }
-    }
-    RegularDialog(
-        confirmButtonAction = navigateToLoginScreen,
-        title = title,
-        message = message,
-        confirmButtonText = confirmButtonText,
     )
 }

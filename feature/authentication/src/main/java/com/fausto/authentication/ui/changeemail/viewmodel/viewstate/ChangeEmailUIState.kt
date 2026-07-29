@@ -7,7 +7,7 @@ data class ChangeEmailUIState(
     val successMessage: String? = null,
     val errorType: AccountErrorType? = null,
     val errorMessage: String? = null,
-    var errorMessageInDialog: String? = null,
+    val isErrorDialog: Boolean = false,
     val currentEmail: String = "",
     val emailInput: String = "",
     val passwordInput: String = "",

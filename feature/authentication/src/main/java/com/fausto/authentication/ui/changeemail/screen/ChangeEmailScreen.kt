@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
+import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NEW_EMAIL_FIELD
@@ -22,6 +22,7 @@ import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
+import com.fausto.designsystem.components.RegularDialog
 import com.fausto.designsystem.components.RegularOutlinedTextField
 import com.fausto.texts.R
 
@@ -33,6 +34,7 @@ fun ChangeEmailScreen(
     updatePasswordInput: (String) -> Unit,
     onChangeEmail: () -> Unit,
     togglePasswordVisibility: () -> Unit,
+    onClearSession: () -> Unit,
     onBackButtonAction: () -> Unit
 ) {
     LoadingOverlay(
@@ -43,7 +45,7 @@ fun ChangeEmailScreen(
             Card {
                 Column(modifier = modifier.padding(8.dp)) {
                     Text(
-                        text = "Email address",
+                        text = stringResource(R.string.change_email_current_address),
                         color = MaterialTheme.colorScheme.secondary,
                         style = MaterialTheme.typography.labelSmall
                     )
@@ -64,8 +66,8 @@ fun ChangeEmailScreen(
             Spacer(Modifier.height(18.dp))
             if (uiState.errorType != null) ErrorState(
                 errorType = uiState.errorType,
-                errorMessage = uiState.errorMessage,
-                errorMessageInDialog = uiState.errorMessageInDialog
+                errorMessage = uiState.errorMessage ?: "",
+                onClearSession = onClearSession
             )
             if (uiState.successMessage != null) SuccessState(
                 successMessage = uiState.successMessage,
@@ -85,11 +87,26 @@ private fun LoadingState() {
 
 @Composable
 private fun ErrorState(
-    errorType: AccountErrorType,
+    errorType: AccountErrorType?,
     errorMessage: String,
-    errorMessageInDialog: String,
+    onClearSession: () -> Unit,
 ) {
-    Text(errorMessage)
+    when (errorType) {
+        AccountErrorType.TOKEN_EXPIRED, AccountErrorType.USER_NOT_FOUND -> {
+            RegularDialog(
+                confirmButtonAction = onClearSession,
+                title = if (errorType == AccountErrorType.TOKEN_EXPIRED) stringResource(R.string.change_email_expired_session_title) else stringResource(
+                    R.string.change_email_user_not_found_title
+                ),
+                message = errorMessage,
+                confirmButtonText = stringResource(R.string.change_email_expired_session_confirm_button),
+            )
+        }
+
+        else -> {
+            Text(errorMessage)
+        }
+    }
 }
 
 @Composable

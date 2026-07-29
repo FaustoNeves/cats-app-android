@@ -20,8 +20,8 @@ fun AccountRoute(
     AccountScreen(
         modifier = modifier,
         uiState = accountUIState,
-        onNavigateToLoginScreen = {
-            accountViewModel.navigateToLoginScreen()
+        onClearSession = {
+            accountViewModel.clearSession()
         },
         onEditAccount = { userEmail -> onEditAccount(userEmail) },
         onDeleteAccount = { accountViewModel.deleteAccount() },

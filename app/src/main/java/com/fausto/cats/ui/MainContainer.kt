@@ -16,6 +16,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.fausto.cats.navigation.MainNavHost
 import com.fausto.cats.navigation.bottomBarItems
+import com.fausto.cats.navigation.protectedKeys
 import com.fausto.cats.navigation.topLevelDestinations
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
 import com.fausto.deeplink.AccountKey
@@ -70,9 +71,9 @@ fun MainContainer(
                     navBackStack.add(AccountKey)
                 }
             } else {
-                if (navBackStack.last().javaClass == AccountKey.javaClass) {
-                    navBackStack.removeLastOrNull()
-                    navBackStack.add(LoginKey())
+                if (protectedKeys.contains(navBackStack.last().javaClass)) {
+                    navBackStack.clear()
+                    navBackStack.addAll(listOf(CatalogKey, LoginKey()))
                 }
             }
         }

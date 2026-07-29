@@ -258,7 +258,7 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun navigateToLoginScreen() {
+    fun clearSession() {
         viewModelScope.launch {
             tokenRepository.clearToken()
         }

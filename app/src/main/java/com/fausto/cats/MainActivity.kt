@@ -21,8 +21,9 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
      * Deal with scenario when user session is expired. Send user back to log in screen:
-     *
      * Edit password screen
+     *
+     * Move all countdown stuff to core module (countdowns and resending timers)
      *
      * Add structure for invalid deeplink
      *

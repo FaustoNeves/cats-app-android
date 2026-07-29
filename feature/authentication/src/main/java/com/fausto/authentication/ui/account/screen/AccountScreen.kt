@@ -33,7 +33,7 @@ import com.fausto.texts.R
 internal fun AccountScreen(
     modifier: Modifier = Modifier,
     uiState: AccountUIState,
-    onNavigateToLoginScreen: () -> Unit,
+    onClearSession: () -> Unit,
     onEditAccount: (String) -> Unit,
     onDeleteAccount: () -> Unit,
     onBackButtonAction: () -> Unit,
@@ -52,7 +52,7 @@ internal fun AccountScreen(
             ProfileAvailableState(
                 setShowAlertDialogForNamingSetState = setShowAlertDialogForNamingSetState,
                 setShowDialogForDeleteAccountState = setShowDialogForDeleteAccountState,
-                onLogout = onNavigateToLoginScreen,
+                onClearSession = onClearSession,
                 onEditAccount = onEditAccount,
                 userEmail = it,
                 userName = uiState.userName,
@@ -89,7 +89,7 @@ internal fun AccountScreen(
             )
         }
         if (uiState.errorType != null) ErrorState(
-            onNavigateToLoginScreen, uiState.errorMessage, uiState.errorType
+            onClearSession, uiState.errorMessage, uiState.errorType
         )
         if (uiState.isLoading) LoadingState()
     }
@@ -143,7 +143,7 @@ private fun AccountDeleteSuccessState(accountDeletedCountdown: Int) {
 private fun ProfileAvailableState(
     setShowAlertDialogForNamingSetState: () -> Unit,
     setShowDialogForDeleteAccountState: () -> Unit,
-    onLogout: () -> Unit,
+    onClearSession: () -> Unit,
     onEditAccount: (String) -> Unit,
     userEmail: String,
     userName: String?,
@@ -160,13 +160,13 @@ private fun ProfileAvailableState(
         }, text = stringResource(R.string.account_provide_name))
     }
     Spacer(modifier = Modifier.height(24.dp))
-    SectionItems(userEmail, onLogout, onEditAccount, setShowDialogForDeleteAccountState)
+    SectionItems(userEmail, onClearSession, onEditAccount, setShowDialogForDeleteAccountState)
 }
 
 @Composable
 private fun SectionItems(
     userEmail: String,
-    onLogout: () -> Unit,
+    onClearSession: () -> Unit,
     onEditAccount: (String) -> Unit,
     setShowDialogForDeleteAccountState: () -> Unit,
 ) {
@@ -180,7 +180,7 @@ private fun SectionItems(
     )
     Spacer(modifier = Modifier.height(18.dp))
     SectionCard(
-        onClick = onLogout,
+        onClick = onClearSession,
         primaryIcon = Icons.AutoMirrored.Outlined.Logout,
         primaryIconContentDescription = stringResource(R.string.account_logout_icon_content_description),
         secondaryIcon = Icons.Outlined.ChevronRight,

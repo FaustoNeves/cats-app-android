@@ -17,5 +17,5 @@ fun ChangeEmailRoute(changeEmailViewModel: ChangeEmailViewModel, onBackButtonAct
         updatePasswordInput = { changeEmailViewModel.updatePasswordInput(it) },
         onChangeEmail = { changeEmailViewModel.changeEmail() },
         togglePasswordVisibility = { changeEmailViewModel.togglePasswordVisibility() },
-    )
+        onClearSession = { changeEmailViewModel.clearSession() })
 }

@@ -14,6 +14,7 @@ import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.deeplink.ChangeEmailKey
+import com.fausto.persistence.repository.TokenRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -26,7 +27,9 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = ChangeEmailViewModel.Factory::class)
 class ChangeEmailViewModel @AssistedInject constructor(
-    private val updateEmailUseCase: UpdateEmailUseCase, @Assisted private val navKey: ChangeEmailKey
+    private val updateEmailUseCase: UpdateEmailUseCase,
+    private val tokenRepository: TokenRepository,
+    @Assisted private val navKey: ChangeEmailKey
 ) : ViewModel() {
 
     @AssistedFactory
@@ -117,7 +120,8 @@ class ChangeEmailViewModel @AssistedInject constructor(
                             _changeEmailUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
-                                    errorMessageInDialog = response.message,
+                                    errorMessage = response.message,
+                                    isErrorDialog = true,
                                     formState = FormState()
                                 )
                             }
@@ -127,7 +131,8 @@ class ChangeEmailViewModel @AssistedInject constructor(
                             _changeEmailUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.USER_NOT_FOUND,
-                                    errorMessageInDialog = response.message,
+                                    errorMessage = response.message,
+                                    isErrorDialog = true,
                                     formState = FormState()
                                 )
                             }
@@ -138,6 +143,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.INVALID_PASSWORD,
                                     errorMessage = response.message,
+                                    isErrorDialog = false,
                                     formState = FormState()
                                 )
                             }
@@ -148,6 +154,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.VALIDATION_ERROR,
                                     errorMessage = response.message,
+                                    isErrorDialog = false,
                                     formState = FormState(
                                         formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
                                             formFieldErrorMessage.field to formFieldErrorMessage.description
@@ -158,6 +165,12 @@ class ChangeEmailViewModel @AssistedInject constructor(
                     }
                 }
             }
+        }
+    }
+
+    fun clearSession() {
+        viewModelScope.launch {
+            tokenRepository.clearToken()
         }
     }
 }

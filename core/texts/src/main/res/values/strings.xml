@@ -58,7 +58,8 @@
     <string name="edit_email_section_description">Change email</string>
     <string name="edit_password_section_description">Change password</string>
 
-    <!-- -->
+    <!-- Change email -->
+    <string name="change_email_current_address">Current email address</string>
     <string name="change_email_title">Inform your new email</string>
     <string name="change_email_password">We need your password in order to proceed</string>
     <string name="change_email_email_label">Email</string>
@@ -67,6 +68,9 @@
     <string name="change_email_request_countdown">You may try again in %s</string>
     <string name="change_email_request_again_available">You may request another verification</string>
     <string name="change_email_request_again">Request</string>
+    <string name="change_email_expired_session_title">Time out</string>
+    <string name="change_email_user_not_found_title">User not found</string>
+    <string name="change_email_expired_session_confirm_button">Log in</string>
 
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>

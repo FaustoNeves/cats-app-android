@@ -59,7 +59,7 @@ internal fun AccountScreen(
             )
         }
         if (uiState.isAccountDeleted == true) AccountDeleteSuccessState(uiState.accountDeletedCountdown)
-        if (uiState.alertDialogForNamingSetState) {
+        if (uiState.namingSetAlertDialogVisible) {
             ShowAlertDialogForNamingSet(
                 setShowDialogState = {
                     setShowAlertDialogForNamingSetState()
@@ -70,10 +70,10 @@ internal fun AccountScreen(
                 onUpdateUserProfile = onUpdateUserProfile,
                 supportingText = uiState.formState.getErrorMessage(field = NAME_FIELD),
                 errorMessage = uiState.errorMessageInDialog,
-                isContentDisabled = uiState.isDialogDisabled,
+                isContentDisabled = uiState.isDialogEnabled,
             )
         }
-        if (uiState.alertDialogForDeleteAccountState) {
+        if (uiState.deleteAccountAlertDialogVisible) {
             ShowDialogForDeleteAccount(
                 setShowDialogState = {
                     setShowDialogForDeleteAccountState()
@@ -85,7 +85,7 @@ internal fun AccountScreen(
                 onDeleteAccount = onDeleteAccount,
                 supportingText = uiState.formState.getErrorMessage(field = CURRENT_PASSWORD_FIELD),
                 errorMessage = uiState.errorMessageInDialog,
-                isContentDisabled = uiState.isDialogDisabled,
+                isContentDisabled = uiState.isDialogEnabled,
             )
         }
         if (uiState.errorType != null) ErrorState(
@@ -103,7 +103,7 @@ private fun LoadingState() {
 @Composable
 private fun ErrorState(
     navigateToLoginScreen: () -> Unit,
-    message: String,
+    message: String?,
     errorType: AccountErrorType? = null,
 ) {
     var title: String?

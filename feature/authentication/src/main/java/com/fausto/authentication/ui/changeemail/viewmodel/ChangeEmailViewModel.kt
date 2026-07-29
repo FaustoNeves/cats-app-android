@@ -60,7 +60,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
         _changeEmailUIState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
     }
 
-    fun clearFormError(field: String) {
+    private fun clearFormError(field: String) {
         _changeEmailUIState.update {
             it.copy(
                 formState = FormState(
@@ -121,7 +121,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
                                     errorMessage = response.message,
-                                    isErrorDialog = true,
+                                    errorDialogVisible = true,
                                     formState = FormState()
                                 )
                             }
@@ -132,7 +132,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.USER_NOT_FOUND,
                                     errorMessage = response.message,
-                                    isErrorDialog = true,
+                                    errorDialogVisible = true,
                                     formState = FormState()
                                 )
                             }
@@ -143,7 +143,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.INVALID_PASSWORD,
                                     errorMessage = response.message,
-                                    isErrorDialog = false,
+                                    errorDialogVisible = false,
                                     formState = FormState()
                                 )
                             }
@@ -154,7 +154,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.VALIDATION_ERROR,
                                     errorMessage = response.message,
-                                    isErrorDialog = false,
+                                    errorDialogVisible = false,
                                     formState = FormState(
                                         formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
                                             formFieldErrorMessage.field to formFieldErrorMessage.description

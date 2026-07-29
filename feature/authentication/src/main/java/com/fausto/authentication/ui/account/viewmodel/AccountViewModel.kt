@@ -51,11 +51,11 @@ class AccountViewModel @Inject constructor(
     }
 
     fun setShowAlertDialogForNamingSetState() {
-        _accountUIState.update { it.copy(alertDialogForNamingSetState = !it.alertDialogForNamingSetState) }
+        _accountUIState.update { it.copy(namingSetAlertDialogVisible = !it.namingSetAlertDialogVisible) }
     }
 
     fun setShowDialogForDeleteAccountState() {
-        _accountUIState.update { it.copy(alertDialogForDeleteAccountState = !it.alertDialogForDeleteAccountState) }
+        _accountUIState.update { it.copy(deleteAccountAlertDialogVisible = !it.deleteAccountAlertDialogVisible) }
     }
 
     fun togglePasswordVisibility() {
@@ -84,7 +84,7 @@ class AccountViewModel @Inject constructor(
                     _accountUIState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = "",
+                            errorMessage = null,
                             isProfileAvailable = true,
                             userEmail = response.data.email,
                             userName = response.data.name,
@@ -121,7 +121,7 @@ class AccountViewModel @Inject constructor(
         viewModelScope.launch {
             _accountUIState.update {
                 it.copy(
-                    isDialogDisabled = true, formState = FormState(), errorMessageInDialog = null
+                    isDialogEnabled = true, formState = FormState(), errorMessageInDialog = null
                 )
             }
             when (val response =
@@ -129,7 +129,7 @@ class AccountViewModel @Inject constructor(
                 is ResultWrapper.Success -> {
                     _accountUIState.update {
                         it.copy(
-                            isDialogDisabled = false, alertDialogForNamingSetState = false
+                            isDialogEnabled = false, namingSetAlertDialogVisible = false
                         )
                     }
                     loadUserProfile()
@@ -138,7 +138,7 @@ class AccountViewModel @Inject constructor(
                 is ResultWrapper.Error -> {
                     _accountUIState.update {
                         it.copy(
-                            isDialogDisabled = false,
+                            isDialogEnabled = false,
                         )
                     }
                     when (response.code) {
@@ -147,7 +147,7 @@ class AccountViewModel @Inject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
                                     errorMessage = response.message,
-                                    alertDialogForNamingSetState = false,
+                                    namingSetAlertDialogVisible = false,
                                 )
                             }
                         }
@@ -157,7 +157,7 @@ class AccountViewModel @Inject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.USER_NOT_FOUND,
                                     errorMessage = response.message,
-                                    alertDialogForNamingSetState = false
+                                    namingSetAlertDialogVisible = false
                                 )
                             }
                         }
@@ -183,7 +183,7 @@ class AccountViewModel @Inject constructor(
         viewModelScope.launch {
             _accountUIState.update {
                 it.copy(
-                    isDialogDisabled = true, formState = FormState(), errorMessageInDialog = null
+                    isDialogEnabled = true, formState = FormState(), errorMessageInDialog = null
                 )
             }
             when (val response =
@@ -193,7 +193,7 @@ class AccountViewModel @Inject constructor(
                         it.copy(
                             isProfileAvailable = false,
                             isAccountDeleted = true,
-                            alertDialogForDeleteAccountState = false
+                            deleteAccountAlertDialogVisible = false
                         )
                     }
                     startCountdown().join()
@@ -201,14 +201,14 @@ class AccountViewModel @Inject constructor(
                 }
 
                 is ResultWrapper.Error -> {
-                    _accountUIState.update { it.copy(isDialogDisabled = false) }
+                    _accountUIState.update { it.copy(isDialogEnabled = false) }
                     when (response.code) {
                         TOKEN_EXPIRED -> {
                             _accountUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
                                     errorMessage = response.message,
-                                    alertDialogForDeleteAccountState = false,
+                                    deleteAccountAlertDialogVisible = false,
                                 )
                             }
                         }
@@ -218,7 +218,7 @@ class AccountViewModel @Inject constructor(
                                 it.copy(
                                     errorType = AccountErrorType.USER_NOT_FOUND,
                                     errorMessage = response.message,
-                                    alertDialogForDeleteAccountState = false,
+                                    deleteAccountAlertDialogVisible = false,
                                 )
                             }
                         }
@@ -268,7 +268,7 @@ class AccountViewModel @Inject constructor(
         _accountUIState.update {
             it.copy(
                 errorType = null,
-                errorMessage = "",
+                errorMessage = null,
                 errorMessageInDialog = null,
                 inputUserName = it.userName ?: "",
                 inputPassword = "",

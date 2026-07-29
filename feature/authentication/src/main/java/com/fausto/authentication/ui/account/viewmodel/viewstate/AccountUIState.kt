@@ -5,9 +5,9 @@ import com.fausto.common.state.FormState
 data class AccountUIState(
     val isLoading: Boolean = false,
     val errorType: AccountErrorType? = null,
-    var errorMessage: String = "",
+    var errorMessage: String? = null,
     var errorMessageInDialog: String? = null,
-    var isDialogDisabled: Boolean = false,
+    var isDialogEnabled: Boolean = false,
     val isProfileAvailable: Boolean? = null,
     val isAccountDeleted: Boolean? = null,
     val accountDeletedCountdown: Int = 5,
@@ -16,8 +16,8 @@ data class AccountUIState(
     val userName: String? = null,
     val inputUserName: String = "",
     val inputPassword: String = "",
-    val alertDialogForNamingSetState: Boolean = false,
-    val alertDialogForDeleteAccountState: Boolean = false,
+    val namingSetAlertDialogVisible: Boolean = false,
+    val deleteAccountAlertDialogVisible: Boolean = false,
     val isPasswordVisible: Boolean = false,
     val formState: FormState = FormState(),
 )

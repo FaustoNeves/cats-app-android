@@ -49,7 +49,7 @@ fun RegularDialog(
     dismissButtonAction: (() -> Unit)? = null,
     icon: @Composable (() -> Unit)? = null,
     title: String,
-    message: String,
+    message: String? = null,
     confirmButtonText: String,
     dismissButtonText: String? = null,
     dialogProperties: DialogProperties? = null,
@@ -78,9 +78,11 @@ fun RegularDialog(
     }, icon = icon, title = {
         Text(text = title)
     }, text = {
-        Text(
-            text = message
-        )
+        message?.let {
+            Text(
+                text = it
+            )
+        }
     }, properties = dialogProperties ?: DialogProperties(
         dismissOnBackPress = false, dismissOnClickOutside = false
     )

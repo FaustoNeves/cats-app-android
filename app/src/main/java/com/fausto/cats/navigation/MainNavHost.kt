@@ -13,6 +13,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.fausto.authentication.route.AccountRoute
 import com.fausto.authentication.route.ChangeEmailRoute
+import com.fausto.authentication.route.ChangePasswordRoute
 import com.fausto.authentication.route.EditAccountRoute
 import com.fausto.authentication.route.ForgotPasswordRoute
 import com.fausto.authentication.route.LoginRoute
@@ -25,6 +26,7 @@ import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewMod
 import com.fausto.deeplink.AccountKey
 import com.fausto.deeplink.CatalogKey
 import com.fausto.deeplink.ChangeEmailKey
+import com.fausto.deeplink.ChangePasswordKey
 import com.fausto.deeplink.DetailsKey
 import com.fausto.deeplink.EditAccountKey
 import com.fausto.deeplink.ForgotPasswordKey
@@ -140,6 +142,9 @@ fun MainNavHost(
                     creationCallback = { factory -> factory.create(changeEmailKey) })
                 ChangeEmailRoute(
                     changeEmailViewModel = viewModel, onBackButtonAction = { onBackAction() })
+            }
+            entry<ChangePasswordKey> {
+                ChangePasswordRoute(onBackButtonAction = { onBackAction() })
             }
         }),
     )

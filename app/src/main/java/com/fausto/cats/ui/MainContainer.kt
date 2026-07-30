@@ -1,6 +1,7 @@
 package com.fausto.cats.ui
 
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,6 +41,7 @@ fun MainContainer(
     snackbarHostState: SnackbarHostState,
     isNewTask: Boolean,
 ) {
+    Log.e("MainContainer", "deepLinkUri 1 ${deepLinkUri?.pathSegments.toString()}")
     val deepLinkNavKey = deepLinkUri?.let {
         val request = DeepLinkRequest(it)
         val match =
@@ -58,7 +60,7 @@ fun MainContainer(
 
     val navBackStack: NavBackStack<NavKey> =
         rememberNavBackStack(*(syntheticBackStack.toTypedArray()))
-
+    Log.e("MainContainer", "navBackstack 2 ${navBackStack.last()}")
     LaunchedEffect(deepLinkUri, uiState.isAuthenticated) {
         if (deepLinkUri != null) {
             navBackStack.clear()
@@ -69,11 +71,13 @@ fun MainContainer(
                 if (navBackStack.last().javaClass == LoginKey().javaClass) {
                     navBackStack.removeIf { navKey -> navKey.javaClass == LoginKey().javaClass }
                     navBackStack.add(AccountKey)
+                    Log.e("MainContainer", "navBackstack isUserAuthenticated: ${navBackStack.last()}")
                 }
             } else {
                 if (protectedKeys.contains(navBackStack.last().javaClass)) {
                     navBackStack.clear()
                     navBackStack.addAll(listOf(CatalogKey, LoginKey()))
+                    Log.e("MainContainer", "navBackstack !isUserAuthenticated: ${navBackStack.last()}")
                 }
             }
         }

@@ -70,7 +70,7 @@ class RegisterViewModel @Inject constructor(
         _registerViewState.update { it.copy(isConfirmPasswordVisible = !it.isConfirmPasswordVisible) }
     }
 
-    private fun startCooldown() {
+    private fun startCountdown() {
         var cooldown = _registerViewState.value.resendVerificationUIState.resendVerificationCooldown
         viewModelScope.launch {
             while (cooldown >= _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt) {
@@ -108,7 +108,7 @@ class RegisterViewModel @Inject constructor(
                             errorMessage = null
                         )
                     }
-                    startCooldown()
+                    startCountdown()
                 }
 
                 is ResultWrapper.Error -> {
@@ -154,7 +154,7 @@ class RegisterViewModel @Inject constructor(
                             successMessage = response.data.message,
                         )
                     }
-                    startCooldown()
+                    startCountdown()
                 }
 
                 is ResultWrapper.Error -> {

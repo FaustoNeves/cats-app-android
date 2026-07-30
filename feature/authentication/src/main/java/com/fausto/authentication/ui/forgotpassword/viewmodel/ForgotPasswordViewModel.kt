@@ -29,7 +29,7 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
         }
     }
 
-    fun startCooldown() {
+    fun startCountdown() {
         viewModelScope.launch {
             var cooldown = _forgotPasswordUIState.value.cooldownLimit
             while (cooldown >= _forgotPasswordUIState.value.cooldownReset) {
@@ -76,7 +76,7 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
                             successMessage = response.data.message
                         )
                     }
-                    startCooldown()
+                    startCountdown()
                 }
             }
         }

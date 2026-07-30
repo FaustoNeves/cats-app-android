@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIState
 import com.fausto.designsystem.components.IconBackButton
+import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 
 @Composable
@@ -27,7 +28,7 @@ fun ChangePasswordScreen(
 
 @Composable
 private fun LoadingState() {
-
+    IndeterminateCircularIndicator()
 }
 
 @Composable

@@ -10,9 +10,14 @@ import com.fausto.common.constants.NEW_PASSWORD_FIELD
 import com.fausto.common.constants.TOKEN_EXPIRED
 import com.fausto.common.constants.USER_NOT_FOUND
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
+import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
+import com.fausto.common.state.SCREEN_REDIRECTION_TIME_IN_SECONDS
+import com.fausto.common.state.TimerState
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -102,6 +107,24 @@ class ChangePasswordViewModel @Inject constructor(
                         }
                     }
                 }
+            }
+        }
+    }
+
+    fun startCountdown() {
+        viewModelScope.launch {
+            _changePasswordUIState.update {
+                it.copy(
+                    timerState = TimerState(
+                        currentCountdown = SCREEN_REDIRECTION_TIME_IN_SECONDS
+                    )
+                )
+            }
+            while (_changePasswordUIState.value.timerState.currentCountdown > FINISH_COUNTDOWN) {
+                _changePasswordUIState.update {
+                    it.copy(timerState = TimerState(currentCountdown = it.timerState.currentCountdown--))
+                }
+                delay(ONE_SECOND_IN_MILLISECONDS)
             }
         }
     }

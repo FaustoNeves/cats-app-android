@@ -3,6 +3,7 @@ package com.fausto.cats
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.SnackbarHostState
@@ -20,7 +21,20 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Deal with scenario when user session is expired. Send user back to log in screen:
+     *
+     * /**  catsapp://auth/email-change-success
+     *      * Still needs to add email verification success
+     *      *
+     *      * Bugs list:
+     *      * works in:
+     *      * 1. hotstart and logged off
+     *      * 2. hotstart and logged in
+     *      *
+     *      * doesn't work in:
+     *      * 1. coldstart and logged off
+     *      * 2. coldstart and logged in
+     *      * */
+     *
      * Edit password screen
      *
      * Move all countdown stuff to core module (countdowns and resending timers)
@@ -39,6 +53,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         /**Works for fresh starts*/
         deepLink = intent.data
+        Log.e("MainContainer", "deepLinkUri  ${deepLink?.pathSegments.toString()}")
         val flags = intent.flags
         val isNewTask =
             flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0 && flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0
@@ -54,9 +69,9 @@ class MainActivity : ComponentActivity() {
                     isNewTask = isNewTask,
                 )
                 /**
-                 * Search for a "better" solution
+                 * Search for a "better"(correct, in other words) solution because this is very bad and causes lots of bugs
                  * */
-                deepLink = null
+//                deepLink = null
             }
         }
     }

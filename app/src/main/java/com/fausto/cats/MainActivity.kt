@@ -26,6 +26,8 @@ class MainActivity : ComponentActivity() {
      *
      * Add structure for invalid deeplink
      *
+     * Fix and improve pipeline
+     *
      * Allow images to be favorited
      * Add favorite section in navigation bar
      * Only authenticated users can favorite
@@ -50,9 +52,6 @@ class MainActivity : ComponentActivity() {
                     snackbarHostState = remember { SnackbarHostState() },
                     isNewTask = isNewTask,
                 )
-                /**
-                 * Temporary solution
-                 * */
                 deepLinkHotStart = null
             }
         }

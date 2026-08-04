@@ -92,15 +92,15 @@ fun MainNavHost(
                     })
                 LoginRoute(
                     loginViewModel = viewModel, onLoginSuccess = {
-                        navBackStack.removeLastOrNull()
-                        navBackStack.add(AccountKey)
-                    }, onRegister = {
-                        navBackStack.add(RegisterKey)
-                    }, onForgotPassword = {
-                        navBackStack.add(ForgotPasswordKey)
-                    }, onBackButtonAction = {
-                        onBackAction()
-                    }, snackbarHostState = snackbarHostState
+                    navBackStack.removeLastOrNull()
+                    navBackStack.add(AccountKey)
+                }, onRegister = {
+                    navBackStack.add(RegisterKey)
+                }, onForgotPassword = {
+                    navBackStack.add(ForgotPasswordKey)
+                }, onBackButtonAction = {
+                    onBackAction()
+                }, snackbarHostState = snackbarHostState
                 )
             }
             entry<RegisterKey> {
@@ -134,7 +134,7 @@ fun MainNavHost(
                     editAccountViewModel = viewModel,
                     onBackButtonAction = { onBackAction() },
                     onChangeEmailAction = { userEmail -> navBackStack.add(ChangeEmailKey(userEmail)) },
-                    onChangePasswordAction = {},
+                    onChangePasswordAction = { navBackStack.add(ChangePasswordKey) },
                 )
             }
             entry<ChangeEmailKey> { changeEmailKey ->
@@ -144,7 +144,10 @@ fun MainNavHost(
                     changeEmailViewModel = viewModel, onBackButtonAction = { onBackAction() })
             }
             entry<ChangePasswordKey> {
-                ChangePasswordRoute(onBackButtonAction = { onBackAction() })
+                ChangePasswordRoute(onChangePassword = {
+                    navBackStack.clear()
+                    navBackStack.addAll(listOf(CatalogKey, AccountKey))
+                }, onBackButtonAction = { onBackAction() })
             }
         }),
     )

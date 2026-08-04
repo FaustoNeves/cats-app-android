@@ -72,6 +72,16 @@
     <string name="change_email_user_not_found_title">User not found</string>
     <string name="change_email_expired_session_confirm_button">Log in</string>
 
+    <!-- Change password -->
+    <string name="change_password_new_password">New password</string>
+    <string name="change_password_confirm_new_password">Confirm new password</string>
+    <string name="change_password_current_password">Current password</string>
+    <string name="change_password_confirm_change">Confirm</string>
+    <string name="change_password_redirect_to_account">Taking you back you in %s</string>
+    <string name="change_password_expired_session_title">Time out</string>
+    <string name="change_password_user_not_found_title">User not found</string>
+    <string name="change_password_expired_session_confirm_button">Log in</string>
+
     <!-- Forgot password -->
     <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>
     <string name="forgot_password_email_field">Email</string>

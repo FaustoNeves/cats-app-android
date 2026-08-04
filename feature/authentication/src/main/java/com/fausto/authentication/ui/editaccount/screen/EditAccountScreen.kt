@@ -40,7 +40,7 @@ fun EditAccountScreen(
         )
         Spacer(modifier.height(12.dp))
         SectionCard(
-            onClick = {},
+            onClick = onChangePasswordAction,
             primaryIcon = Icons.Default.Lock,
             primaryIconContentDescription = stringResource(R.string.edit_account_password_icon),
             secondaryIcon = Icons.Default.ChevronRight,

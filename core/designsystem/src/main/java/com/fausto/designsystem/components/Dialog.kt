@@ -56,36 +56,36 @@ fun RegularDialog(
 ) {
     AlertDialog(
         modifier = modifier.padding(top = 12.dp, bottom = 12.dp), onDismissRequest = {
-        onDismissRequest?.invoke()
-    }, confirmButton = {
-        Button(onClick = {
-            confirmButtonAction?.invoke()
-        }, content = {
-            Text(
-                text = confirmButtonText
-            )
-        })
-    }, dismissButton = {
-        dismissButtonAction?.let { dismissAction ->
-            OutlinedButton(onClick = {
-                dismissAction.invoke()
+            onDismissRequest?.invoke()
+        }, confirmButton = {
+            Button(onClick = {
+                confirmButtonAction?.invoke()
             }, content = {
                 Text(
-                    text = dismissButtonText ?: stringResource(textModule.string.dismiss_button)
+                    text = confirmButtonText
                 )
             })
-        }
-    }, icon = icon, title = {
-        Text(text = title)
-    }, text = {
-        message?.let {
-            Text(
-                text = it
-            )
-        }
-    }, properties = dialogProperties ?: DialogProperties(
-        dismissOnBackPress = false, dismissOnClickOutside = false
-    )
+        }, dismissButton = {
+            dismissButtonAction?.let { dismissAction ->
+                OutlinedButton(onClick = {
+                    dismissAction.invoke()
+                }, content = {
+                    Text(
+                        text = dismissButtonText ?: stringResource(textModule.string.dismiss_button)
+                    )
+                })
+            }
+        }, icon = icon, title = {
+            Text(text = title)
+        }, text = {
+            message?.let {
+                Text(
+                    text = it
+                )
+            }
+        }, properties = dialogProperties ?: DialogProperties(
+            dismissOnBackPress = false, dismissOnClickOutside = false
+        )
     )
 }
 

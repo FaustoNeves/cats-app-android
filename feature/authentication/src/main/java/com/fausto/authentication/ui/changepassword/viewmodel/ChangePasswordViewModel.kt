@@ -3,12 +3,16 @@ package com.fausto.authentication.ui.changepassword.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.UpdatePasswordUseCase
+import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.AccountErrorType
+import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIChannel
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIState
-import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.common.constants.CONFIRM_NEW_PASSWORD_FIELD
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.common.constants.INVALID_PASSWORD
 import com.fausto.common.constants.NEW_PASSWORD_FIELD
 import com.fausto.common.constants.TOKEN_EXPIRED
 import com.fausto.common.constants.USER_NOT_FOUND
+import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
@@ -17,6 +21,7 @@ import com.fausto.common.state.SCREEN_REDIRECTION_TIME_IN_SECONDS
 import com.fausto.common.state.TimerState
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,7 +45,7 @@ class ChangePasswordViewModel @Inject constructor(
         when (field) {
             CURRENT_PASSWORD_FIELD -> _changePasswordUIState.update { it.copy(currentPasswordInput = input) }
             NEW_PASSWORD_FIELD -> _changePasswordUIState.update { it.copy(newPasswordInput = input) }
-            CONFIRM_PASSWORD_FIELD -> _changePasswordUIState.update {
+            CONFIRM_NEW_PASSWORD_FIELD -> _changePasswordUIState.update {
                 it.copy(
                     confirmNewPasswordInput = input
                 )
@@ -57,7 +62,7 @@ class ChangePasswordViewModel @Inject constructor(
             }
 
             NEW_PASSWORD_FIELD -> _changePasswordUIState.update { it.copy(isNewPasswordVisible = !it.isNewPasswordVisible) }
-            CONFIRM_PASSWORD_FIELD -> _changePasswordUIState.update {
+            CONFIRM_NEW_PASSWORD_FIELD -> _changePasswordUIState.update {
                 it.copy(
                     isConfirmNewPasswordVisible = !it.isConfirmNewPasswordVisible
                 )
@@ -68,7 +73,7 @@ class ChangePasswordViewModel @Inject constructor(
     private fun clearFormError(field: String) {
         _changePasswordUIState.update {
             it.copy(
-                formState = FormState(
+                errorMessage = null, formState = FormState(
                     formFieldErrors = it.formState.clearFormError(
                         field
                     )
@@ -85,23 +90,38 @@ class ChangePasswordViewModel @Inject constructor(
                 confirmNewPassword = _changePasswordUIState.value.confirmNewPasswordInput
             )) {
                 is ResultWrapper.Success -> {
-                    _changePasswordUIState.update { it.copy(successMessage = response.data.message) }
+                    _changePasswordUIState.update {
+                        it.copy(
+                            isLoading = false,
+                            successMessage = response.data.message,
+                            errorType = null,
+                            errorMessage = null,
+                        )
+                    }
+                    startCountdown().join()
+                    changePasswordUIState.value.changePasswordUIChannel.send(ChangePasswordUIChannel.NavigateToAccountScreen)
                 }
 
                 is ResultWrapper.Error -> {
+                    _changePasswordUIState.update { it.copy(isLoading = false) }
                     when (response.code) {
                         TOKEN_EXPIRED, USER_NOT_FOUND -> {
                             _changePasswordUIState.update {
                                 it.copy(
-                                    errorMessage = response.message, errorDialogVisible = true
+                                    errorType = if (response.code == TOKEN_EXPIRED) AccountErrorType.TOKEN_EXPIRED else AccountErrorType.USER_NOT_FOUND,
+                                    errorMessage = response.message,
+                                    errorDialogVisible = true
                                 )
                             }
                         }
 
-                        else -> {
+                        INVALID_PASSWORD, VALIDATION_ERROR -> {
                             _changePasswordUIState.update {
                                 it.copy(
-                                    errorMessage = response.message
+                                    errorType = if (response.code == INVALID_PASSWORD) AccountErrorType.INVALID_PASSWORD else AccountErrorType.VALIDATION_ERROR,
+                                    errorMessage = response.message,
+                                    formState = FormState(
+                                        formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
                                 )
                             }
                         }
@@ -111,21 +131,19 @@ class ChangePasswordViewModel @Inject constructor(
         }
     }
 
-    fun startCountdown() {
-        viewModelScope.launch {
-            _changePasswordUIState.update {
-                it.copy(
-                    timerState = TimerState(
-                        currentCountdown = SCREEN_REDIRECTION_TIME_IN_SECONDS
-                    )
+    fun startCountdown(): Job = viewModelScope.launch {
+        _changePasswordUIState.update {
+            it.copy(
+                timerState = TimerState(
+                    currentCountdown = SCREEN_REDIRECTION_TIME_IN_SECONDS
                 )
+            )
+        }
+        while (_changePasswordUIState.value.timerState.currentCountdown > FINISH_COUNTDOWN) {
+            _changePasswordUIState.update {
+                it.copy(timerState = TimerState(currentCountdown = --   it.timerState.currentCountdown))
             }
-            while (_changePasswordUIState.value.timerState.currentCountdown > FINISH_COUNTDOWN) {
-                _changePasswordUIState.update {
-                    it.copy(timerState = TimerState(currentCountdown = it.timerState.currentCountdown--))
-                }
-                delay(ONE_SECOND_IN_MILLISECONDS)
-            }
+            delay(ONE_SECOND_IN_MILLISECONDS)
         }
     }
 

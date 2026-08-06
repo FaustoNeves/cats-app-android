@@ -9,6 +9,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fausto.authentication.ui.changepassword.screen.ChangePasswordScreen
 import com.fausto.authentication.ui.changepassword.viewmodel.ChangePasswordViewModel
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIChannel
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.receiveAsFlow
 
 @Composable
 fun ChangePasswordRoute(
@@ -20,9 +22,12 @@ fun ChangePasswordRoute(
     val changePasswordUIState by changePasswordViewModel.changePasswordUIState.collectAsStateWithLifecycle()
 
     LaunchedEffect(changePasswordUIState.changePasswordUIChannel) {
-        when (changePasswordUIState.changePasswordUIChannel) {
-            ChangePasswordUIChannel.NavigateToAccountScreen -> onChangePassword()
-        }
+        changePasswordUIState.changePasswordUIChannel.receiveAsFlow()
+            .collectLatest { changePasswordUIChannel ->
+                when (changePasswordUIChannel) {
+                    ChangePasswordUIChannel.NavigateToAccountScreen -> onChangePassword()
+                }
+            }
     }
 
     ChangePasswordScreen(

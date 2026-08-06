@@ -19,6 +19,7 @@ import com.fausto.authentication.route.ForgotPasswordRoute
 import com.fausto.authentication.route.LoginRoute
 import com.fausto.authentication.route.RegisterRoute
 import com.fausto.authentication.route.ResetPasswordRoute
+import com.fausto.authentication.ui.account.viewmodel.AccountViewModel
 import com.fausto.authentication.ui.changeemail.viewmodel.ChangeEmailViewModel
 import com.fausto.authentication.ui.editaccount.viewmodel.EditAccountViewModel
 import com.fausto.authentication.ui.login.viewmodel.LoginViewModel
@@ -75,14 +76,19 @@ fun MainNavHost(
                         navBackStack.removeLastOrNull()
                     })
             }
-            entry<AccountKey> {
+            entry<AccountKey> { accountKey ->
+                val viewModel = hiltViewModel<AccountViewModel, AccountViewModel.Factory> { vmf ->
+                    vmf.create(accountKey)
+                }
                 AccountRoute(
+                    accountViewModel = viewModel,
                     onEditAccount = { userEmail ->
                         navBackStack.add(EditAccountKey(userEmail = userEmail))
                     },
                     onBackButtonAction = {
                         onBackAction()
                     },
+                    snackbarHostState = snackbarHostState
                 )
             }
             entry<LoginKey> { loginKey ->
@@ -92,15 +98,15 @@ fun MainNavHost(
                     })
                 LoginRoute(
                     loginViewModel = viewModel, onLoginSuccess = {
-                    navBackStack.removeLastOrNull()
-                    navBackStack.add(AccountKey)
-                }, onRegister = {
-                    navBackStack.add(RegisterKey)
-                }, onForgotPassword = {
-                    navBackStack.add(ForgotPasswordKey)
-                }, onBackButtonAction = {
-                    onBackAction()
-                }, snackbarHostState = snackbarHostState
+                        navBackStack.removeLastOrNull()
+                        navBackStack.add(AccountKey())
+                    }, onRegister = {
+                        navBackStack.add(RegisterKey)
+                    }, onForgotPassword = {
+                        navBackStack.add(ForgotPasswordKey)
+                    }, onBackButtonAction = {
+                        onBackAction()
+                    }, snackbarHostState = snackbarHostState
                 )
             }
             entry<RegisterKey> {
@@ -118,12 +124,12 @@ fun MainNavHost(
                         creationCallback = { factory -> factory.create(resetPasswordKey) })
                 ResetPasswordRoute(resetPasswordViewModel = viewModel, onResetPassword = {
                     navBackStack.removeLastOrNull()
-                    navBackStack.add(AccountKey)
+                    navBackStack.add(AccountKey())
                 }, onBackButtonAction = {
                     if (isAuthenticated) {
                         navBackStack.removeLastOrNull()
                         navBackStack.add(CatalogKey)
-                        navBackStack.add(AccountKey)
+                        navBackStack.add(AccountKey())
                     } else onBackAction()
                 })
             }
@@ -146,7 +152,7 @@ fun MainNavHost(
             entry<ChangePasswordKey> {
                 ChangePasswordRoute(onChangePassword = {
                     navBackStack.clear()
-                    navBackStack.addAll(listOf(CatalogKey, AccountKey))
+                    navBackStack.addAll(listOf(CatalogKey, AccountKey()))
                 }, onBackButtonAction = { onBackAction() })
             }
         }),

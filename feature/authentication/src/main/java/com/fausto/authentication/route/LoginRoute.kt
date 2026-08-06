@@ -41,6 +41,15 @@ fun LoginRoute(
                         duration = SnackbarDuration.Short
                     )
                 }
+
+                is LoginUIChannel.DisplayEmailChangeSuccessSnackbar -> {
+                    snackbarHostState.showSnackbar(
+                        message = "Email successfully verified",
+                        withDismissAction = true,
+                        duration = SnackbarDuration.Short
+                    )
+
+                }
             }
         }
     }

@@ -41,7 +41,7 @@ fun ChangePasswordScreen(
             IconBackButton {
                 onBackButtonAction()
             }
-            SetForms(
+            if (uiState.successMessage == null) SetForms(
                 newPasswordInput = uiState.newPasswordInput,
                 confirmNewPasswordInput = uiState.confirmNewPasswordInput,
                 currentPasswordInput = uiState.currentPasswordInput,

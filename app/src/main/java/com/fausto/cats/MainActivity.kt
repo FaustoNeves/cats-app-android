@@ -20,7 +20,11 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Edit password screen
+     * Bug: after reseting password sucessfully (for the second time, the first one is ok),
+     * user is redirected to account screen (logged). Clicking in the top icon arrow, user is taken back to login
+     * Needs to test with manual back button
+     *
+     * Bug: password visibility in change password screen
      *
      * Move all countdown stuff to core module (countdowns and resending timers)
      *

@@ -33,10 +33,9 @@ class LoginViewModel @AssistedInject constructor(
     val loginUIState: StateFlow<LoginUIState> = _loginUIState
 
     init {
-        if (navKey.accountVerified) {
-            viewModelScope.launch {
-                _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayAccountVerifiedSnackbar)
-            }
+        viewModelScope.launch {
+            if (navKey.accountVerified) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayAccountVerifiedSnackbar)
+            if (navKey.emailChangeSuccess) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayEmailChangeSuccessSnackbar)
         }
     }
 

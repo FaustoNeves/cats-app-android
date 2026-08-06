@@ -10,11 +10,13 @@ data class LoginUIState(
     val isAuthenticated: Boolean = false,
     val errorMessage: String? = null,
     val isPasswordVisible: Boolean = false,
+    val loginUIChannel: Channel<LoginUIChannel> = Channel(),
     val formState: FormState = FormState(),
-    val loginUIChannel: Channel<LoginUIChannel> = Channel()
 )
 
 sealed interface LoginUIChannel {
     object NavigateToAccountScreen : LoginUIChannel
     object DisplayAccountVerifiedSnackbar : LoginUIChannel
+
+    object DisplayEmailChangeSuccessSnackbar : LoginUIChannel
 }

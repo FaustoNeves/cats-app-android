@@ -1,7 +1,6 @@
 package com.fausto.cats.ui
 
 import android.net.Uri
-import android.util.Log
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -41,34 +40,28 @@ fun MainContainer(
     snackbarHostState: SnackbarHostState,
     isNewTask: Boolean,
 ) {
-    val deepLinkNavKey = deepLinkUri?.let {
-        val request = DeepLinkRequest(it)
-        val match =
-            uiState.isAuthenticated?.let { isAuthenticated -> DeepLinkPatterns(isAuthenticated) }
-                ?.deepLinkPatterns()?.firstNotNullOfOrNull { pattern ->
-                    DeepLinkMatcher(request, pattern).match()
-                }
-        match?.let {
-            KeyDecoder(match.args).decodeSerializableValue(match.serializer)
-        }
-    } ?: CatalogKey
+    val initialNavKey = buildInitialNavKey(deepLinkUri, uiState.isAuthenticated)
 
     val syntheticBackStack = buildBackStack(
-        startKey = deepLinkNavKey, buildFullPath = isNewTask
+        startKey = initialNavKey, buildFullPath = isNewTask
     )
 
+    // Initializing the navBackStack with the *(syntheticBackStack.toTypedArray()) doesn't seem to work, its start as
+    // CatalogKey, always
     val navBackStack: NavBackStack<NavKey> =
         rememberNavBackStack(*(syntheticBackStack.toTypedArray()))
-    LaunchedEffect(deepLinkUri, uiState.isAuthenticated) {
-        if (deepLinkUri != null) {
-            navBackStack.clear()
-            navBackStack.addAll(syntheticBackStack.toTypedArray())
-        }
+    //At first run, why is navBackStack only contains CatalogKey if both initial and synthetic are ResetPasswordKey
+    if (deepLinkUri != null) {
+        navBackStack.clear()
+        navBackStack.addAll(syntheticBackStack.toTypedArray())
+    }
+
+    LaunchedEffect(uiState.isAuthenticated) {
         uiState.isAuthenticated?.let { isUserAuthenticated ->
             if (isUserAuthenticated) {
                 if (navBackStack.last().javaClass == LoginKey().javaClass) {
                     navBackStack.removeIf { navKey -> navKey.javaClass == LoginKey().javaClass }
-                    navBackStack.add(AccountKey)
+                    navBackStack.add(AccountKey())
                 }
             } else {
                 if (protectedKeys.contains(navBackStack.last().javaClass)) {
@@ -111,4 +104,15 @@ fun MainContainer(
             )
         }
     })
+}
+
+private fun buildInitialNavKey(deepLinkUri: Uri?, isAuthenticated: Boolean?): NavKey {
+    val request = deepLinkUri?.let { DeepLinkRequest(it) }
+    val match = isAuthenticated?.let { isAuthenticated -> DeepLinkPatterns(isAuthenticated) }
+        ?.deepLinkPatterns()?.firstNotNullOfOrNull { pattern ->
+            request?.let { DeepLinkMatcher(it, pattern) }?.match()
+        }
+    return match?.let {
+        KeyDecoder(match.args).decodeSerializableValue(match.serializer)
+    } ?: CatalogKey
 }

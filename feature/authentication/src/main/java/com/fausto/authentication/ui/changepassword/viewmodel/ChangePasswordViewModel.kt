@@ -83,6 +83,7 @@ class ChangePasswordViewModel @Inject constructor(
     }
 
     fun changePassword() {
+        _changePasswordUIState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
             when (val response = updatePasswordUseCase.updatePassword(
                 currentPassword = _changePasswordUIState.value.currentPasswordInput,
@@ -99,7 +100,9 @@ class ChangePasswordViewModel @Inject constructor(
                         )
                     }
                     startCountdown().join()
-                    changePasswordUIState.value.changePasswordUIChannel.send(ChangePasswordUIChannel.NavigateToAccountScreen)
+                    _changePasswordUIState.value.changePasswordUIChannel.send(
+                        ChangePasswordUIChannel.NavigateToAccountScreen
+                    )
                 }
 
                 is ResultWrapper.Error -> {
@@ -132,17 +135,13 @@ class ChangePasswordViewModel @Inject constructor(
     }
 
     fun startCountdown(): Job = viewModelScope.launch {
-        _changePasswordUIState.update {
-            it.copy(
-                timerState = TimerState(
-                    currentCountdown = SCREEN_REDIRECTION_TIME_IN_SECONDS
-                )
-            )
-        }
-        while (_changePasswordUIState.value.timerState.currentCountdown > FINISH_COUNTDOWN) {
+        var currentCooldown = SCREEN_REDIRECTION_TIME_IN_SECONDS
+        _changePasswordUIState.value.timerState.currentCountdown = currentCooldown
+        while (currentCooldown > FINISH_COUNTDOWN) {
             _changePasswordUIState.update {
-                it.copy(timerState = TimerState(currentCountdown = --   it.timerState.currentCountdown))
+                it.copy(timerState = TimerState(currentCountdown = currentCooldown))
             }
+            currentCooldown--
             delay(ONE_SECOND_IN_MILLISECONDS)
         }
     }

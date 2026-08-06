@@ -6,6 +6,7 @@ import com.fausto.authentication.domain.usecase.DeleteUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UpdateUserProfileUseCase
 import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
+import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.INVALID_PASSWORD
@@ -15,7 +16,11 @@ import com.fausto.common.constants.USER_NOT_FOUND
 import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
+import com.fausto.deeplink.AccountKey
 import com.fausto.persistence.repository.TokenRepository
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -23,21 +28,31 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class AccountViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = AccountViewModel.Factory::class)
+class AccountViewModel @AssistedInject constructor(
     private val userProfileUseCase: UserProfileUseCase,
     private val updateUserProfileUseCase: UpdateUserProfileUseCase,
     private val deleteUserProfileUseCase: DeleteUserProfileUseCase,
-    private val tokenRepository: TokenRepository
+    private val tokenRepository: TokenRepository,
+    @Assisted private val navKey: AccountKey
 ) : ViewModel() {
+
+    @AssistedFactory
+    fun interface Factory {
+        fun create(navKey: AccountKey): AccountViewModel
+    }
 
     private val _accountUIState = MutableStateFlow(AccountUIState())
     val accountUIState: StateFlow<AccountUIState> = _accountUIState
 
     init {
         loadUserProfile()
+        viewModelScope.launch {
+            if (navKey.emailChangeSuccess) _accountUIState.value.accountUIChannel.send(
+                AccountUIChannel.DisplayEmailChangeSuccessSnackbar
+            )
+        }
     }
 
     fun updateNameInput(input: String) {

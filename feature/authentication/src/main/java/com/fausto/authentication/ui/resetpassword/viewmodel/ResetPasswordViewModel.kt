@@ -108,7 +108,7 @@ class ResetPasswordViewModel @AssistedInject constructor(
                 }
 
                 is ResultWrapper.Success -> {
-                    tokenRepository.saveToken(response.data.accessToken)
+//                    tokenRepository.saveToken(response.data.accessToken)
                     _resetPasswordUIState.update {
                         it.copy(
                             isLoading = false, successMessage = response.data.message

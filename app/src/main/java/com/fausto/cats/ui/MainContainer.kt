@@ -45,12 +45,9 @@ fun MainContainer(
     val syntheticBackStack = buildBackStack(
         startKey = initialNavKey, buildFullPath = isNewTask
     )
-
-    // Initializing the navBackStack with the *(syntheticBackStack.toTypedArray()) doesn't seem to work, its start as
-    // CatalogKey, always
+    //Check if it makes sense to initialize the navBackStack with syntheticBackStack here
     val navBackStack: NavBackStack<NavKey> =
         rememberNavBackStack(*(syntheticBackStack.toTypedArray()))
-    //At first run, why is navBackStack only contains CatalogKey if both initial and synthetic are ResetPasswordKey
     if (deepLinkUri != null) {
         navBackStack.clear()
         navBackStack.addAll(syntheticBackStack.toTypedArray())

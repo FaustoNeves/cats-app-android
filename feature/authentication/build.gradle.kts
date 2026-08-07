@@ -78,10 +78,15 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.datastore.preferences.core)
 
+    //Kotlin Serialization
+    implementation(libs.kotlinx.serialization.core)
+    implementation(libs.kotlinx.serialization.json)
+
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:tracking"))
     implementation(project(":core:texts"))
     implementation(project(":core:common"))
     implementation(project(":core:persistence"))
+    implementation(project(":core:deeplink"))
 }

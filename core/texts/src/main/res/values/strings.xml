@@ -1,20 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App title -->
+    <string name="app_name">Cats</string>
+
+    <!-- Breeds -->
     <!-- Catalog -->
-    <string name="breeds_fragment_label">Cat Breeds</string>
-    <string name="search_breed">Breed search</string>
     <string name="no_breeds_found">No breeds found</string>
 
-    <!-- Detail -->
-    <string name="breed_detail_fragment_label">Breed Detail</string>
+    <!-- Details -->
     <string name="info_tab_title">Details</string>
     <string name="gallery_tab_title">Gallery</string>
 
     <!-- Authentication -->
     <string name="email_text_field_label">Email</string>
     <string name="password_text_field_label">Password</string>
+
+    <!-- Register -->
+    <string name="register_screen_title">Register Screen</string>
     <string name="confirm_password_text_field_label">Confirm your password</string>
     <string name="register_confirm_button">Register</string>
+    <string name="didnot_receive_an_email">Didn\'t receive an email?</string>
+    <string name="request_another_email">You can request another email in %1$s seconds</string>
+    <string name="request_another_email_available">You may request another verification</string>
+    <string name="request_confirm">Request</string>
+
+    <!-- Login -->
+    <string name="login_title">Login</string>
+    <string name="login_button">Log in</string>
+    <string name="create_account_notification">Don\'t have an account yet?</string>
+    <string name="forgot_password">Forgot your password?</string>
+
+    <!-- Account -->
+    <string name="account_email_label">Your email</string>
+    <string name="account_email_icon_content_description">Email icon</string>
+    <string name="account_logout_icon_content_description">Logout icon</string>
+    <string name="account_delete_icon_content_description">Delete account icon</string>
+    <string name="account_logout_description">Logout</string>
+    <string name="account_edit_icon_content_description">Edit account icon</string>
+    <string name="account_edit_description">Edit account</string>
+    <string name="account_provide_name">We don\'t know your name yet! Click here to tell us</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_insert_name">What is your name?</string>
+    <string name="account_confirm_password_to_delete">We need your password in order to proceed</string>
+    <string name="account_deleted">Your account has been deleted</string>
+    <string name="account_deleted_countdown">Taking you back in %s</string>
+    <string name="account_expired_session_title">Time out</string>
+    <string name="account_expired_session_confirm_button">Log in</string>
+    <string name="account_user_not_found_title">User not found</string>
+    <string name="account_user_not_found_confirm_button">Retry</string>
+    <string name="account_user_error_title">Something went wrong</string>
+    <string name="account_user_error_confirm_button">Retry</string>
+
+    <!-- Edit account -->
+    <string name="edit_account_email_icon">Email icon</string>
+    <string name="edit_account_password_icon">Password icon</string>
+    <string name="edit_forward_navigation_account_icon">Forward navigation icon</string>
+    <string name="edit_email_section_description">Change email</string>
+    <string name="edit_password_section_description">Change password</string>
+
+    <!-- Change email -->
+    <string name="change_email_current_address">Current email address</string>
+    <string name="change_email_title">Inform your new email</string>
+    <string name="change_email_password">We need your password in order to proceed</string>
+    <string name="change_email_email_label">Email</string>
+    <string name="change_email_password_label">Password</string>
+    <string name="change_email_confirm">Confirm</string>
+    <string name="change_email_request_countdown">You may try again in %s</string>
+    <string name="change_email_request_again_available">You may request another verification</string>
+    <string name="change_email_request_again">Request</string>
+    <string name="change_email_expired_session_title">Time out</string>
+    <string name="change_email_user_not_found_title">User not found</string>
+    <string name="change_email_expired_session_confirm_button">Log in</string>
+
+    <!-- Change password -->
+    <string name="change_password_new_password">New password</string>
+    <string name="change_password_confirm_new_password">Confirm new password</string>
+    <string name="change_password_current_password">Current password</string>
+    <string name="change_password_confirm_change">Confirm</string>
+    <string name="change_password_redirect_to_account">Taking you back you in %s</string>
+    <string name="change_password_expired_session_title">Time out</string>
+    <string name="change_password_user_not_found_title">User not found</string>
+    <string name="change_password_expired_session_confirm_button">Log in</string>
+
+    <!-- Forgot password -->
+    <string name="forgot_password_inform_registered_email">Inform your registered email to reset your password</string>
+    <string name="forgot_password_email_field">Email</string>
+    <string name="forgot_password_confirm">Confirm</string>
+    <string name="forgot_password_didnt_receive_email">Didn\'t receive an email?</string>
+    <string name="forgot_password_request_verification">You may request another verification</string>
+    <string name="forgot_password_try_again_countdown">You may try again in %s seconds</string>
+    <string name="forgot_password_request_again">Request again</string>
+
+    <!-- Reset password -->
+    <string name="password_reset_title">Choose a new password</string>
+    <string name="password_reset_confirm">Confirm</string>
+    <string name="redirect_to_account">Taking you back you in %s</string>
 
     <!-- TextField component -->
     <string name="text_field_component_label">search breed</string>
@@ -32,8 +112,10 @@
 
     <!-- Dialog component -->
     <string name="try_again_button">Try Again</string>
-    <string name="dismiss_button">Dismiss</string>
+    <string name="confirm_button">Confirm</string>
+    <string name="dismiss_button">Cancel</string>
     <string name="error_dialog_title">Something went wrong</string>
+    <string name="error_content_description">Something went wrong</string>
 
     <!-- Network -->
     <string name="no_internet_connection">You\'re offline. Check your connection.</string>

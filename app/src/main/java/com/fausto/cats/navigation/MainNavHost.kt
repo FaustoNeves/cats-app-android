@@ -11,17 +11,30 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.fausto.authentication.route.AccountKey
 import com.fausto.authentication.route.AccountRoute
-import com.fausto.authentication.route.ForgotPasswordKey
+import com.fausto.authentication.route.ChangeEmailRoute
+import com.fausto.authentication.route.ChangePasswordRoute
+import com.fausto.authentication.route.EditAccountRoute
 import com.fausto.authentication.route.ForgotPasswordRoute
-import com.fausto.authentication.route.LoginKey
 import com.fausto.authentication.route.LoginRoute
-import com.fausto.authentication.route.RegisterKey
 import com.fausto.authentication.route.RegisterRoute
-import com.fausto.route.CatalogKey
+import com.fausto.authentication.route.ResetPasswordRoute
+import com.fausto.authentication.ui.account.viewmodel.AccountViewModel
+import com.fausto.authentication.ui.changeemail.viewmodel.ChangeEmailViewModel
+import com.fausto.authentication.ui.editaccount.viewmodel.EditAccountViewModel
+import com.fausto.authentication.ui.login.viewmodel.LoginViewModel
+import com.fausto.authentication.ui.resetpassword.viewmodel.ResetPasswordViewModel
+import com.fausto.deeplink.AccountKey
+import com.fausto.deeplink.CatalogKey
+import com.fausto.deeplink.ChangeEmailKey
+import com.fausto.deeplink.ChangePasswordKey
+import com.fausto.deeplink.DetailsKey
+import com.fausto.deeplink.EditAccountKey
+import com.fausto.deeplink.ForgotPasswordKey
+import com.fausto.deeplink.LoginKey
+import com.fausto.deeplink.RegisterKey
+import com.fausto.deeplink.ResetPasswordKey
 import com.fausto.route.CatalogRoute
-import com.fausto.route.DetailsKey
 import com.fausto.route.DetailsRoute
 import com.fausto.ui.details.viewmodel.DetailsViewModel
 
@@ -31,6 +44,8 @@ fun MainNavHost(
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState,
     navBackStack: NavBackStack<NavKey>,
+    onBackAction: () -> Unit,
+    isAuthenticated: Boolean,
 ) {
     NavDisplay(
         modifier = modifier,
@@ -40,10 +55,9 @@ fun MainNavHost(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
         ),
-        entryProvider = entryProvider {
+        entryProvider = entryProvider(builder = {
             entry<CatalogKey> {
                 CatalogRoute(
-                    snackbarHostState = snackbarHostState,
                     onBreedClick = { breedId, referenceImageId ->
                         navBackStack.add(
                             DetailsKey(
@@ -51,45 +65,96 @@ fun MainNavHost(
                             )
                         )
                     },
+                    snackbarHostState = snackbarHostState,
                 )
             }
             entry<DetailsKey> { detailsKey ->
                 val viewModel = hiltViewModel<DetailsViewModel, DetailsViewModel.Factory>(
                     creationCallback = { factory -> factory.create(detailsKey) })
                 DetailsRoute(
-                    breedDetailsViewModel = viewModel,
-                    breedId = detailsKey.breedId,
-                    referenceImageId = detailsKey.referenceImageId,
-                    backButtonAction = {
+                    breedDetailsViewModel = viewModel, onBackButtonAction = {
                         navBackStack.removeLastOrNull()
                     })
             }
-            entry<AccountKey> {
+            entry<AccountKey> { accountKey ->
+                val viewModel = hiltViewModel<AccountViewModel, AccountViewModel.Factory> { vmf ->
+                    vmf.create(accountKey)
+                }
                 AccountRoute(
-                    /** Redirecting test, remove this later
-                     * Suppose you are in a section that requires authentication to perform an action (favorite cats image, for example)
-                     * Then, you just pass the onLogin function and, after the account is created, user can be redirected and continue with its previous action
-                     * */
-                    onLogin = {
-                        navBackStack.add(LoginKey)
-                    })
+                    accountViewModel = viewModel,
+                    onEditAccount = { userEmail ->
+                        navBackStack.add(EditAccountKey(userEmail = userEmail))
+                    },
+                    onBackButtonAction = {
+                        onBackAction()
+                    },
+                    snackbarHostState = snackbarHostState
+                )
             }
-            entry<LoginKey> {
-                LoginRoute(onRegister = {
-                    navBackStack.add(RegisterKey)
-                }, onForgotPassword = {
-                    navBackStack.add(ForgotPasswordKey)
-                }, backButtonAction = { navBackStack.removeLastOrNull() })
+            entry<LoginKey> { loginKey ->
+                val viewModel =
+                    hiltViewModel<LoginViewModel, LoginViewModel.Factory>(creationCallback = { factory ->
+                        factory.create(loginKey)
+                    })
+                LoginRoute(
+                    loginViewModel = viewModel, onLoginSuccess = {
+                        navBackStack.removeLastOrNull()
+                        navBackStack.add(AccountKey())
+                    }, onRegister = {
+                        navBackStack.add(RegisterKey)
+                    }, onForgotPassword = {
+                        navBackStack.add(ForgotPasswordKey)
+                    }, onBackButtonAction = {
+                        onBackAction()
+                    }, snackbarHostState = snackbarHostState
+                )
             }
             entry<RegisterKey> {
                 RegisterRoute(
-                    backButtonAction = {
-                        navBackStack.removeLastOrNull()
+                    onBackButtonAction = {
+                        onBackAction()
                     })
             }
             entry<ForgotPasswordKey> {
-                ForgotPasswordRoute(onBackAction = { navBackStack.removeLastOrNull() })
+                ForgotPasswordRoute(onBackButtonAction = { onBackAction() })
             }
-        },
+            entry<ResetPasswordKey> { resetPasswordKey ->
+                val viewModel =
+                    hiltViewModel<ResetPasswordViewModel, ResetPasswordViewModel.Factory>(
+                        creationCallback = { factory -> factory.create(resetPasswordKey) })
+                ResetPasswordRoute(resetPasswordViewModel = viewModel, onResetPassword = {
+                    navBackStack.removeLastOrNull()
+                    navBackStack.add(AccountKey())
+                }, onBackButtonAction = {
+                    if (isAuthenticated) {
+                        navBackStack.removeLastOrNull()
+                        navBackStack.add(CatalogKey)
+                        navBackStack.add(AccountKey())
+                    } else onBackAction()
+                })
+            }
+            entry<EditAccountKey> { editAccountKey ->
+                val viewModel = hiltViewModel<EditAccountViewModel, EditAccountViewModel.Factory>(
+                    creationCallback = { factory -> factory.create(editAccountKey) })
+                EditAccountRoute(
+                    editAccountViewModel = viewModel,
+                    onBackButtonAction = { onBackAction() },
+                    onChangeEmailAction = { userEmail -> navBackStack.add(ChangeEmailKey(userEmail)) },
+                    onChangePasswordAction = { navBackStack.add(ChangePasswordKey) },
+                )
+            }
+            entry<ChangeEmailKey> { changeEmailKey ->
+                val viewModel = hiltViewModel<ChangeEmailViewModel, ChangeEmailViewModel.Factory>(
+                    creationCallback = { factory -> factory.create(changeEmailKey) })
+                ChangeEmailRoute(
+                    changeEmailViewModel = viewModel, onBackButtonAction = { onBackAction() })
+            }
+            entry<ChangePasswordKey> {
+                ChangePasswordRoute(onChangePassword = {
+                    navBackStack.clear()
+                    navBackStack.addAll(listOf(CatalogKey, AccountKey()))
+                }, onBackButtonAction = { onBackAction() })
+            }
+        }),
     )
 }

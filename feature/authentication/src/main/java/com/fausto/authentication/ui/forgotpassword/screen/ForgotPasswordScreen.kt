@@ -1,6 +1,5 @@
 package com.fausto.authentication.ui.forgotpassword.screen
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -16,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPasswordUIState
+import com.fausto.common.constants.EMAIL_FIELD
+import com.fausto.common.state.FormState
 import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
@@ -26,15 +27,15 @@ import com.fausto.texts.R
 fun ForgotPasswordScreen(
     modifier: Modifier = Modifier,
     uiState: ForgotPasswordUIState,
-    onUpdateEmailUserInput: (String) -> Unit,
+    updateEmailInput: (String) -> Unit,
     onSendPasswordResetEmail: () -> Unit,
-    onBackAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
-    LoadingOverlay(isContentEnabled = uiState.isLoading, content = {
+    LoadingOverlay(isContentDisabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
             IconButton(
                 onClick = {
-                    onBackAction()
+                    onBackButtonAction()
                 },
             ) {
                 Icon(
@@ -42,10 +43,11 @@ fun ForgotPasswordScreen(
                     contentDescription = stringResource(R.string.back_button_content_description)
                 )
             }
-            if (uiState.successMessage.isNullOrEmpty()) setForms(
-                email = uiState.emailUserInput,
-                onUpdateEmail = onUpdateEmailUserInput,
-                onSendPasswordResetEmail = onSendPasswordResetEmail
+            if (uiState.successMessage.isNullOrEmpty()) SetForms(
+                emailInput = uiState.emailInput,
+                updateEmailInput = updateEmailInput,
+                onSendPasswordResetEmail = onSendPasswordResetEmail,
+                formState = uiState.formState
             )
             if (uiState.isLoading) LoadingState()
             uiState.successMessage?.let {
@@ -64,45 +66,57 @@ fun ForgotPasswordScreen(
 }
 
 @Composable
-fun setForms(email: String, onUpdateEmail: (String) -> Unit, onSendPasswordResetEmail: () -> Unit) {
-    Text("Inform your registered email to reset your password")
+private fun SetForms(
+    emailInput: String,
+    updateEmailInput: (String) -> Unit,
+    onSendPasswordResetEmail: () -> Unit,
+    formState: FormState
+) {
+    Text(stringResource(R.string.forgot_password_inform_registered_email))
     Spacer(modifier = Modifier.height(8.dp))
     RegularOutlinedTextField(
-        userInput = email,
-        onValueChange = onUpdateEmail,
+        userInput = emailInput,
+        onValueChange = updateEmailInput,
+        label = { Text(stringResource(R.string.forgot_password_email_field)) },
+        supportingText = formState.getErrorMessage(EMAIL_FIELD),
         isEmailField = true,
-        label = { Text("Email") })
+    )
     Spacer(modifier = Modifier.height(8.dp))
     Button(onClick = { onSendPasswordResetEmail() }, content = {
-        Text("Confirm")
+        Text(stringResource(R.string.forgot_password_confirm))
     })
 }
 
 @Composable
-fun LoadingState() {
+private fun LoadingState() {
     IndeterminateCircularIndicator()
 }
 
 @Composable
-fun SuccessState(
+private fun ErrorState(errorMessage: String) {
+    Text(errorMessage)
+}
+
+@Composable
+private fun SuccessState(
     successMessage: String,
     isRequestButtonEnabled: Boolean,
     onSendPasswordResetEmail: () -> Unit,
     currentCooldown: Int
 ) {
     Text(successMessage)
-    Text("Didn't receive an email?")
-    if (isRequestButtonEnabled) Text("You may request another verification")
-    else Text("You may try again in $currentCooldown seconds")
+    Text(stringResource(R.string.forgot_password_didnt_receive_email))
+    if (isRequestButtonEnabled) Text(stringResource(R.string.forgot_password_request_verification))
+    else Text(
+        stringResource(
+            R.string.forgot_password_try_again_countdown, currentCooldown.toString()
+        )
+    )
     Spacer(modifier = Modifier.height(8.dp))
     CooldownButton(enabled = isRequestButtonEnabled, onClick = {
         onSendPasswordResetEmail()
     }, content = {
-        Text("Request again")
+        Text(stringResource(R.string.forgot_password_request_again))
     })
 }
 
-@Composable
-fun ErrorState(errorMessage: String) {
-    Text(errorMessage)
-}

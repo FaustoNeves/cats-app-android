@@ -10,14 +10,14 @@ import androidx.compose.ui.input.pointer.pointerInput
 
 @Composable
 fun LoadingOverlay(
-    isContentEnabled: Boolean,
+    isContentDisabled: Boolean,
     modifier: Modifier = Modifier,
     overlayColor: Color = Color.Black.copy(alpha = 0.2f),
     content: @Composable () -> Unit
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         content()
-        if (isContentEnabled) {
+        if (isContentDisabled) {
             Box(
                 modifier = Modifier
                     .matchParentSize()

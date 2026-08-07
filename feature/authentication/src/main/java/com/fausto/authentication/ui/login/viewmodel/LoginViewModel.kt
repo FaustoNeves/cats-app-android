@@ -3,29 +3,65 @@ package com.fausto.authentication.ui.login.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.LoginUseCase
+import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIChannel
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
+import com.fausto.common.constants.EMAIL_FIELD
+import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FormState
+import com.fausto.deeplink.LoginKey
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class LoginViewModel @Inject constructor(
-    private val loginUseCase: LoginUseCase
+@HiltViewModel(assistedFactory = LoginViewModel.Factory::class)
+class LoginViewModel @AssistedInject constructor(
+    private val loginUseCase: LoginUseCase, @Assisted private val navKey: LoginKey
 ) : ViewModel() {
+
+    @AssistedFactory
+    interface Factory {
+        fun create(navKey: LoginKey): LoginViewModel
+    }
 
     private val _loginUIState: MutableStateFlow<LoginUIState> = MutableStateFlow(LoginUIState())
     val loginUIState: StateFlow<LoginUIState> = _loginUIState
 
+    init {
+        viewModelScope.launch {
+            if (navKey.accountVerified) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayAccountVerifiedSnackbar)
+            if (navKey.emailChangeSuccess) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayEmailChangeSuccessSnackbar)
+        }
+    }
+
     fun updateEmailInput(input: String) {
+        clearFormError(EMAIL_FIELD)
         _loginUIState.update { it.copy(emailInput = input) }
     }
 
     fun updatePasswordInput(input: String) {
+        clearFormError(PASSWORD_FIELD)
         _loginUIState.update { it.copy(passwordInput = input) }
+    }
+
+    private fun clearFormError(field: String) {
+        if (_loginUIState.value.formState.hasError(field)) {
+            _loginUIState.update {
+                it.copy(
+                    formState = FormState(
+                        formFieldErrors = it.formState.clearFormError(
+                            field
+                        )
+                    )
+                )
+            }
+            _loginUIState.update { it.copy(errorMessage = null) }
+        }
     }
 
     fun togglePasswordVisibility() {
@@ -33,26 +69,32 @@ class LoginViewModel @Inject constructor(
     }
 
     fun login() {
-        _loginUIState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
+            _loginUIState.update { it.copy(isLoading = true) }
             val email = _loginUIState.value.emailInput
             val password = _loginUIState.value.passwordInput
             when (val response = loginUseCase.login(email, password)) {
                 is ResultWrapper.Success -> {
                     _loginUIState.update {
                         it.copy(
-                            isLoading = false,
+                            isLoading = false, isAuthenticated = true, errorMessage = null
                         )
                     }
+                    _loginUIState.value.loginUIChannel.send(LoginUIChannel.NavigateToAccountScreen)
                 }
 
                 is ResultWrapper.Error -> {
                     _loginUIState.update {
                         it.copy(
-                            isLoading = false,
-                            successMessage = null,
-                            errorMessage = response.message
+                            isLoading = false, errorMessage = response.message
                         )
+                    }
+                    if (response.formFieldErrorMessage.isNotEmpty()) {
+                        _loginUIState.update {
+                            it.copy(formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                formFieldErrorMessage.field to formFieldErrorMessage.description
+                            }))
+                        }
                     }
                 }
             }

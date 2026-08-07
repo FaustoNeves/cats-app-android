@@ -17,8 +17,8 @@ android {
         applicationId = "com.fausto.cats"
         minSdk = 24
         targetSdk = 36
-        versionCode = 13
-        versionName = "10.4"
+        versionCode = 14
+        versionName = "10.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -82,6 +82,8 @@ dependencies {
     kapt(libs.dagger.hilt.compiler)
     implementation(platform("com.google.firebase:firebase-bom:32.8.0"))
     implementation("com.google.firebase:firebase-analytics-ktx")
+    //Kotlin Serialization
+    implementation(libs.kotlinx.serialization.core)
     implementation(libs.kotlinx.serialization.json)
 
     //Hilt
@@ -106,10 +108,11 @@ dependencies {
     implementation(libs.androidx.compose.material3.icons.extended)
     debugImplementation(libs.androidx.compose.tooling)
 
-
+    implementation(project(":core:deeplink"))
     implementation(project(":feature:breeds"))
     implementation(project(":feature:authentication"))
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:texts"))
+    implementation(project(":core:persistence"))
 }

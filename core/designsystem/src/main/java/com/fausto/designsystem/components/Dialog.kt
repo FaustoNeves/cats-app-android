@@ -1,24 +1,29 @@
 package com.fausto.designsystem.components
 
 import android.content.res.Configuration
-import android.util.Log
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.fausto.designsystem.R
 import com.fausto.designsystem.theme.CatsAppTheme
-import java.util.UUID
 import com.fausto.texts.R as textModule
 
 /**
@@ -32,78 +37,252 @@ import com.fausto.texts.R as textModule
  *   events for this button so they need to be set up by the caller.
  * @param title title which should specify the purpose of the dialog. The title is not mandatory,
  *   because there may be sufficient information inside the error message.
- * @param errorMessage text which presents the details regarding the dialog's purpose.
- * @param buttonText confirm button's text.
+ * @param message text which presents the details regarding the dialog's purpose.
+ * @param confirmButtonText confirm button's text.
  */
 
 @Composable
-fun ErrorDialog(
+fun RegularDialog(
     modifier: Modifier = Modifier,
     onDismissRequest: (() -> Unit)? = null,
     confirmButtonAction: (() -> Unit)? = null,
     dismissButtonAction: (() -> Unit)? = null,
-    contentDescriptionIcon: String? = null,
-    title: String? = null,
-    errorMessage: String,
-    buttonText: String? = null,
+    icon: @Composable (() -> Unit)? = null,
+    title: String,
+    message: String? = null,
+    confirmButtonText: String,
+    dismissButtonText: String? = null,
+    dialogProperties: DialogProperties? = null,
 ) {
-    val errorKey = UUID.randomUUID().mostSignificantBits
-    key(errorKey) {
-        AlertDialog(
-            modifier = modifier.padding(top = 12.dp, bottom = 12.dp),
-            text = {
+    AlertDialog(
+        modifier = modifier.padding(top = 12.dp, bottom = 12.dp), onDismissRequest = {
+            onDismissRequest?.invoke()
+        }, confirmButton = {
+            Button(onClick = {
+                confirmButtonAction?.invoke()
+            }, content = {
                 Text(
-                    text = errorMessage
+                    text = confirmButtonText
                 )
-            },
-            onDismissRequest = {
-                onDismissRequest?.invoke()
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmButtonAction?.invoke()
+            })
+        }, dismissButton = {
+            dismissButtonAction?.let { dismissAction ->
+                OutlinedButton(onClick = {
+                    dismissAction.invoke()
                 }, content = {
                     Text(
-                        text = buttonText ?: stringResource(textModule.string.try_again_button)
+                        text = dismissButtonText ?: stringResource(textModule.string.dismiss_button)
                     )
                 })
-            },
-            dismissButton = {
-                dismissButtonAction?.let { dismissAction ->
-                    TextButton(onClick = {
-                        dismissAction.invoke()
-                    }, content = {
-                        Text(text = stringResource(textModule.string.dismiss_button))
-                    })
-                }
-            },
-            icon = {
-                Icon(
-                    painter = painterResource(R.drawable.baseline_error_24),
-                    contentDescription = contentDescriptionIcon,
-                    tint = MaterialTheme.colorScheme.error
+            }
+        }, icon = icon, title = {
+            Text(text = title)
+        }, text = {
+            message?.let {
+                Text(
+                    text = it
                 )
-            },
-            title = {
-                Text(text = title ?: stringResource(textModule.string.error_dialog_title))
-            },
-            properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+            }
+        }, properties = dialogProperties ?: DialogProperties(
+            dismissOnBackPress = false, dismissOnClickOutside = false
         )
-    }
+    )
 }
 
 @Preview(name = "light mode")
 @Preview(name = "dark mode", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
-fun ErrorScreenPreview() {
+fun RegularScreenPreview() {
     CatsAppTheme {
-        ErrorDialog(
+        RegularDialog(
             onDismissRequest = {},
             confirmButtonAction = {},
             dismissButtonAction = {},
             title = "Error title",
-            errorMessage = "Failed to retrieve cats",
-            buttonText = "Try again"
+            message = "Failed to retrieve cats",
+            confirmButtonText = "Try again",
         )
     }
+}
+
+@Composable
+fun TextFieldDialog(
+    onDismissRequest: () -> Unit,
+    properties: DialogProperties? = null,
+    userInput: String,
+    updateUserInput: (String) -> Unit,
+    message: String,
+    supportingText: String?,
+    confirmButtonAction: (() -> Unit),
+    dismissButtonAction: (() -> Unit),
+    isPasswordTextField: Boolean = false,
+    isPasswordVisible: Boolean = false,
+    togglePasswordVisibility: (() -> Unit)? = null,
+    errorMessage: String? = null,
+    isContentDisabled: Boolean = false,
+) {
+    Dialog(
+        onDismissRequest = onDismissRequest, properties = properties ?: DialogProperties(
+            dismissOnBackPress = true, dismissOnClickOutside = true
+        ), content = {
+            LoadingOverlay(
+                isContentDisabled = isContentDisabled
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Card(
+                        modifier = Modifier.align(Alignment.Center)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .padding(
+                                    start = 12.dp,
+                                    top = 12.dp,
+                                    end = 12.dp,
+                                    bottom = 8.dp,
+                                )
+                                .align(Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(message)
+                            Spacer(Modifier.height(18.dp))
+                            if (isPasswordTextField) PasswordOutlinedTextField(
+                                userInput = userInput,
+                                onValueChange = updateUserInput,
+                                passwordVisible = isPasswordVisible,
+                                onPasswordVisibilityChange = { togglePasswordVisibility?.invoke() },
+                                supportingText = supportingText,
+                            )
+                            else RegularOutlinedTextField(
+                                userInput = userInput,
+                                onValueChange = updateUserInput,
+                                supportingText = supportingText,
+                            )
+                            if (isContentDisabled) IndeterminateCircularIndicator(fillMaxSize = false)
+                            Spacer(Modifier.height(24.dp))
+                            errorMessage?.let {
+                                Text(errorMessage)
+                                Spacer(Modifier.height(24.dp))
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    space = 16.dp, alignment = Alignment.End
+                                )
+                            ) {
+                                OutlinedButton(onClick = {
+                                    dismissButtonAction.invoke()
+                                }, content = {
+                                    Text(text = stringResource(textModule.string.dismiss_button))
+                                })
+                                Button(onClick = {
+                                    confirmButtonAction.invoke()
+                                }, content = {
+                                    Text(
+                                        text = stringResource(textModule.string.confirm_button)
+                                    )
+                                })
+                            }
+                        }
+                    }
+                }
+            }
+        })
+}
+
+@Composable
+fun NewPasswordDialog(
+    onDismissRequest: () -> Unit,
+    properties: DialogProperties? = null,
+    passwordInput: String,
+    confirmPasswordInput: String,
+    updatePasswordInput: (String) -> Unit,
+    updateConfirmPasswordInput: (String) -> Unit,
+    passwordSupportingText: String?,
+    confirmPasswordSupportingText: String?,
+    isPasswordVisible: Boolean,
+    isConfirmPasswordVisible: Boolean,
+    togglePasswordVisibility: (() -> Unit),
+    toggleConfirmPasswordVisibility: (() -> Unit),
+    errorMessage: String? = null,
+    isContentDisabled: Boolean = false,
+    confirmButtonAction: (() -> Unit),
+    dismissButtonAction: (() -> Unit),
+) {
+    Dialog(
+        onDismissRequest = onDismissRequest, properties = properties ?: DialogProperties(
+            dismissOnClickOutside = false,
+            usePlatformDefaultWidth = false,
+        ), content = {
+            LoadingOverlay(
+                isContentDisabled = isContentDisabled
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Card(
+                        modifier = Modifier.align(Alignment.Center)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .padding(
+                                    start = 12.dp,
+                                    top = 12.dp,
+                                    end = 12.dp,
+                                    bottom = 8.dp,
+                                )
+                                .align(Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text("Choose a new password")
+                            Spacer(Modifier.height(18.dp))
+                            PasswordOutlinedTextField(
+                                userInput = passwordInput,
+                                onValueChange = updatePasswordInput,
+                                passwordVisible = isPasswordVisible,
+                                onPasswordVisibilityChange = { togglePasswordVisibility.invoke() },
+                                supportingText = passwordSupportingText,
+                            )
+                            Text("Confirm your password")
+                            Spacer(Modifier.height(18.dp))
+                            PasswordOutlinedTextField(
+                                userInput = confirmPasswordInput,
+                                onValueChange = updateConfirmPasswordInput,
+                                passwordVisible = isConfirmPasswordVisible,
+                                onPasswordVisibilityChange = { toggleConfirmPasswordVisibility.invoke() },
+                                supportingText = confirmPasswordSupportingText,
+                            )
+                            if (isContentDisabled) IndeterminateCircularIndicator(fillMaxSize = false)
+                            Spacer(Modifier.height(24.dp))
+                            errorMessage?.let {
+                                Text(errorMessage)
+                                Spacer(Modifier.height(24.dp))
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    space = 16.dp, alignment = Alignment.End
+                                )
+                            ) {
+                                OutlinedButton(onClick = {
+                                    dismissButtonAction.invoke()
+                                }, content = {
+                                    Text(text = stringResource(textModule.string.dismiss_button))
+                                })
+                                Button(onClick = {
+                                    confirmButtonAction.invoke()
+                                }, content = {
+                                    Text(
+                                        text = stringResource(textModule.string.confirm_button)
+                                    )
+                                })
+                            }
+                        }
+                    }
+                }
+            }
+        })
 }

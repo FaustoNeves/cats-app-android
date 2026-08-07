@@ -1,14 +1,17 @@
 package com.fausto.network.cats.apihelper
 
 import com.fausto.common.result.FormFieldErrorMessage
-import com.fausto.network.cats.exceptions.ApiErrorResponse
 import com.fausto.common.result.ResultWrapper
+import com.fausto.network.cats.exceptions.ApiErrorResponse
 import kotlinx.serialization.json.Json
 import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
 import java.net.UnknownHostException
 
+/**
+ * Whenever you have any http request exception, just checkout this class
+ * */
 suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
     return try {
         ResultWrapper.Success(apiCall())
@@ -31,8 +34,7 @@ suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
                     code = apiError?.code,
                     formFieldErrorMessage = apiError?.errors?.map {
                         FormFieldErrorMessage(it.field, it.description)
-                    } ?: emptyList()
-                )
+                    } ?: emptyList())
             }
 
             else -> {
@@ -57,7 +59,13 @@ fun Response<*>.parseApiError(): ApiErrorResponse? {
     }
 }
 
-fun <T> Response<T>.requireBody(): T {
+fun <T> Response<T>.isRequestSuccessful(): Boolean {
+    if (raw().isSuccessful) {
+        return this.isSuccessful
+    } else throw HttpException(this)
+}
+
+fun <T> Response<T>.validateRequestAndFetchBody(): T {
     if (!isSuccessful) {
         throw HttpException(this)
     }

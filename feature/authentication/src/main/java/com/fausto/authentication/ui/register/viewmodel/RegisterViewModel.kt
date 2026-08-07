@@ -7,8 +7,6 @@ import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_COOLDOWN
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_STARTS_AT
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
-import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIStateError
-import com.fausto.authentication.ui.register.viewmodel.viewstate.ResendVerificationUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
@@ -34,9 +32,6 @@ class RegisterViewModel @Inject constructor(
     )
     val registerViewState: StateFlow<RegisterUIState> = _registerViewState
 
-    private val _formState: MutableStateFlow<FormState> = MutableStateFlow(FormState())
-    val formState: StateFlow<FormState> = _formState
-
     fun updateEmailInput(input: String) {
         clearFormError(EMAIL_FIELD)
         _registerViewState.update { it.copy(emailInput = input) }
@@ -53,8 +48,18 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun clearFormError(field: String) {
-        _formState.update { FormState(it.formFieldErrors.filter { formFieldError -> formFieldError.key != field }) }
-        _registerViewState.update { it.copy(error = null) }
+        if (_registerViewState.value.formState.hasError(field)) {
+            _registerViewState.update {
+                it.copy(
+                    formState = FormState(
+                        formFieldErrors = it.formState.clearFormError(
+                            field
+                        )
+                    )
+                )
+            }
+            _registerViewState.update { it.copy(errorMessage = null) }
+        }
     }
 
     fun togglePasswordVisibility() {
@@ -65,33 +70,20 @@ class RegisterViewModel @Inject constructor(
         _registerViewState.update { it.copy(isConfirmPasswordVisible = !it.isConfirmPasswordVisible) }
     }
 
-    private fun startCooldown() {
-        _registerViewState.update {
-            it.copy(
-                resendVerificationUIState = it.resendVerificationUIState.copy(
-                    isResendingInProgress = true
-                )
-            )
-        }
+    private fun startCountdown() {
         var cooldown = _registerViewState.value.resendVerificationUIState.resendVerificationCooldown
         viewModelScope.launch {
             while (cooldown >= _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt) {
                 _registerViewState.update {
                     it.copy(
-                        resendVerificationUIState = ResendVerificationUIState(
-                            resendVerificationCooldown = cooldown
+                        resendVerificationUIState = it.resendVerificationUIState.copy(
+                            resendVerificationCooldown = cooldown,
+                            isResendingAvailable = cooldown == _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt
                         )
                     )
                 }
                 cooldown--
                 delay(1000)
-            }
-            _registerViewState.update {
-                it.copy(
-                    resendVerificationUIState = it.resendVerificationUIState.copy(
-                        isResendingInProgress = false
-                    )
-                )
             }
         }
     }
@@ -102,7 +94,7 @@ class RegisterViewModel @Inject constructor(
         val confirmPassword = _registerViewState.value.confirmPasswordInput
         _registerViewState.update {
             it.copy(
-                isLoading = true, successMessage = null, error = null
+                isLoading = true, successMessage = null, errorMessage = null
             )
         }
         viewModelScope.launch {
@@ -113,10 +105,10 @@ class RegisterViewModel @Inject constructor(
                             isLoading = false,
                             successMessage = response.data.message,
                             isRegisteredSuccess = true,
-                            error = null
+                            errorMessage = null
                         )
                     }
-                    startCooldown()
+                    startCountdown()
                 }
 
                 is ResultWrapper.Error -> {
@@ -125,15 +117,16 @@ class RegisterViewModel @Inject constructor(
                             isLoading = false,
                             successMessage = null,
                             isRegisteredSuccess = false,
-                            error = RegisterUIStateError(
-                                response.code, response.message
-                            )
+                            errorMessage = response.message
+
                         )
                     }
                     if (response.code.equals(VALIDATION_ERROR) && response.formFieldErrorMessage.isNotEmpty()) {
-                        _formState.value = FormState(response.formFieldErrorMessage.associate {
-                            it.field to it.description
-                        })
+                        _registerViewState.update {
+                            it.copy(formState = FormState(response.formFieldErrorMessage.associate { formFieldErrorMessage ->
+                                formFieldErrorMessage.field to formFieldErrorMessage.description
+                            }))
+                        }
                     }
                 }
             }
@@ -144,7 +137,7 @@ class RegisterViewModel @Inject constructor(
         _registerViewState.update {
             it.copy(
                 isLoading = true,
-                error = null,
+                errorMessage = null,
                 resendVerificationUIState = it.resendVerificationUIState.copy(
                     resendVerificationCooldown = RESEND_VERIFICATION_COOLDOWN,
                     resendVerificationStartsAt = RESEND_VERIFICATION_STARTS_AT
@@ -161,7 +154,7 @@ class RegisterViewModel @Inject constructor(
                             successMessage = response.data.message,
                         )
                     }
-                    startCooldown()
+                    startCountdown()
                 }
 
                 is ResultWrapper.Error -> {
@@ -169,7 +162,7 @@ class RegisterViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             successMessage = null,
-                            error = RegisterUIStateError(response.code, response.message)
+                            errorMessage = response.message
                         )
                     }
                 }

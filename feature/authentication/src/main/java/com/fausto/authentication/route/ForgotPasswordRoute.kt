@@ -5,24 +5,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation3.runtime.NavKey
 import com.fausto.authentication.ui.forgotpassword.screen.ForgotPasswordScreen
 import com.fausto.authentication.ui.forgotpassword.viewmodel.ForgotPasswordViewModel
-
-data object ForgotPasswordKey : NavKey
 
 @Composable
 fun ForgotPasswordRoute(
     modifier: Modifier = Modifier,
-    viewModel: ForgotPasswordViewModel = hiltViewModel(),
-    onBackAction: () -> Unit
+    forgotPasswordViewModel: ForgotPasswordViewModel = hiltViewModel(),
+    onBackButtonAction: () -> Unit
 ) {
-    val forgotPasswordUIState by viewModel.forgotPasswordUIState.collectAsStateWithLifecycle()
+    val forgotPasswordUIState by forgotPasswordViewModel.forgotPasswordUIState.collectAsStateWithLifecycle()
     ForgotPasswordScreen(
         modifier = modifier,
         uiState = forgotPasswordUIState,
-        onUpdateEmailUserInput = { viewModel.updateUserEmailInput(it) },
-        onSendPasswordResetEmail = { viewModel.sendPasswordEmailVerification() },
-        onBackAction = { onBackAction() },
+        updateEmailInput = { forgotPasswordViewModel.updateEmailInput(it) },
+        onSendPasswordResetEmail = { forgotPasswordViewModel.sendPasswordEmailVerification() },
+        onBackButtonAction = { onBackButtonAction() },
     )
 }

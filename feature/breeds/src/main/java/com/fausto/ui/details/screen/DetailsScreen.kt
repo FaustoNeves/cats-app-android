@@ -1,31 +1,31 @@
 package com.fausto.ui.details.screen
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.data.mapper.toUIModel
 import com.fausto.designsystem.components.DetailsBreedCard
 import com.fausto.designsystem.components.DetailsScreenTab
-import com.fausto.designsystem.components.ErrorDialog
 import com.fausto.designsystem.components.GalleryHorizontalPager
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
+import com.fausto.designsystem.components.RegularDialog
 import com.fausto.domain.model.BreedImageModel
 import com.fausto.domain.model.BreedModel
 import com.fausto.texts.R
@@ -36,30 +36,30 @@ internal fun DetailsScreen(
     modifier: Modifier = Modifier,
     uiState: DetailsUIState,
     onErrorRetryAction: () -> Unit,
-    backButtonAction: () -> Unit,
+    onBackButtonAction: () -> Unit,
 ) {
     Column(
-        modifier = modifier.padding(start = 8.dp, end = 8.dp)
+        modifier = modifier.padding(all = 8.dp)
     ) {
         if (uiState.isLoading) LoadingState()
         else if (uiState.errorEvent != null) ErrorState(
             modifier = modifier.fillMaxSize(),
             errorMessage = uiState.errorEvent.message,
-            backButtonAction = backButtonAction,
+            backButtonAction = onBackButtonAction,
             retryAction = onErrorRetryAction,
         )
         else if (uiState.details != null) SuccessState(
             modifier = modifier,
             breedModel = uiState.details.breedModel,
             breedImages = uiState.details.breedImageModel,
-            backButtonAction = backButtonAction,
+            backButtonAction = onBackButtonAction,
         )
     }
 }
 
 @Composable
-private fun LoadingState(modifier: Modifier = Modifier) {
-    IndeterminateCircularIndicator(modifier = modifier)
+private fun LoadingState() {
+    IndeterminateCircularIndicator()
 }
 
 @Composable
@@ -69,11 +69,20 @@ private fun ErrorState(
     backButtonAction: () -> Unit,
     retryAction: () -> Unit,
 ) {
-    ErrorDialog(
+    RegularDialog(
         modifier = modifier,
         confirmButtonAction = retryAction,
         dismissButtonAction = backButtonAction,
-        errorMessage = errorMessage,
+        icon = {
+            Icon(
+                painter = painterResource(com.fausto.designsystem.R.drawable.baseline_error_24),
+                contentDescription = stringResource(R.string.error_content_description),
+                tint = MaterialTheme.colorScheme.error
+            )
+        },
+        title = stringResource(R.string.error_dialog_title),
+        message = errorMessage,
+        confirmButtonText = stringResource(R.string.try_again_button),
     )
 }
 

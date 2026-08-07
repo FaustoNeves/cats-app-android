@@ -20,8 +20,7 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )
         }
     }
@@ -53,4 +52,6 @@ dependencies {
     testImplementation(libs.assertj)
 
     implementation(project(":core:common"))
-    implementation(project(":core:texts")) }
+    implementation(project(":core:texts"))
+    implementation(project(":core:persistence"))
+}

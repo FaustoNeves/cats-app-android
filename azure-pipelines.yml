@@ -46,6 +46,6 @@ steps:
       serviceConnection: 'catsdevops'
       applicationId: 'com.fausto.cats'
       action: 'SingleBundle'
-      bundleFile: 'app/build/outputs/bundle/release/app-prod-release.aab'
+      bundleFile: 'app/build/outputs/bundle/prodRelease/app-prod-release.aab'
       track: 'beta'
       changesNotSentForReview: true

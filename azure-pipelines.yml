@@ -8,12 +8,14 @@ variables:
   - group: android-signing-variables
 
 steps:
+  # https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/download-secure-file-v1?view=azure-pipelines&tabs=windows
   - task: DownloadSecureFile@1
     name: DownloadKeystore
     displayName: 'Download Keystore'
     inputs:
-      secureFile: 'cats_key.jks'
+      secureFile: 'cats.jks'
 
+  # https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/gradle-v3?view=azure-pipelines
   - task: Gradle@3
     displayName: 'Build and Sign App Bundle'
     inputs:
@@ -22,21 +24,28 @@ steps:
       javaHomeOption: 'JDKVersion'
       jdkVersionOption: '17'
       jdkArchitectureOption: 'x64'
-      #publishJUnitResults: true
-      #testResultsFiles: '**/test-results/testDebugUnitTest/*.xml'
-      #tasks: 'clean testDebugUnitTest bundleRelease' # 'bundleRelease' will build AND sign the AAB
+      publishJUnitResults: true
+      testResultsFiles: '**/test-results/testDebugUnitTest/*.xml'
       tasks: 'clean bundleRelease' # 'bundleRelease' will build AND sign the AAB
     env:
+      # https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/download-secure-file-v1?view=azure-pipelines&utm_source=chatgpt.com&tabs=windows
       KEYSTORE_FILE: $(DownloadKeystore.secureFilePath)
-      KEYSTORE_PASS: $(key.password)
-      KEY_PASS: $(keystore.password)
+      KEYSTORE_PASS: $(keystore.password)
+      KEY_PASS: $(key.password)
       ALIAS: $(key.alias)
 
+  - script: |
+      echo "=== Generated AAB files ==="
+      find "$(Build.SourcesDirectory)" -type f -name "*.aab" -print
+    displayName: 'Find generated AAB'
+
+  # https://learn.microsoft.com/en-us/azure/devops/pipelines/ecosystems/android?view=azure-devops#release
   - task: GooglePlayRelease@4
     displayName: 'Upload to Google Play Beta'
     inputs:
       serviceConnection: 'catsdevops'
       applicationId: 'com.fausto.cats'
       action: 'SingleBundle'
-      bundleFile: 'app/build/outputs/bundle/release/app-release.aab'
+      bundleFile: 'app/build/outputs/bundle/release/app-prod-release.aab'
       track: 'beta'
+      changesNotSentForReview: true

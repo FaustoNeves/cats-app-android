@@ -48,4 +48,3 @@ steps:
       action: 'SingleBundle'
       bundleFile: 'app/build/outputs/bundle/prodRelease/app-prod-release.aab'
       track: 'beta'
-      changesNotSentForReview: true

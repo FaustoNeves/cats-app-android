@@ -34,11 +34,6 @@ steps:
       KEY_PASS: $(key.password)
       ALIAS: $(key.alias)
 
-  - script: |
-      echo "=== Generated AAB files ==="
-      find "$(Build.SourcesDirectory)" -type f -name "*.aab" -print
-    displayName: 'Find generated AAB'
-
   # https://learn.microsoft.com/en-us/azure/devops/pipelines/ecosystems/android?view=azure-devops#release
   - task: GooglePlayRelease@4
     displayName: 'Upload to Google Play Beta'

@@ -8,5 +8,5 @@ val RESET_PASSWORD_DEEP_LINK_URL =
 
 fun EMAIL_CHANGE_SUCCESS_URL(isAuthenticated: Boolean): String {
     return if (isAuthenticated) "catsapp://auth/email-change-success" + "?${AccountKey::emailChangeSuccess.name} = ${true}"
-    else "catsapp://auth/email-change-success" + "?${AccountKey::emailChangeSuccess.name} = ${false}"
+    else "catsapp://auth/email-change-success" + "?${LoginKey::emailChangeSuccess.name} = ${false}"
 }

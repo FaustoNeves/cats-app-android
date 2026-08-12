@@ -124,7 +124,8 @@ fun MainNavHost(
                         creationCallback = { factory -> factory.create(resetPasswordKey) })
                 ResetPasswordRoute(resetPasswordViewModel = viewModel, onResetPassword = {
                     navBackStack.removeLastOrNull()
-                    navBackStack.add(AccountKey())
+                    if (!navBackStack.contains(LoginKey()))
+                        navBackStack.add(LoginKey())
                 }, onBackButtonAction = {
                     if (isAuthenticated) {
                         navBackStack.removeLastOrNull()

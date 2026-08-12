@@ -1,7 +1,9 @@
 package com.fausto.cats.ui.viewmodel
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fausto.cats.ui.viewmodel.viewstate.MainUIChannel
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
 import com.fausto.persistence.repository.AuthState
 import com.fausto.persistence.repository.TokenRepository
@@ -36,6 +38,15 @@ class MainViewModel @Inject constructor(
                 AuthState.Unauthenticated -> _mainUIState.update {
                     it.copy(isAuthenticated = false)
                 }
+            }
+        }
+    }
+
+    fun handleIncomingIntent(deepLinkUri: Uri?) {
+        deepLinkUri?.let {
+            viewModelScope.launch {
+                _mainUIState.update { it.copy(incomingUri = deepLinkUri.toString()) }
+                _mainUIState.value.mainUIChannel.send(MainUIChannel.HandleIncomingIntent)
             }
         }
     }

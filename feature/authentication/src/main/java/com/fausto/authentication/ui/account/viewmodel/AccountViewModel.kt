@@ -273,7 +273,7 @@ class AccountViewModel @AssistedInject constructor(
         }
     }
 
-    fun clearSession() {
+    fun onLogout() {
         viewModelScope.launch {
             tokenRepository.clearToken()
         }

@@ -33,18 +33,20 @@ fun ResetPasswordScreen(
 ) {
     LoadingOverlay(isContentDisabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
-            IconBackButton(
-                backButtonAction = { onBackButtonAction() })
-            Text(stringResource(R.string.password_reset_title))
-            Spacer(modifier = Modifier.height(16.dp))
-            if (uiState.successMessage == null) SetForms(
-                uiState = uiState, formState = uiState.formState,
-                updatePasswordInput = updatePasswordInput,
-                updateConfirmPasswordInput = updateConfirmPasswordInput,
-                togglePasswordVisibility = togglePasswordVisibility,
-                toggleConfirmPasswordVisibility = toggleConfirmPasswordVisibility,
-                onConfirmResetPassword = onConfirmResetPassword,
-            )
+            if (uiState.successMessage == null) {
+                IconBackButton(
+                    backButtonAction = { onBackButtonAction() })
+                Text(stringResource(R.string.password_reset_title))
+                Spacer(modifier = Modifier.height(16.dp))
+                SetForms(
+                    uiState = uiState, formState = uiState.formState,
+                    updatePasswordInput = updatePasswordInput,
+                    updateConfirmPasswordInput = updateConfirmPasswordInput,
+                    togglePasswordVisibility = togglePasswordVisibility,
+                    toggleConfirmPasswordVisibility = toggleConfirmPasswordVisibility,
+                    onConfirmResetPassword = onConfirmResetPassword,
+                )
+            }
             if (uiState.isLoading) LoadingState()
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
             if (uiState.successMessage != null) SuccessState(

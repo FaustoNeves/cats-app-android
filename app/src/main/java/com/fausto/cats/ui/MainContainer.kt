@@ -45,27 +45,16 @@ fun MainContainer(
     val syntheticBackStack = buildBackStack(
         startKey = initialNavKey, buildFullPath = isNewTask
     )
-    //Check if it makes sense to initialize the navBackStack with syntheticBackStack here
     val navBackStack: NavBackStack<NavKey> =
         rememberNavBackStack(*(syntheticBackStack.toTypedArray()))
-    if (deepLinkUri != null) {
-        navBackStack.clear()
-        navBackStack.addAll(syntheticBackStack.toTypedArray())
+
+    deepLinkUri?.let {
+        setDeepLinkNavigation(navBackStack, syntheticBackStack)
     }
 
     LaunchedEffect(uiState.isAuthenticated) {
         uiState.isAuthenticated?.let { isUserAuthenticated ->
-            if (isUserAuthenticated) {
-                if (navBackStack.last().javaClass == LoginKey().javaClass) {
-                    navBackStack.removeIf { navKey -> navKey.javaClass == LoginKey().javaClass }
-                    navBackStack.add(AccountKey())
-                }
-            } else {
-                if (protectedKeys.contains(navBackStack.last().javaClass)) {
-                    navBackStack.clear()
-                    navBackStack.addAll(listOf(CatalogKey, LoginKey()))
-                }
-            }
+            sessionHandler(isUserAuthenticated, navBackStack)
         }
     }
 
@@ -112,4 +101,25 @@ private fun buildInitialNavKey(deepLinkUri: Uri?, isAuthenticated: Boolean?): Na
     return match?.let {
         KeyDecoder(match.args).decodeSerializableValue(match.serializer)
     } ?: CatalogKey
+}
+
+private fun setDeepLinkNavigation(
+    navBackStack: NavBackStack<NavKey>, syntheticBackStack: List<NavKey>
+) {
+    navBackStack.clear()
+    navBackStack.addAll(syntheticBackStack.toTypedArray())
+}
+
+private fun sessionHandler(isUserAuthenticated: Boolean, navBackStack: NavBackStack<NavKey>) {
+    if (isUserAuthenticated) {
+        if (navBackStack.last().javaClass == LoginKey().javaClass) {
+            navBackStack.removeIf { navKey -> navKey.javaClass == LoginKey().javaClass }
+            navBackStack.add(AccountKey())
+        }
+    } else {
+        if (protectedKeys.contains(navBackStack.last().javaClass)) {
+            navBackStack.clear()
+            navBackStack.addAll(listOf(CatalogKey, LoginKey()))
+        }
+    }
 }

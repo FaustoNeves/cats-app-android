@@ -121,5 +121,9 @@ private fun sessionHandler(isUserAuthenticated: Boolean, navBackStack: NavBackSt
             navBackStack.clear()
             navBackStack.addAll(listOf(CatalogKey, LoginKey()))
         }
+        if (navBackStack.last().javaClass == LoginKey().javaClass) {
+            navBackStack.removeLastOrNull()
+            navBackStack.add(LoginKey())
+        }
     }
 }

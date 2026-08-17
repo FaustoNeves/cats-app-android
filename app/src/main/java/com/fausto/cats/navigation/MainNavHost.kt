@@ -81,14 +81,11 @@ fun MainNavHost(
                     vmf.create(accountKey)
                 }
                 AccountRoute(
-                    accountViewModel = viewModel,
-                    onEditAccount = { userEmail ->
+                    accountViewModel = viewModel, onEditAccount = { userEmail ->
                         navBackStack.add(EditAccountKey(userEmail = userEmail))
-                    },
-                    onBackButtonAction = {
+                    }, onBackButtonAction = {
                         onBackAction()
-                    },
-                    snackbarHostState = snackbarHostState
+                    }, snackbarHostState = snackbarHostState
                 )
             }
             entry<LoginKey> { loginKey ->
@@ -99,7 +96,7 @@ fun MainNavHost(
                 LoginRoute(
                     loginViewModel = viewModel, onLoginSuccess = {
                         navBackStack.removeLastOrNull()
-                        navBackStack.add(AccountKey())
+                        navBackStack.add(AccountKey(emailChangeSuccess = false))
                     }, onRegister = {
                         navBackStack.add(RegisterKey)
                     }, onForgotPassword = {
@@ -124,8 +121,7 @@ fun MainNavHost(
                         creationCallback = { factory -> factory.create(resetPasswordKey) })
                 ResetPasswordRoute(resetPasswordViewModel = viewModel, onResetPassword = {
                     navBackStack.removeLastOrNull()
-                    if (!navBackStack.contains(LoginKey()))
-                        navBackStack.add(LoginKey())
+                    if (!navBackStack.contains(LoginKey())) navBackStack.add(LoginKey())
                 }, onBackButtonAction = {
                     if (isAuthenticated) {
                         navBackStack.removeLastOrNull()

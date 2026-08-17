@@ -72,20 +72,20 @@ private fun ErrorState(
     errorMessage: String,
     retryAction: () -> Unit,
 ) {
-    RegularDialog(
-        modifier = modifier,
-        confirmButtonAction = retryAction,
-        icon = {
-            Icon(
-                painter = painterResource(com.fausto.designsystem.R.drawable.baseline_error_24),
-                contentDescription = stringResource(R.string.error_content_description),
-                tint = MaterialTheme.colorScheme.error
-            )
-        },
-        title = stringResource(R.string.error_dialog_title),
-        message = errorMessage,
-        confirmButtonText = stringResource(R.string.try_again_button),
-    )
+//    RegularDialog(
+//        modifier = modifier,
+//        confirmButtonAction = retryAction,
+//        icon = {
+//            Icon(
+//                painter = painterResource(com.fausto.designsystem.R.drawable.baseline_error_24),
+//                contentDescription = stringResource(R.string.error_content_description),
+//                tint = MaterialTheme.colorScheme.error
+//            )
+//        },
+//        title = stringResource(R.string.error_dialog_title),
+//        message = errorMessage,
+//        confirmButtonText = stringResource(R.string.try_again_button),
+//    )
 }
 
 @Composable

@@ -30,6 +30,7 @@ fun AccountRoute(
             }
         }
     }
+
     AccountScreen(
         modifier = modifier,
         uiState = accountUIState,

@@ -24,15 +24,11 @@ import kotlinx.coroutines.flow.receiveAsFlow
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Bug: email change deeplink is not working for both authenticated and unauthenticated state
-     *
      * Bug: password visibility in change password screen
      *
      * Move all countdown stuff to core module (countdowns and resending timers)
      *
      * Add structure for invalid deeplink
-     *
-     * Fix and improve pipeline
      *
      * Allow images to be favorited
      * Add favorite section in navigation bar

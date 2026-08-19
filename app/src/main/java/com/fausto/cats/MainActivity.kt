@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Bug: password visibility in change password screen
+     * Bug: Moving to log in makes bottom bar disappear
      *
      * Move all countdown stuff to core module (countdowns and resending timers)
      *

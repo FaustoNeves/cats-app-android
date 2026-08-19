@@ -45,10 +45,13 @@ fun ChangePasswordScreen(
                 newPasswordInput = uiState.newPasswordInput,
                 confirmNewPasswordInput = uiState.confirmNewPasswordInput,
                 currentPasswordInput = uiState.currentPasswordInput,
+                isCurrentPasswordVisible = uiState.isCurrentPasswordVisible,
+                isNewPasswordVisible = uiState.isNewPasswordVisible,
+                isConfirmNewPasswordVisible = uiState.isConfirmNewPasswordVisible,
                 updateInput = updateInput,
                 togglePasswordVisibility = togglePasswordVisibility,
                 changePassword = changePassword,
-                formState = uiState.formState
+                formState = uiState.formState,
             )
             if (uiState.errorType != null) ErrorState(
                 uiState.errorType, uiState.errorMessage, onClearSession
@@ -105,6 +108,9 @@ private fun SetForms(
     newPasswordInput: String,
     confirmNewPasswordInput: String,
     currentPasswordInput: String,
+    isCurrentPasswordVisible: Boolean,
+    isNewPasswordVisible: Boolean,
+    isConfirmNewPasswordVisible: Boolean,
     updateInput: (input: String, field: String) -> Unit,
     togglePasswordVisibility: (field: String) -> Unit,
     changePassword: () -> Unit,
@@ -121,7 +127,7 @@ private fun SetForms(
             )
         },
         supportingText = formState.getErrorMessage(NEW_PASSWORD_FIELD),
-        passwordVisible = true,
+        passwordVisible = isNewPasswordVisible,
         onPasswordVisibilityChange = {
             togglePasswordVisibility(NEW_PASSWORD_FIELD)
         })
@@ -135,7 +141,7 @@ private fun SetForms(
             )
         },
         supportingText = formState.getErrorMessage(CONFIRM_NEW_PASSWORD_FIELD),
-        passwordVisible = true,
+        passwordVisible = isConfirmNewPasswordVisible,
         onPasswordVisibilityChange = { togglePasswordVisibility(CONFIRM_NEW_PASSWORD_FIELD) })
     Spacer(modifier = Modifier.height(8.dp))
     PasswordOutlinedTextField(
@@ -147,7 +153,7 @@ private fun SetForms(
             )
         },
         supportingText = formState.getErrorMessage(CURRENT_PASSWORD_FIELD),
-        passwordVisible = true,
+        passwordVisible = isCurrentPasswordVisible,
         onPasswordVisibilityChange = { togglePasswordVisibility(CURRENT_PASSWORD_FIELD) })
     Spacer(modifier = Modifier.height(18.dp))
     Button(

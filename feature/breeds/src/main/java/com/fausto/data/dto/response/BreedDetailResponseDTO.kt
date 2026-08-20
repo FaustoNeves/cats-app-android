@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class BreedDetailDTO(
-    val weight: WeightResponseDTO,
+    val weight: WeightResponseDTO?,
     val id: String?,
     val name: String?,
     val temperament: String?,

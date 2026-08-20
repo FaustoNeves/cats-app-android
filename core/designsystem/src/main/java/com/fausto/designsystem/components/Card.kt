@@ -156,16 +156,18 @@ fun DetailsBreedCard(
                     )
                 )
                 BreedInfoText(text = stringResource(id = R.string.weight))
-                BreedInfoText(
-                    text = stringResource(
-                        id = R.string.weight_metric, uiBreedDetailModel.weight.metric
+                uiBreedDetailModel.weight?.let {
+                    BreedInfoText(
+                        text = stringResource(
+                            id = R.string.weight_metric, uiBreedDetailModel.weight.metric
+                        )
                     )
-                )
-                BreedInfoText(
-                    text = stringResource(
-                        id = R.string.weight_imperial, uiBreedDetailModel.weight.imperial
+                    BreedInfoText(
+                        text = stringResource(
+                            id = R.string.weight_imperial, uiBreedDetailModel.weight.imperial
+                        )
                     )
-                )
+                }
                 BreedInfoText(
                     text = stringResource(
                         R.string.temperament, uiBreedDetailModel.temperament

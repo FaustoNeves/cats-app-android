@@ -28,11 +28,14 @@ fun BreedsResponseDTO.toModel(): BreedsModel {
 
 fun BreedDetailsAndImagesResponseDTO.toModel(): BreedDetailsAndImagesModel =
     BreedDetailsAndImagesModel(
-        breedModel = breedResponse?.toModel() ?: throw IllegalStateException(BREED_DATA_NOT_AVAILABLE),
+        breedModel = breedResponse?.toModel() ?: throw IllegalStateException(
+            BREED_DATA_NOT_AVAILABLE
+        ),
         breedImageModel = breedImageResponse.map { it.toModel() })
 
 fun BreedResponseDTO.toModel(): BreedModel {
-    return BreedModel(id = id ?: "",
+    return BreedModel(
+        id = id ?: "",
         url = url ?: "",
         breedDetails = breed.toModel()
     )
@@ -46,7 +49,7 @@ fun BreedImageResponseDTO.toModel(): BreedImageModel {
 
 fun BreedDetailDTO.toModel(): BreedDetailModel {
     return BreedDetailModel(
-        weight = weight.toModel(),
+        weight = weight?.toModel(),
         id = id ?: "",
         name = name ?: "",
         temperament = temperament ?: "",
@@ -73,7 +76,7 @@ fun BreedsModel.toUIModel(): UIBreedsModel {
 
 fun BreedDetailModel.toUIModel(): UIBreedDetailModel {
     return UIBreedDetailModel(
-        weight = weight.toUIModel(),
+        weight = weight?.toUIModel(),
         id = id,
         name = name,
         temperament = temperament,

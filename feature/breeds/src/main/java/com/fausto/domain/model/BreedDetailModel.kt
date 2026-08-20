@@ -1,7 +1,7 @@
 package com.fausto.domain.model
 
 data class BreedDetailModel(
-    val weight: WeightModel,
+    val weight: WeightModel?,
     val id: String,
     val name: String,
     val temperament: String,

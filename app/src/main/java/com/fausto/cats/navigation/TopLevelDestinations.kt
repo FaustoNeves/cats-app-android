@@ -11,7 +11,7 @@ import com.fausto.deeplink.LoginKey
 import com.fausto.designsystem.components.BottomBarItem
 
 internal val topLevelDestinations = listOf(
-    CatalogKey, AccountKey, LoginKey()
+    CatalogKey, AccountKey(), LoginKey()
 )
 
 internal fun bottomBarItems(

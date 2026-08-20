@@ -24,11 +24,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Bug: Moving to log in makes bottom bar disappear
-     *
      * Move all countdown stuff to core module (countdowns and resending timers)
-     *
-     * Add structure for invalid deeplink
      *
      * Allow images to be favorited
      * Add favorite section in navigation bar
@@ -46,12 +42,17 @@ class MainActivity : ComponentActivity() {
         var deepLinkUri: Uri? = null
         mainViewModel.handleIncomingIntent(intent.data)
         setContent {
+            val snackbarHostState = remember { SnackbarHostState() }
             val mainUIState by mainViewModel.mainUIState.collectAsState()
-            LaunchedEffect(mainUIState) {
+            LaunchedEffect(mainUIState.mainUIChannel) {
                 mainUIState.mainUIChannel.receiveAsFlow().collectLatest { mainUIChannel ->
                     when (mainUIChannel) {
-                        MainUIChannel.HandleIncomingIntent -> {
+                        MainUIChannel.ValidDeepLink -> {
                             deepLinkUri = intentData
+                        }
+
+                        MainUIChannel.InvalidDeepLink -> {
+                            snackbarHostState.showSnackbar("Invalid link")
                         }
                     }
                 }
@@ -60,7 +61,7 @@ class MainActivity : ComponentActivity() {
                 MainContainer(
                     uiState = mainUIState,
                     deepLinkUri = deepLinkUri,
-                    snackbarHostState = remember { SnackbarHostState() },
+                    snackbarHostState = snackbarHostState,
                     isNewTask = isNewTask,
                 )
                 deepLinkUri = null

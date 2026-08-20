@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIChannel
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
+import com.fausto.deeplink.isInvalidDeepLink
 import com.fausto.persistence.repository.AuthState
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -43,10 +44,12 @@ class MainViewModel @Inject constructor(
     }
 
     fun handleIncomingIntent(deepLinkUri: Uri?) {
-        deepLinkUri?.let {
+        deepLinkUri?.let { uri ->
             viewModelScope.launch {
-                _mainUIState.update { it.copy(incomingUri = deepLinkUri.toString()) }
-                _mainUIState.value.mainUIChannel.send(MainUIChannel.HandleIncomingIntent)
+                if (isInvalidDeepLink(uri)) _mainUIState.value.mainUIChannel.send(MainUIChannel.InvalidDeepLink)
+                else {
+                    _mainUIState.value.mainUIChannel.send(MainUIChannel.ValidDeepLink)
+                }
             }
         }
     }

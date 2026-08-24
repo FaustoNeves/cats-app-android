@@ -10,9 +10,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.fausto.cats.ui.MainContainer
 import com.fausto.cats.ui.viewmodel.MainViewModel
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIChannel
@@ -26,6 +24,8 @@ class MainActivity : ComponentActivity() {
     /**
      * Move all countdown stuff to core module (countdowns and resending timers)
      *
+     * Multi-language support
+     *
      * Create an updated README and coding style guide
      *
      * Add new ways of authentication (google, instagram, facebook, biometry)
@@ -37,11 +37,10 @@ class MainActivity : ComponentActivity() {
      * Only authenticated users can favorite
      * */
     val mainViewModel: MainViewModel by viewModels()
-    private var intentData by mutableStateOf<Uri?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         /**Works for fresh starts*/
-        intentData = intent.data
         val flags = intent.flags
         val isNewTask =
             flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0 && flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0
@@ -50,11 +49,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             val snackbarHostState = remember { SnackbarHostState() }
             val mainUIState by mainViewModel.mainUIState.collectAsState()
-            LaunchedEffect(intentData) {
+            LaunchedEffect(mainViewModel.mainUIState) {
                 mainUIState.mainUIChannel.receiveAsFlow().collectLatest { mainUIChannel ->
                     when (mainUIChannel) {
                         MainUIChannel.ValidDeepLink -> {
-                            deepLinkUri = intentData
+                            deepLinkUri = mainUIState.deepLinkUri
                         }
 
                         MainUIChannel.InvalidDeepLink -> {
@@ -78,7 +77,6 @@ class MainActivity : ComponentActivity() {
     /**Works when the app is already running but not for fresh starts*/
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intentData = intent.data
         mainViewModel.handleIncomingIntent(intent.data)
     }
 }

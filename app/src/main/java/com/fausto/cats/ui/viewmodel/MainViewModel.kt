@@ -48,6 +48,7 @@ class MainViewModel @Inject constructor(
             viewModelScope.launch {
                 if (isInvalidDeepLink(uri)) _mainUIState.value.mainUIChannel.send(MainUIChannel.InvalidDeepLink)
                 else {
+                    _mainUIState.update { it.copy(deepLinkUri = uri) }
                     _mainUIState.value.mainUIChannel.send(MainUIChannel.ValidDeepLink)
                 }
             }

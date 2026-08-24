@@ -15,7 +15,11 @@ import com.fausto.common.constants.TOKEN_EXPIRED
 import com.fausto.common.constants.USER_NOT_FOUND
 import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
+import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
+import com.fausto.common.state.SCREEN_REDIRECTION_TIME_IN_SECONDS
+import com.fausto.common.state.TimerState
 import com.fausto.deeplink.AccountKey
 import com.fausto.persistence.repository.TokenRepository
 import dagger.assisted.Assisted
@@ -264,11 +268,12 @@ class AccountViewModel @AssistedInject constructor(
 
     fun startCountdown(): Job {
         return viewModelScope.launch {
-            var currentCountdown = _accountUIState.value.accountDeletedCountdown
-            while (currentCountdown > _accountUIState.value.accountDeletedCountdownEnd) {
-                _accountUIState.update { it.copy(accountDeletedCountdown = currentCountdown) }
-                delay(1000)
+            var currentCountdown = SCREEN_REDIRECTION_TIME_IN_SECONDS
+            _accountUIState.value.timerState.currentCountdown = currentCountdown
+            while (currentCountdown > FINISH_COUNTDOWN) {
+                _accountUIState.update { it.copy(timerState = TimerState(currentCountdown = currentCountdown)) }
                 currentCountdown--
+                delay(ONE_SECOND_IN_MILLISECONDS)
             }
         }
     }

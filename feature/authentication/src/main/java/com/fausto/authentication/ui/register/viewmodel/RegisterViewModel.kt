@@ -4,15 +4,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.RegisterUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
-import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_COOLDOWN
-import com.fausto.authentication.ui.register.viewmodel.viewstate.RESEND_VERIFICATION_STARTS_AT
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
+import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
+import com.fausto.common.state.RESEND_EMAIL_VERIFICATION_IN_SECONDS
+import com.fausto.common.state.TimerState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -71,19 +73,21 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun startCountdown() {
-        var cooldown = _registerViewState.value.resendVerificationUIState.resendVerificationCooldown
+        var currentCooldown = RESEND_EMAIL_VERIFICATION_IN_SECONDS
         viewModelScope.launch {
-            while (cooldown >= _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt) {
+            while (currentCooldown >= FINISH_COUNTDOWN) {
                 _registerViewState.update {
                     it.copy(
-                        resendVerificationUIState = it.resendVerificationUIState.copy(
-                            resendVerificationCooldown = cooldown,
-                            isResendingAvailable = cooldown == _registerViewState.value.resendVerificationUIState.resendVerificationStartsAt
-                        )
+                        timerState = TimerState(currentCountdown = currentCooldown)
                     )
                 }
-                cooldown--
-                delay(1000)
+                currentCooldown--
+                delay(ONE_SECOND_IN_MILLISECONDS)
+            }
+            _registerViewState.update {
+                it.copy(
+                    isResendingAvailable = true
+                )
             }
         }
     }
@@ -138,10 +142,6 @@ class RegisterViewModel @Inject constructor(
             it.copy(
                 isLoading = true,
                 errorMessage = null,
-                resendVerificationUIState = it.resendVerificationUIState.copy(
-                    resendVerificationCooldown = RESEND_VERIFICATION_COOLDOWN,
-                    resendVerificationStartsAt = RESEND_VERIFICATION_STARTS_AT
-                )
             )
         }
         viewModelScope.launch {

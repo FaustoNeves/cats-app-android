@@ -12,7 +12,11 @@ import com.fausto.common.constants.TOKEN_EXPIRED
 import com.fausto.common.constants.USER_NOT_FOUND
 import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
+import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
+import com.fausto.common.state.RESEND_EMAIL_VERIFICATION_IN_SECONDS
+import com.fausto.common.state.TimerState
 import com.fausto.deeplink.ChangeEmailKey
 import com.fausto.persistence.repository.TokenRepository
 import dagger.assisted.Assisted
@@ -74,15 +78,15 @@ class ChangeEmailViewModel @AssistedInject constructor(
 
     private fun startCountdown() {
         viewModelScope.launch {
-            var currentCountdown = _changeEmailUIState.value.countdownStartsAt
-            while (currentCountdown > _changeEmailUIState.value.countdownEndsAt) {
+            var currentCountdown = RESEND_EMAIL_VERIFICATION_IN_SECONDS
+            while (currentCountdown > FINISH_COUNTDOWN) {
                 _changeEmailUIState.update {
                     it.copy(
-                        currentCountdown = currentCountdown
+                        timerState = TimerState(currentCountdown = currentCountdown)
                     )
                 }
-                delay(1000)
                 currentCountdown--
+                delay(ONE_SECOND_IN_MILLISECONDS)
             }
             _changeEmailUIState.update { it.copy(requestAgainAvailable = true) }
         }

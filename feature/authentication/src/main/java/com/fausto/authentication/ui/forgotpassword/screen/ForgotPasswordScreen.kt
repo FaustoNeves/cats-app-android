@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPasswordUIState
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.state.FormState
+import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
@@ -55,7 +56,7 @@ fun ForgotPasswordScreen(
                     it,
                     isRequestButtonEnabled = uiState.isSendPasswordResetEmailEnabled,
                     onSendPasswordResetEmail = onSendPasswordResetEmail,
-                    currentCooldown = uiState.currentCooldown,
+                    timerState = uiState.timerState,
                 )
             }
             uiState.errorMessage?.let {
@@ -102,14 +103,14 @@ private fun SuccessState(
     successMessage: String,
     isRequestButtonEnabled: Boolean,
     onSendPasswordResetEmail: () -> Unit,
-    currentCooldown: Int
+    timerState: TimerState
 ) {
     Text(successMessage)
     Text(stringResource(R.string.forgot_password_didnt_receive_email))
     if (isRequestButtonEnabled) Text(stringResource(R.string.forgot_password_request_verification))
     else Text(
         stringResource(
-            R.string.forgot_password_try_again_countdown, currentCooldown.toString()
+            R.string.forgot_password_try_again_countdown, timerState.currentCountdown.toString()
         )
     )
     Spacer(modifier = Modifier.height(8.dp))

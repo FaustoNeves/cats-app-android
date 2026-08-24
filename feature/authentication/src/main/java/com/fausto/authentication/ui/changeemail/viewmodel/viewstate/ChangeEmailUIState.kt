@@ -1,6 +1,7 @@
 package com.fausto.authentication.ui.changeemail.viewmodel.viewstate
 
 import com.fausto.common.state.FormState
+import com.fausto.common.state.TimerState
 
 data class ChangeEmailUIState(
     val isLoading: Boolean = false,
@@ -12,10 +13,8 @@ data class ChangeEmailUIState(
     val emailInput: String = "",
     val passwordInput: String = "",
     val isPasswordVisible: Boolean = false,
-    val countdownStartsAt: Int = 5,
-    val countdownEndsAt: Int = 0,
-    val currentCountdown: Int? = null,
     val requestAgainAvailable: Boolean = false,
+    val timerState: TimerState = TimerState(),
     val formState: FormState = FormState(),
 )
 

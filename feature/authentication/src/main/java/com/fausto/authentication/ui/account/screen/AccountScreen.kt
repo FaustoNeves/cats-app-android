@@ -21,6 +21,7 @@ import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NAME_FIELD
+import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.ProfileAvatar
@@ -58,7 +59,7 @@ internal fun AccountScreen(
                 userName = uiState.userName,
             )
         }
-        if (uiState.isAccountDeleted == true) AccountDeleteSuccessState(uiState.accountDeletedCountdown)
+        if (uiState.isAccountDeleted == true) AccountDeleteSuccessState(uiState.timerState)
         if (uiState.namingSetAlertDialogVisible) {
             ShowAlertDialogForNamingSet(
                 setShowDialogState = {
@@ -133,10 +134,10 @@ private fun ErrorState(
 }
 
 @Composable
-private fun AccountDeleteSuccessState(accountDeletedCountdown: Int) {
+private fun AccountDeleteSuccessState(timerState: TimerState) {
     Spacer(modifier = Modifier.height(24.dp))
     Text(stringResource(R.string.account_deleted))
-    Text(stringResource(R.string.account_deleted_countdown, accountDeletedCountdown.toString()))
+    Text(stringResource(R.string.account_deleted_countdown, timerState.currentCountdown.toString()))
 }
 
 @Composable

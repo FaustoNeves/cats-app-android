@@ -7,7 +7,11 @@ import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPas
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
+import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
+import com.fausto.common.state.RESEND_EMAIL_VERIFICATION_IN_SECONDS
+import com.fausto.common.state.TimerState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,16 +35,18 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
 
     fun startCountdown() {
         viewModelScope.launch {
-            var cooldown = _forgotPasswordUIState.value.cooldownLimit
-            while (cooldown >= _forgotPasswordUIState.value.cooldownReset) {
+            var currentCooldown = RESEND_EMAIL_VERIFICATION_IN_SECONDS
+            while (currentCooldown >= FINISH_COUNTDOWN) {
                 _forgotPasswordUIState.update {
                     it.copy(
-                        currentCooldown = cooldown,
-                        isSendPasswordResetEmailEnabled = cooldown == _forgotPasswordUIState.value.cooldownReset
+                        timerState = TimerState(currentCountdown = currentCooldown),
                     )
                 }
-                delay(1000)
-                cooldown--
+                currentCooldown--
+                delay(ONE_SECOND_IN_MILLISECONDS)
+            }
+            _forgotPasswordUIState.update {
+                it.copy(isSendPasswordResetEmailEnabled = true)
             }
         }
     }

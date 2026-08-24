@@ -14,6 +14,7 @@ import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPassw
 import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
+import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
@@ -50,7 +51,7 @@ fun ResetPasswordScreen(
             if (uiState.isLoading) LoadingState()
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
             if (uiState.successMessage != null) SuccessState(
-                uiState.successMessage, uiState.countdownStartsAt
+                uiState.successMessage, uiState.timerState
             )
         }
     })
@@ -67,9 +68,9 @@ private fun ErrorState(errorMessage: String) {
 }
 
 @Composable
-private fun SuccessState(successMessage: String, countdownToRedirectToAccount: Int) {
+private fun SuccessState(successMessage: String, timerState: TimerState) {
     Text(successMessage)
-    Text(stringResource(R.string.redirect_to_account, countdownToRedirectToAccount))
+    Text(stringResource(R.string.redirect_to_account, timerState.currentCountdown.toString()))
 }
 
 @Composable

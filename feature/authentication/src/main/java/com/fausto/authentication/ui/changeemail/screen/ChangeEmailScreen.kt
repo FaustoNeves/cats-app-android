@@ -17,6 +17,7 @@ import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailU
 import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
 import com.fausto.common.constants.NEW_EMAIL_FIELD
 import com.fausto.common.state.FormState
+import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
@@ -71,7 +72,7 @@ fun ChangeEmailScreen(
             )
             if (uiState.successMessage != null) SuccessState(
                 successMessage = uiState.successMessage,
-                currentCountdown = uiState.currentCountdown,
+                timerState = uiState.timerState,
                 requestAgainAvailable = uiState.requestAgainAvailable,
                 onChangeEmail = onChangeEmail,
             )
@@ -112,14 +113,18 @@ private fun ErrorState(
 @Composable
 private fun SuccessState(
     successMessage: String,
-    currentCountdown: Int?,
+    timerState: TimerState,
     requestAgainAvailable: Boolean,
     onChangeEmail: () -> Unit,
 ) {
     Text(successMessage)
     Spacer(Modifier.height(18.dp))
     if (requestAgainAvailable) Text(stringResource(R.string.change_email_request_again_available))
-    else Text(stringResource(R.string.change_email_request_countdown, currentCountdown.toString()))
+    else Text(
+        stringResource(
+            R.string.change_email_request_countdown, timerState.currentCountdown.toString()
+        )
+    )
     CooldownButton(
         enabled = requestAgainAvailable, onClick = onChangeEmail
     ) { Text(stringResource(R.string.change_email_request_again)) }

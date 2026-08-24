@@ -19,6 +19,7 @@ import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
+import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
@@ -82,9 +83,9 @@ internal fun RegisterScreen(
             if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
             if (uiState.successMessage != null) {
                 SuccessState(
-                    uiState.resendVerificationUIState.isResendingAvailable,
+                    uiState.isResendingAvailable,
                     uiState.successMessage,
-                    uiState.resendVerificationUIState.resendVerificationCooldown,
+                    uiState.timerState,
                     onResendVerification
                 )
             }
@@ -107,7 +108,7 @@ private fun ErrorState(errorMessage: String) {
 private fun SuccessState(
     isResendingAvailable: Boolean,
     successMessage: String,
-    resendVerificationCooldown: Int,
+    timerState: TimerState,
     onResendVerification: () -> Unit
 ) {
     Column {
@@ -119,7 +120,7 @@ private fun SuccessState(
         if (isResendingAvailable) {
             stringResource(request_another_email_available)
         } else {
-            Text(stringResource(request_another_email, resendVerificationCooldown))
+            Text(stringResource(request_another_email, timerState.currentCountdown.toString()))
         }
         CooldownButton(enabled = isResendingAvailable, onClick = {
             onResendVerification()

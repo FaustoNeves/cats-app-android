@@ -26,6 +26,12 @@ class MainActivity : ComponentActivity() {
     /**
      * Move all countdown stuff to core module (countdowns and resending timers)
      *
+     * Create an updated README and coding style guide
+     *
+     * Add new ways of authentication (google, instagram, facebook, biometry)
+     *
+     * UI refactor
+     *
      * Allow images to be favorited
      * Add favorite section in navigation bar
      * Only authenticated users can favorite
@@ -44,7 +50,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val snackbarHostState = remember { SnackbarHostState() }
             val mainUIState by mainViewModel.mainUIState.collectAsState()
-            LaunchedEffect(mainUIState.mainUIChannel) {
+            LaunchedEffect(intentData) {
                 mainUIState.mainUIChannel.receiveAsFlow().collectLatest { mainUIChannel ->
                     when (mainUIChannel) {
                         MainUIChannel.ValidDeepLink -> {

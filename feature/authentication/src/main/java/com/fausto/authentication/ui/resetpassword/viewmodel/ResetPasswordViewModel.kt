@@ -9,7 +9,11 @@ import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
 import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
+import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
+import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
+import com.fausto.common.state.SCREEN_REDIRECTION_TIME_IN_SECONDS
+import com.fausto.common.state.TimerState
 import com.fausto.deeplink.ResetPasswordKey
 import com.fausto.persistence.repository.TokenRepository
 import dagger.assisted.Assisted
@@ -122,11 +126,11 @@ class ResetPasswordViewModel @AssistedInject constructor(
 
     private fun startCountdownToRedirectToAccount() {
         viewModelScope.launch {
-            var countdown = _resetPasswordUIState.value.countdownStartsAt
-            while (_resetPasswordUIState.value.countdownEndsAt < _resetPasswordUIState.value.countdownStartsAt) {
-                _resetPasswordUIState.update { it.copy(countdownStartsAt = countdown) }
-                countdown--
-                delay(1000)
+            var currentCooldown = SCREEN_REDIRECTION_TIME_IN_SECONDS
+            while (currentCooldown >= FINISH_COUNTDOWN) {
+                _resetPasswordUIState.update { it.copy(timerState = TimerState(currentCountdown = currentCooldown)) }
+                currentCooldown--
+                delay(ONE_SECOND_IN_MILLISECONDS)
             }
             _resetPasswordUIState.value.resetPasswordUIChannel.send(
                 ResetPasswordUIChannel.DisplayResetPasswordNotification

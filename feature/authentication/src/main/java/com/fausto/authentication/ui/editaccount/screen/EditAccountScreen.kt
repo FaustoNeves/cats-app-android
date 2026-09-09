@@ -28,7 +28,7 @@ fun EditAccountScreen(
 ) {
     Column(modifier = modifier.padding(8.dp)) {
         IconBackButton(backButtonAction = onBackButtonAction)
-        Text("Update your data")
+        Text(stringResource(R.string.edit_account_title))
         Spacer(modifier.height(24.dp))
         SectionCard(
             onClick = { onChangeEmailAction(uiState.currentEmail) },

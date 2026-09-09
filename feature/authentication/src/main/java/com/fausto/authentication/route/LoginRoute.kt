@@ -6,12 +6,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import com.fausto.authentication.ui.login.screen.LoginScreen
 import com.fausto.authentication.ui.login.viewmodel.LoginViewModel
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIChannel
+import com.fausto.texts.R
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 
@@ -27,7 +29,8 @@ fun LoginRoute(
 ) {
     val loginUIState by loginViewModel.loginUIState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
-
+    val accountVerifiedMessage = stringResource(R.string.login_account_verified_snackbar)
+    val emailVerifiedMessage = stringResource(R.string.login_email_verified_snackbar)
     LaunchedEffect(loginUIState.loginUIChannel, lifecycleOwner) {
         loginUIState.loginUIChannel.receiveAsFlow().flowWithLifecycle(
             lifecycle = lifecycleOwner.lifecycle
@@ -36,7 +39,7 @@ fun LoginRoute(
                 is LoginUIChannel.NavigateToAccountScreen -> onLoginSuccess()
                 is LoginUIChannel.DisplayAccountVerifiedSnackbar -> {
                     snackbarHostState.showSnackbar(
-                        message = "Account successfully verified",
+                        message = accountVerifiedMessage,
                         withDismissAction = true,
                         duration = SnackbarDuration.Short
                     )
@@ -44,11 +47,10 @@ fun LoginRoute(
 
                 is LoginUIChannel.DisplayEmailChangeSuccessSnackbar -> {
                     snackbarHostState.showSnackbar(
-                        message = "Email successfully verified",
+                        message = emailVerifiedMessage,
                         withDismissAction = true,
                         duration = SnackbarDuration.Short
                     )
-
                 }
             }
         }

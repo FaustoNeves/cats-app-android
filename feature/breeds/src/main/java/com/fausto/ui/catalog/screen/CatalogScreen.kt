@@ -40,17 +40,19 @@ internal fun CatalogScreen(
             onSearch = onSearch,
             userInput = uiState.searchInput,
             onValueChange = updateUserInput,
-            label = { Text(stringResource(R.string.text_field_component_label)) },
+            label = { Text(stringResource(R.string.catalog_text_field_component_label)) },
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.Default.Search, contentDescription = "", modifier = Modifier
+                    imageVector = Icons.Default.Search,
+                    contentDescription = stringResource(R.string.catalog_text_field_component_description),
+                    modifier = Modifier
                 )
             },
         )
         if (uiState.isLoading) LoadingState()
         else if (uiState.errorEvent != null) ErrorState(
             modifier = Modifier.fillMaxSize(),
-            errorMessage = uiState.errorEvent.message,
+            errorMessage = stringResource(uiState.errorEvent.errorMessageId),
             retryAction = onErrorRetryAction,
         )
         else if (uiState.catalog != null) SuccessState(
@@ -72,20 +74,20 @@ private fun ErrorState(
     errorMessage: String,
     retryAction: () -> Unit,
 ) {
-//    RegularDialog(
-//        modifier = modifier,
-//        confirmButtonAction = retryAction,
-//        icon = {
-//            Icon(
-//                painter = painterResource(com.fausto.designsystem.R.drawable.baseline_error_24),
-//                contentDescription = stringResource(R.string.error_content_description),
-//                tint = MaterialTheme.colorScheme.error
-//            )
-//        },
-//        title = stringResource(R.string.error_dialog_title),
-//        message = errorMessage,
-//        confirmButtonText = stringResource(R.string.try_again_button),
-//    )
+    RegularDialog(
+        modifier = modifier,
+        confirmButtonAction = retryAction,
+        icon = {
+            Icon(
+                painter = painterResource(com.fausto.designsystem.R.drawable.baseline_error_24),
+                contentDescription = stringResource(R.string.error_content_description),
+                tint = MaterialTheme.colorScheme.error
+            )
+        },
+        title = stringResource(R.string.error_dialog_title),
+        message = errorMessage,
+        confirmButtonText = stringResource(R.string.try_again_button),
+    )
 }
 
 @Composable

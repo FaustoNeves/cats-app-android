@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
-import com.fausto.common.constants.EMAIL_FIELD
-import com.fausto.common.constants.PASSWORD_FIELD
+import com.fausto.network.cats.constants.EMAIL_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
@@ -56,7 +56,7 @@ fun LoginScreen(
                 onRegister,
                 onForgotPassword
             )
-            if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
+            if (uiState.errorMessageId != null) ErrorState(stringResource(uiState.errorMessageId))
             if (uiState.isLoading) LoadingState()
         }
     })

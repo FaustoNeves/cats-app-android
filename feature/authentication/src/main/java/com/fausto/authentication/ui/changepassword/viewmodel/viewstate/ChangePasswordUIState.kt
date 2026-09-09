@@ -6,9 +6,9 @@ import kotlinx.coroutines.channels.Channel
 
 data class ChangePasswordUIState(
     val isLoading: Boolean = false,
-    val successMessage: String? = null,
+    val successMessageId: Int? = null,
     val errorType: AccountErrorType? = null,
-    val errorMessage: String? = null,
+    val errorMessageId: Int? = null,
     val errorDialogVisible: Boolean = false,
     val currentPasswordInput: String = "",
     val isCurrentPasswordVisible: Boolean = false,

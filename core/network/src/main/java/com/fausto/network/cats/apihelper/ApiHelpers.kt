@@ -1,5 +1,7 @@
 package com.fausto.network.cats.apihelper
 
+import com.fausto.network.cats.constants.NO_INTERNET_CONNECTION
+import com.fausto.network.cats.constants.SERVER_ERROR
 import com.fausto.common.result.FormFieldErrorMessage
 import com.fausto.common.result.ResultWrapper
 import com.fausto.network.cats.exceptions.ApiErrorResponse
@@ -9,9 +11,6 @@ import retrofit2.Response
 import java.io.IOException
 import java.net.UnknownHostException
 
-/**
- * Whenever you have any http request exception, just checkout this class
- * */
 suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
     return try {
         ResultWrapper.Success(apiCall())
@@ -22,7 +21,7 @@ suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
 
             is UnknownHostException, is IOException -> {
                 ResultWrapper.Error(
-                    message = "You're offline. Check your connection.", code = null
+                    messageId = apiMessageMapper(NO_INTERNET_CONNECTION)
                 )
             }
 
@@ -30,8 +29,7 @@ suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
                 val apiError = e.response()?.parseApiError()
 
                 ResultWrapper.Error(
-                    message = apiError?.message ?: "Server error. Try again.",
-                    code = apiError?.code,
+                    messageId = apiMessageMapper(apiError?.code),
                     formFieldErrorMessage = apiError?.errors?.map {
                         FormFieldErrorMessage(it.field, it.description)
                     } ?: emptyList())
@@ -39,7 +37,7 @@ suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
 
             else -> {
                 ResultWrapper.Error(
-                    message = "Something went wrong", code = null
+                    messageId = apiMessageMapper(SERVER_ERROR)
                 )
             }
         }
@@ -70,5 +68,5 @@ fun <T> Response<T>.validateRequestAndFetchBody(): T {
         throw HttpException(this)
     }
 
-    return body() ?: throw Exception("Response body is null")
+    return body() ?: throw Exception()
 }

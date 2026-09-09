@@ -44,7 +44,7 @@ internal fun DetailsScreen(
         if (uiState.isLoading) LoadingState()
         else if (uiState.errorEvent != null) ErrorState(
             modifier = modifier.fillMaxSize(),
-            errorMessage = uiState.errorEvent.message,
+            errorMessage = stringResource(uiState.errorEvent.errorMessageId),
             backButtonAction = onBackButtonAction,
             retryAction = onErrorRetryAction,
         )

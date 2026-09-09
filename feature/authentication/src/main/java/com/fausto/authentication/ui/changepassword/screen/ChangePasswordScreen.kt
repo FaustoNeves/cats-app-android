@@ -12,9 +12,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIState
-import com.fausto.common.constants.CONFIRM_NEW_PASSWORD_FIELD
-import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
-import com.fausto.common.constants.NEW_PASSWORD_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.IconBackButton
@@ -22,6 +19,9 @@ import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularDialog
+import com.fausto.network.cats.constants.CONFIRM_NEW_PASSWORD_FIELD
+import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.network.cats.constants.NEW_PASSWORD_FIELD
 import com.fausto.texts.R
 
 @Composable
@@ -41,7 +41,7 @@ fun ChangePasswordScreen(
             IconBackButton {
                 onBackButtonAction()
             }
-            if (uiState.successMessage == null) SetForms(
+            if (uiState.successMessageId == null) SetForms(
                 newPasswordInput = uiState.newPasswordInput,
                 confirmNewPasswordInput = uiState.confirmNewPasswordInput,
                 currentPasswordInput = uiState.currentPasswordInput,
@@ -54,10 +54,12 @@ fun ChangePasswordScreen(
                 formState = uiState.formState,
             )
             if (uiState.errorType != null) ErrorState(
-                uiState.errorType, uiState.errorMessage, onClearSession
+                uiState.errorType,
+                uiState.errorMessageId?.let { stringResource(it) },
+                onClearSession
             )
-            if (uiState.successMessage != null) SuccessState(
-                uiState.timerState, uiState.successMessage,
+            if (uiState.successMessageId != null) SuccessState(
+                uiState.timerState, stringResource(uiState.successMessageId),
             )
             if (uiState.isLoading) LoadingState()
         }

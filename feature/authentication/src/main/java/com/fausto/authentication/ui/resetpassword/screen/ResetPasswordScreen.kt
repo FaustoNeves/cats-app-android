@@ -11,14 +11,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIState
-import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
-import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
+import com.fausto.network.cats.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
 import com.fausto.texts.R
 
 @Composable
@@ -34,7 +34,7 @@ fun ResetPasswordScreen(
 ) {
     LoadingOverlay(isContentDisabled = uiState.isLoading, content = {
         Column(modifier = modifier.padding(8.dp)) {
-            if (uiState.successMessage == null) {
+            if (uiState.successMessageId == null) {
                 IconBackButton(
                     backButtonAction = { onBackButtonAction() })
                 Text(stringResource(R.string.password_reset_title))
@@ -49,9 +49,9 @@ fun ResetPasswordScreen(
                 )
             }
             if (uiState.isLoading) LoadingState()
-            if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
-            if (uiState.successMessage != null) SuccessState(
-                uiState.successMessage, uiState.timerState
+            if (uiState.errorMessageId != null) ErrorState(stringResource(uiState.errorMessageId))
+            if (uiState.successMessageId != null) SuccessState(
+                stringResource(uiState.successMessageId), uiState.timerState
             )
         }
     })

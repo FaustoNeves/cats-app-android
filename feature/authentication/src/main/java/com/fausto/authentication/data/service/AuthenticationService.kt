@@ -6,9 +6,11 @@ import com.fausto.authentication.data.dto.request.UpdateEmailRequestDTO
 import com.fausto.authentication.data.dto.request.UpdatePasswordRequestDTO
 import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
-import com.fausto.authentication.data.dto.response.AccessTokenDTO
+import com.fausto.authentication.data.dto.response.ForgotPasswordDTO
 import com.fausto.authentication.data.dto.response.LoginResponseDTO
-import com.fausto.authentication.data.dto.response.MessageResponseDTO
+import com.fausto.authentication.data.dto.response.RegisterResponseDTO
+import com.fausto.authentication.data.dto.response.ResendVerificationDTO
+import com.fausto.authentication.data.dto.response.ResetPasswordDTO
 import com.fausto.authentication.data.dto.response.UpdateCredentialsResponseDTO
 import com.fausto.authentication.data.dto.response.UserProfileResponseDTO
 import retrofit2.Response
@@ -21,19 +23,19 @@ import retrofit2.http.POST
 interface AuthenticationService {
 
     @POST("auth/register")
-    suspend fun register(@Body userRequestDTO: UserRequestDTO): Response<MessageResponseDTO>
+    suspend fun register(@Body userRequestDTO: UserRequestDTO): Response<RegisterResponseDTO>
 
     @POST("auth/login")
     suspend fun login(@Body userRequestDTO: UserRequestDTO): Response<LoginResponseDTO>
 
     @POST("auth/resend-verification")
-    suspend fun resendVerification(@Body userRequestDTO: UserRequestDTO): Response<MessageResponseDTO>
+    suspend fun resendVerification(@Body userRequestDTO: UserRequestDTO): Response<ResendVerificationDTO>
 
     @POST("auth/forgot-password")
-    suspend fun forgotPassword(@Body userRequestDTO: UserRequestDTO): Response<MessageResponseDTO>
+    suspend fun forgotPassword(@Body userRequestDTO: UserRequestDTO): Response<ForgotPasswordDTO>
 
     @POST("auth/reset-password")
-    suspend fun resetPassword(@Body resetPasswordRequestDTO: ResetPasswordRequestDTO): Response<AccessTokenDTO>
+    suspend fun resetPassword(@Body resetPasswordRequestDTO: ResetPasswordRequestDTO): Response<ResetPasswordDTO>
 
     @PATCH("auth/me/email")
     suspend fun updateEmail(@Body updateCredentialsDTO: UpdateEmailRequestDTO): Response<UpdateCredentialsResponseDTO>

@@ -5,8 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.LoginUseCase
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIChannel
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
-import com.fausto.common.constants.EMAIL_FIELD
-import com.fausto.common.constants.PASSWORD_FIELD
+import com.fausto.network.cats.constants.EMAIL_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.deeplink.LoginKey
@@ -60,7 +60,7 @@ class LoginViewModel @AssistedInject constructor(
                     )
                 )
             }
-            _loginUIState.update { it.copy(errorMessage = null) }
+            _loginUIState.update { it.copy(errorMessageId = null) }
         }
     }
 
@@ -77,7 +77,7 @@ class LoginViewModel @AssistedInject constructor(
                 is ResultWrapper.Success -> {
                     _loginUIState.update {
                         it.copy(
-                            isLoading = false, isAuthenticated = true, errorMessage = null
+                            isLoading = false, isAuthenticated = true, errorMessageId = null
                         )
                     }
                     _loginUIState.value.loginUIChannel.send(LoginUIChannel.NavigateToAccountScreen)
@@ -86,7 +86,7 @@ class LoginViewModel @AssistedInject constructor(
                 is ResultWrapper.Error -> {
                     _loginUIState.update {
                         it.copy(
-                            isLoading = false, errorMessage = response.message
+                            isLoading = false, errorMessageId = response.messageId
                         )
                     }
                     if (response.formFieldErrorMessage.isNotEmpty()) {

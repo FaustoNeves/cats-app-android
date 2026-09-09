@@ -15,9 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
-import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
-import com.fausto.common.constants.EMAIL_FIELD
-import com.fausto.common.constants.PASSWORD_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.CooldownButton
@@ -25,6 +22,9 @@ import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularOutlinedTextField
+import com.fausto.network.cats.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.network.cats.constants.EMAIL_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
 import com.fausto.texts.R.string.back_button_content_description
 import com.fausto.texts.R.string.confirm_password_text_field_label
 import com.fausto.texts.R.string.didnot_receive_an_email
@@ -80,11 +80,11 @@ internal fun RegisterScreen(
                     uiState.isLoading
                 )
             }
-            if (uiState.errorMessage != null) ErrorState(uiState.errorMessage)
-            if (uiState.successMessage != null) {
+            if (uiState.errorMessageId != null) ErrorState(stringResource(uiState.errorMessageId))
+            if (uiState.successMessageId != null) {
                 SuccessState(
                     uiState.isResendingAvailable,
-                    uiState.successMessage,
+                    stringResource(uiState.successMessageId),
                     uiState.timerState,
                     onResendVerification
                 )

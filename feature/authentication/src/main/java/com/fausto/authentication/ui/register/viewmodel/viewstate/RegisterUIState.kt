@@ -6,8 +6,8 @@ import com.fausto.common.state.TimerState
 data class RegisterUIState(
     val isLoading: Boolean = false,
     val isRegisteredSuccess: Boolean = false,
-    val successMessage: String? = null,
-    val errorMessage: String? = null,
+    val successMessageId: Int? = null,
+    val errorMessageId: Int? = null,
     val emailInput: String = "",
     val passwordInput: String = "",
     val confirmPasswordInput: String = "",

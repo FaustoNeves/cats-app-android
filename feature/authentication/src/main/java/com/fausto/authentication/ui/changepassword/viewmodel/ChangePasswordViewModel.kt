@@ -6,13 +6,13 @@ import com.fausto.authentication.domain.usecase.UpdatePasswordUseCase
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIChannel
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIState
-import com.fausto.common.constants.CONFIRM_NEW_PASSWORD_FIELD
-import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
-import com.fausto.common.constants.INVALID_PASSWORD
-import com.fausto.common.constants.NEW_PASSWORD_FIELD
-import com.fausto.common.constants.TOKEN_EXPIRED
-import com.fausto.common.constants.USER_NOT_FOUND
-import com.fausto.common.constants.VALIDATION_ERROR
+import com.fausto.network.cats.constants.CONFIRM_NEW_PASSWORD_FIELD
+import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.network.cats.constants.INVALID_PASSWORD
+import com.fausto.network.cats.constants.NEW_PASSWORD_FIELD
+import com.fausto.network.cats.constants.TOKEN_EXPIRED
+import com.fausto.network.cats.constants.USER_NOT_FOUND
+import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
@@ -73,7 +73,7 @@ class ChangePasswordViewModel @Inject constructor(
     private fun clearFormError(field: String) {
         _changePasswordUIState.update {
             it.copy(
-                errorMessage = null, formState = FormState(
+                errorMessageId = null, formState = FormState(
                     formFieldErrors = it.formState.clearFormError(
                         field
                     )
@@ -94,9 +94,9 @@ class ChangePasswordViewModel @Inject constructor(
                     _changePasswordUIState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = response.data.message,
+                            successMessageId = response.data.messageId,
                             errorType = null,
-                            errorMessage = null,
+                            errorMessageId = null,
                         )
                     }
                     startCountdown().join()
@@ -112,7 +112,7 @@ class ChangePasswordViewModel @Inject constructor(
                             _changePasswordUIState.update {
                                 it.copy(
                                     errorType = if (response.code == TOKEN_EXPIRED) AccountErrorType.TOKEN_EXPIRED else AccountErrorType.USER_NOT_FOUND,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     errorDialogVisible = true
                                 )
                             }
@@ -122,7 +122,7 @@ class ChangePasswordViewModel @Inject constructor(
                             _changePasswordUIState.update {
                                 it.copy(
                                     errorType = if (response.code == INVALID_PASSWORD) AccountErrorType.INVALID_PASSWORD else AccountErrorType.VALIDATION_ERROR,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     formState = FormState(
                                         formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
                                 )

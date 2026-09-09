@@ -9,8 +9,11 @@ import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.mapper.toModel
 import com.fausto.authentication.data.service.AuthenticationService
 import com.fausto.authentication.domain.model.AccessTokenModel
+import com.fausto.authentication.domain.model.ForgotPasswordModel
 import com.fausto.authentication.domain.model.LoginModel
-import com.fausto.authentication.domain.model.MessageModel
+import com.fausto.authentication.domain.model.RegisterModel
+import com.fausto.authentication.domain.model.ResendVerificationModel
+import com.fausto.authentication.domain.model.ResetPasswordModel
 import com.fausto.authentication.domain.model.UpdateCredentialsModel
 import com.fausto.authentication.domain.model.UserProfileModel
 import com.fausto.authentication.domain.repository.AuthenticationRepository
@@ -24,7 +27,7 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
     AuthenticationRepository {
     override suspend fun register(
         email: String, password: String, confirmPassword: String
-    ): ResultWrapper<MessageModel> {
+    ): ResultWrapper<RegisterModel> {
         return safeApiCall(apiCall = {
             authenticationService.register(
                 UserRequestDTO(
@@ -42,14 +45,14 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
         })
     }
 
-    override suspend fun resendVerification(email: String): ResultWrapper<MessageModel> {
+    override suspend fun resendVerification(email: String): ResultWrapper<ResendVerificationModel> {
         return safeApiCall(apiCall = {
             authenticationService.resendVerification(UserRequestDTO(email = email))
                 .validateRequestAndFetchBody().toModel()
         })
     }
 
-    override suspend fun forgotPassword(email: String): ResultWrapper<MessageModel> {
+    override suspend fun forgotPassword(email: String): ResultWrapper<ForgotPasswordModel> {
         return safeApiCall(apiCall = {
             authenticationService.forgotPassword(UserRequestDTO(email = email))
                 .validateRequestAndFetchBody().toModel()
@@ -58,7 +61,7 @@ class AuthenticationRepositoryImpl @Inject constructor(private val authenticatio
 
     override suspend fun resetPassword(
         token: String, newPassword: String, confirmPassword: String
-    ): ResultWrapper<AccessTokenModel> {
+    ): ResultWrapper<ResetPasswordModel> {
         return safeApiCall(
             apiCall = {
                 authenticationService.resetPassword(

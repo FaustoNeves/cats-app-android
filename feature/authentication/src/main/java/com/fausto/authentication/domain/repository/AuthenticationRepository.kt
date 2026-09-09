@@ -1,8 +1,11 @@
 package com.fausto.authentication.domain.repository
 
 import com.fausto.authentication.domain.model.AccessTokenModel
+import com.fausto.authentication.domain.model.ForgotPasswordModel
 import com.fausto.authentication.domain.model.LoginModel
-import com.fausto.authentication.domain.model.MessageModel
+import com.fausto.authentication.domain.model.RegisterModel
+import com.fausto.authentication.domain.model.ResendVerificationModel
+import com.fausto.authentication.domain.model.ResetPasswordModel
 import com.fausto.authentication.domain.model.UpdateCredentialsModel
 import com.fausto.authentication.domain.model.UserProfileModel
 import com.fausto.common.result.ResultWrapper
@@ -11,17 +14,17 @@ interface AuthenticationRepository {
 
     suspend fun register(
         email: String, password: String, confirmPassword: String
-    ): ResultWrapper<MessageModel>
+    ): ResultWrapper<RegisterModel>
 
     suspend fun login(email: String, password: String): ResultWrapper<LoginModel>
 
-    suspend fun resendVerification(email: String): ResultWrapper<MessageModel>
+    suspend fun resendVerification(email: String): ResultWrapper<ResendVerificationModel>
 
-    suspend fun forgotPassword(email: String): ResultWrapper<MessageModel>
+    suspend fun forgotPassword(email: String): ResultWrapper<ForgotPasswordModel>
 
     suspend fun resetPassword(
         token: String, newPassword: String, confirmPassword: String
-    ): ResultWrapper<AccessTokenModel>
+    ): ResultWrapper<ResetPasswordModel>
 
     suspend fun updateEmail(
         newEmail: String?,

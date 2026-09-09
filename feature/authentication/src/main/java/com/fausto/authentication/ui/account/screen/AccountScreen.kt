@@ -19,8 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
-import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
-import com.fausto.common.constants.NAME_FIELD
+import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.network.cats.constants.NAME_FIELD
 import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.IconBackButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
@@ -70,7 +70,7 @@ internal fun AccountScreen(
                 updateNameInput = updateNameInput,
                 onUpdateUserProfile = onUpdateUserProfile,
                 supportingText = uiState.formState.getErrorMessage(field = NAME_FIELD),
-                errorMessage = uiState.errorMessageInDialog,
+                errorMessage = uiState.dialogErrorMessageId?.let { stringResource(it) },
                 isContentDisabled = uiState.isDialogEnabled,
             )
         }
@@ -85,12 +85,12 @@ internal fun AccountScreen(
                 togglePasswordVisibility = togglePasswordVisibility,
                 onDeleteAccount = onDeleteAccount,
                 supportingText = uiState.formState.getErrorMessage(field = CURRENT_PASSWORD_FIELD),
-                errorMessage = uiState.errorMessageInDialog,
+                errorMessage = uiState.dialogErrorMessageId?.let { stringResource(it) },
                 isContentDisabled = uiState.isDialogEnabled,
             )
         }
         if (uiState.errorType != null) ErrorState(
-            onLogout, uiState.errorMessage, uiState.errorType
+            onLogout, uiState.errorMessageId?.let { stringResource(it) }, uiState.errorType
         )
         if (uiState.isLoading) LoadingState()
     }

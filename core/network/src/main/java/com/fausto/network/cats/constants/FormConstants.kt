@@ -1,8 +1,5 @@
-package com.fausto.common.constants
+package com.fausto.network.cats.constants
 
-/**
- * These come from backend
- * */
 const val EMAIL_FIELD = "email"
 const val NEW_EMAIL_FIELD = "newEmail"
 const val PASSWORD_FIELD = "password"

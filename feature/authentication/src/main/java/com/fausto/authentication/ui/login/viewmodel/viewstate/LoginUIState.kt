@@ -8,7 +8,7 @@ data class LoginUIState(
     val emailInput: String = "",
     val passwordInput: String = "",
     val isAuthenticated: Boolean = false,
-    val errorMessage: String? = null,
+    val errorMessageId: Int? = null,
     val isPasswordVisible: Boolean = false,
     val loginUIChannel: Channel<LoginUIChannel> = Channel(),
     val formState: FormState = FormState(),

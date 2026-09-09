@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringResource
 import com.fausto.cats.ui.MainContainer
 import com.fausto.cats.ui.viewmodel.MainViewModel
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIChannel
@@ -22,11 +23,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Move all countdown stuff to core module (countdowns and resending timers)
-     *
      * Multi-language support
-     *
-     * Create an updated README and coding style guide
      *
      * Add new ways of authentication (google, instagram, facebook, biometry)
      *
@@ -47,6 +44,7 @@ class MainActivity : ComponentActivity() {
         var deepLinkUri: Uri? = null
         mainViewModel.handleIncomingIntent(intent.data)
         setContent {
+            val invalidLinkMessage = stringResource(com.fausto.texts.R.string.invalid_deep_link)
             val snackbarHostState = remember { SnackbarHostState() }
             val mainUIState by mainViewModel.mainUIState.collectAsState()
             LaunchedEffect(mainViewModel.mainUIState) {
@@ -57,7 +55,7 @@ class MainActivity : ComponentActivity() {
                         }
 
                         MainUIChannel.InvalidDeepLink -> {
-                            snackbarHostState.showSnackbar("Invalid link")
+                            snackbarHostState.showSnackbar(invalidLinkMessage)
                         }
                     }
                 }

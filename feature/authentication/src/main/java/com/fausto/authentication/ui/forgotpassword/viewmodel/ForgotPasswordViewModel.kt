@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.ForgotPasswordUseCase
 import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPasswordUIState
-import com.fausto.common.constants.EMAIL_FIELD
-import com.fausto.common.constants.VALIDATION_ERROR
+import com.fausto.network.cats.constants.EMAIL_FIELD
+import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
@@ -68,7 +68,7 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
                     _forgotPasswordUIState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = if (response.code != VALIDATION_ERROR) response.message else null,
+                            errorMessageId = if (response.code != VALIDATION_ERROR) response.messageId else null,
                             formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
                         )
                     }
@@ -78,8 +78,8 @@ class ForgotPasswordViewModel @Inject constructor(private val forgotPasswordUseC
                     _forgotPasswordUIState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = null,
-                            successMessage = response.data.message
+                            errorMessageId = null,
+                            successMessageId = response.data.messageId
                         )
                     }
                     startCountdown()

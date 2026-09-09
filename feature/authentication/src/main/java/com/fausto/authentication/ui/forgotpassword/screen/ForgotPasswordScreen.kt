@@ -15,13 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.forgotpassword.viewmodel.viewstate.ForgotPasswordUIState
-import com.fausto.common.constants.EMAIL_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.CooldownButton
 import com.fausto.designsystem.components.IndeterminateCircularIndicator
 import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.RegularOutlinedTextField
+import com.fausto.network.cats.constants.EMAIL_FIELD
 import com.fausto.texts.R
 
 @Composable
@@ -44,23 +44,23 @@ fun ForgotPasswordScreen(
                     contentDescription = stringResource(R.string.back_button_content_description)
                 )
             }
-            if (uiState.successMessage.isNullOrEmpty()) SetForms(
+            if (uiState.successMessageId == null) SetForms(
                 emailInput = uiState.emailInput,
                 updateEmailInput = updateEmailInput,
                 onSendPasswordResetEmail = onSendPasswordResetEmail,
                 formState = uiState.formState
             )
             if (uiState.isLoading) LoadingState()
-            uiState.successMessage?.let {
+            uiState.successMessageId?.let {
                 SuccessState(
-                    it,
+                    stringResource(it),
                     isRequestButtonEnabled = uiState.isSendPasswordResetEmailEnabled,
                     onSendPasswordResetEmail = onSendPasswordResetEmail,
                     timerState = uiState.timerState,
                 )
             }
-            uiState.errorMessage?.let {
-                ErrorState(it)
+            uiState.errorMessageId?.let {
+                ErrorState(stringResource(it))
             }
         }
     })

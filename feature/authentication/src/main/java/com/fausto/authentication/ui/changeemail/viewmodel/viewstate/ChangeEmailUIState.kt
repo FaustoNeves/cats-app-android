@@ -5,9 +5,9 @@ import com.fausto.common.state.TimerState
 
 data class ChangeEmailUIState(
     val isLoading: Boolean = false,
-    val successMessage: String? = null,
+    val successMessageId: Int? = null,
     val errorType: AccountErrorType? = null,
-    val errorMessage: String? = null,
+    val errorMessageId: Int? = null,
     val errorDialogVisible: Boolean = false,
     val currentEmail: String = "",
     val emailInput: String = "",

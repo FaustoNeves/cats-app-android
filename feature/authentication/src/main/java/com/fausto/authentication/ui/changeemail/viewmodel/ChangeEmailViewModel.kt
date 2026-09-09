@@ -5,12 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.UpdateEmailUseCase
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
-import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
-import com.fausto.common.constants.INVALID_PASSWORD
-import com.fausto.common.constants.NEW_EMAIL_FIELD
-import com.fausto.common.constants.TOKEN_EXPIRED
-import com.fausto.common.constants.USER_NOT_FOUND
-import com.fausto.common.constants.VALIDATION_ERROR
+import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.network.cats.constants.INVALID_PASSWORD
+import com.fausto.network.cats.constants.NEW_EMAIL_FIELD
+import com.fausto.network.cats.constants.TOKEN_EXPIRED
+import com.fausto.network.cats.constants.USER_NOT_FOUND
+import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
@@ -104,8 +104,8 @@ class ChangeEmailViewModel @AssistedInject constructor(
                     _changeEmailUIState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = response.data.message,
-                            errorMessage = null,
+                            successMessageId = response.data.messageId,
+                            errorMessageId = null,
                             requestAgainAvailable = false
                         )
                     }
@@ -116,7 +116,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                     _changeEmailUIState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = null,
+                            successMessageId = null,
                         )
                     }
                     when (response.code) {
@@ -124,7 +124,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                             _changeEmailUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     errorDialogVisible = true,
                                     formState = FormState()
                                 )
@@ -135,7 +135,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                             _changeEmailUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.USER_NOT_FOUND,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     errorDialogVisible = true,
                                     formState = FormState()
                                 )
@@ -146,7 +146,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                             _changeEmailUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.INVALID_PASSWORD,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     errorDialogVisible = false,
                                     formState = FormState()
                                 )
@@ -157,7 +157,7 @@ class ChangeEmailViewModel @AssistedInject constructor(
                             _changeEmailUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.VALIDATION_ERROR,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     errorDialogVisible = false,
                                     formState = FormState(
                                         formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->

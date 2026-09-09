@@ -54,7 +54,8 @@ class CatalogViewModel @Inject constructor(
                 is ResultWrapper.Error -> {
                     _catalogUIState.value = _catalogUIState.value?.copy(
                         isLoading = false, errorEvent = ErrorEvent(
-                            id = UUID.randomUUID().mostSignificantBits, message = response.message
+                            id = UUID.randomUUID().mostSignificantBits,
+                            errorMessageId = response.messageId
                         )
                     )
                 }
@@ -98,7 +99,8 @@ class CatalogViewModel @Inject constructor(
 
                     is ResultWrapper.Error -> _catalogUIState.value = _catalogUIState.value?.copy(
                         isLoading = false, catalog = null, errorEvent = ErrorEvent(
-                            id = UUID.randomUUID().mostSignificantBits, message = response.message
+                            id = UUID.randomUUID().mostSignificantBits,
+                            errorMessageId = response.messageId
                         )
                     )
                 }

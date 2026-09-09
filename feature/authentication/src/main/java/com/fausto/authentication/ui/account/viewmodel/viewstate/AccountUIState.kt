@@ -7,8 +7,8 @@ import kotlinx.coroutines.channels.Channel
 data class AccountUIState(
     val isLoading: Boolean = false,
     val errorType: AccountErrorType? = null,
-    var errorMessage: String? = null,
-    var errorMessageInDialog: String? = null,
+    var errorMessageId: Int? = null,
+    var dialogErrorMessageId: Int? = null,
     var isDialogEnabled: Boolean = false,
     val isProfileAvailable: Boolean? = null,
     val isAccountDeleted: Boolean? = null,

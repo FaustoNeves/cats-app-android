@@ -8,12 +8,12 @@ import com.fausto.authentication.domain.usecase.UserProfileUseCase
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIChannel
 import com.fausto.authentication.ui.account.viewmodel.viewstate.AccountUIState
-import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
-import com.fausto.common.constants.INVALID_PASSWORD
-import com.fausto.common.constants.NAME_FIELD
-import com.fausto.common.constants.TOKEN_EXPIRED
-import com.fausto.common.constants.USER_NOT_FOUND
-import com.fausto.common.constants.VALIDATION_ERROR
+import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.network.cats.constants.INVALID_PASSWORD
+import com.fausto.network.cats.constants.NAME_FIELD
+import com.fausto.network.cats.constants.TOKEN_EXPIRED
+import com.fausto.network.cats.constants.USER_NOT_FOUND
+import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
@@ -103,7 +103,7 @@ class AccountViewModel @AssistedInject constructor(
                     _accountUIState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = null,
+                            errorMessageId = null,
                             isProfileAvailable = true,
                             userEmail = response.data.email,
                             userName = response.data.name,
@@ -116,7 +116,7 @@ class AccountViewModel @AssistedInject constructor(
                     _accountUIState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = response.message,
+                            errorMessageId = response.messageId,
                             isProfileAvailable = false,
                             userEmail = null,
                             userName = null
@@ -140,7 +140,7 @@ class AccountViewModel @AssistedInject constructor(
         viewModelScope.launch {
             _accountUIState.update {
                 it.copy(
-                    isDialogEnabled = true, formState = FormState(), errorMessageInDialog = null
+                    isDialogEnabled = true, formState = FormState(), dialogErrorMessageId = null
                 )
             }
             when (val response =
@@ -165,7 +165,7 @@ class AccountViewModel @AssistedInject constructor(
                             _accountUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     namingSetAlertDialogVisible = false,
                                 )
                             }
@@ -175,7 +175,7 @@ class AccountViewModel @AssistedInject constructor(
                             _accountUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.USER_NOT_FOUND,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     namingSetAlertDialogVisible = false
                                 )
                             }
@@ -185,7 +185,7 @@ class AccountViewModel @AssistedInject constructor(
                             _accountUIState.update {
                                 it.copy(
                                     errorType = null,
-                                    errorMessageInDialog = if (response.formFieldErrorMessage.isEmpty()) response.message else null,
+                                    dialogErrorMessageId = if (response.formFieldErrorMessage.isEmpty()) response.messageId else null,
                                     formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage ->
                                         formFieldErrorMessage.field to formFieldErrorMessage.description
                                     })
@@ -202,7 +202,7 @@ class AccountViewModel @AssistedInject constructor(
         viewModelScope.launch {
             _accountUIState.update {
                 it.copy(
-                    isDialogEnabled = true, formState = FormState(), errorMessageInDialog = null
+                    isDialogEnabled = true, formState = FormState(), dialogErrorMessageId = null
                 )
             }
             when (val response =
@@ -226,7 +226,7 @@ class AccountViewModel @AssistedInject constructor(
                             _accountUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.TOKEN_EXPIRED,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     deleteAccountAlertDialogVisible = false,
                                 )
                             }
@@ -236,7 +236,7 @@ class AccountViewModel @AssistedInject constructor(
                             _accountUIState.update {
                                 it.copy(
                                     errorType = AccountErrorType.USER_NOT_FOUND,
-                                    errorMessage = response.message,
+                                    errorMessageId = response.messageId,
                                     deleteAccountAlertDialogVisible = false,
                                 )
                             }
@@ -256,7 +256,7 @@ class AccountViewModel @AssistedInject constructor(
                         INVALID_PASSWORD -> {
                             _accountUIState.update {
                                 it.copy(
-                                    errorType = null, errorMessageInDialog = response.message
+                                    errorType = null, dialogErrorMessageId = response.messageId
                                 )
                             }
                         }
@@ -288,8 +288,8 @@ class AccountViewModel @AssistedInject constructor(
         _accountUIState.update {
             it.copy(
                 errorType = null,
-                errorMessage = null,
-                errorMessageInDialog = null,
+                errorMessageId = null,
+                dialogErrorMessageId = null,
                 inputUserName = it.userName ?: "",
                 inputPassword = "",
                 formState = FormState(),

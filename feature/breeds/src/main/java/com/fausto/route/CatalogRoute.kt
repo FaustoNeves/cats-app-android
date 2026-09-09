@@ -7,7 +7,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.fausto.texts.R
 import com.fausto.ui.catalog.screen.CatalogScreen
 import com.fausto.ui.catalog.viewmodel.CatalogViewModel
 import com.fausto.ui.catalog.viewmodel.viewstate.CatalogUINotificationChannel
@@ -22,13 +24,13 @@ fun CatalogRoute(
     snackbarHostState: SnackbarHostState,
 ) {
     val catalogUIState by catalogViewModel.catalogUIState.observeAsState()
-
+    val noBreedsFoundMessage = stringResource(R.string.catalog_no_breeds_found)
     LaunchedEffect(catalogUIState?.displayNoBreedsFoundNotification) {
         catalogUIState?.displayNoBreedsFoundNotification?.receiveAsFlow()?.collectLatest {
             when (it) {
                 is CatalogUINotificationChannel.DisplayNoBreedsFoundNotification -> {
                     snackbarHostState.showSnackbar(
-                        message = "No breeds found",
+                        message = noBreedsFoundMessage,
                         withDismissAction = true,
                         duration = SnackbarDuration.Indefinite
                     )

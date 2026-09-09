@@ -14,8 +14,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changeemail.viewmodel.viewstate.ChangeEmailUIState
-import com.fausto.common.constants.CURRENT_PASSWORD_FIELD
-import com.fausto.common.constants.NEW_EMAIL_FIELD
 import com.fausto.common.state.FormState
 import com.fausto.common.state.TimerState
 import com.fausto.designsystem.components.CooldownButton
@@ -25,6 +23,8 @@ import com.fausto.designsystem.components.LoadingOverlay
 import com.fausto.designsystem.components.PasswordOutlinedTextField
 import com.fausto.designsystem.components.RegularDialog
 import com.fausto.designsystem.components.RegularOutlinedTextField
+import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.network.cats.constants.NEW_EMAIL_FIELD
 import com.fausto.texts.R
 
 @Composable
@@ -54,7 +54,7 @@ fun ChangeEmailScreen(
                 }
             }
             Spacer(Modifier.height(24.dp))
-            if (uiState.successMessage == null) SetForms(
+            if (uiState.successMessageId == null) SetForms(
                 formState = uiState.formState,
                 emailInput = uiState.emailInput,
                 updateEmailInput = updateEmailInput,
@@ -65,13 +65,15 @@ fun ChangeEmailScreen(
                 onChangeEmail = onChangeEmail,
             )
             Spacer(Modifier.height(18.dp))
-            if (uiState.errorType != null) ErrorState(
-                errorType = uiState.errorType,
-                errorMessage = uiState.errorMessage ?: "",
-                onClearSession = onClearSession
-            )
-            if (uiState.successMessage != null) SuccessState(
-                successMessage = uiState.successMessage,
+            if (uiState.errorType != null) uiState.errorMessageId?.let {
+                ErrorState(
+                    errorType = uiState.errorType,
+                    errorMessage = stringResource(it),
+                    onClearSession = onClearSession
+                )
+            }
+            if (uiState.successMessageId != null) SuccessState(
+                successMessage = stringResource(uiState.successMessageId),
                 timerState = uiState.timerState,
                 requestAgainAvailable = uiState.requestAgainAvailable,
                 onChangeEmail = onChangeEmail,

@@ -1,6 +1,6 @@
 package com.fausto.data.mapper
 
-import com.fausto.common.constants.BREED_DATA_NOT_AVAILABLE
+import com.fausto.network.cats.constants.BREED_DATA_NOT_AVAILABLE
 import com.fausto.data.dto.BreedImageResponseDTO
 import com.fausto.data.dto.response.BreedDetailDTO
 import com.fausto.data.dto.response.BreedDetailsAndImagesResponseDTO

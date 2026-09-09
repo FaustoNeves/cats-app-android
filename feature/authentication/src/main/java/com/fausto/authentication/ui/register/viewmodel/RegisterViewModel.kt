@@ -5,10 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.RegisterUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
-import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
-import com.fausto.common.constants.EMAIL_FIELD
-import com.fausto.common.constants.PASSWORD_FIELD
-import com.fausto.common.constants.VALIDATION_ERROR
+import com.fausto.network.cats.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.network.cats.constants.EMAIL_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
+import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
@@ -60,7 +60,7 @@ class RegisterViewModel @Inject constructor(
                     )
                 )
             }
-            _registerViewState.update { it.copy(errorMessage = null) }
+            _registerViewState.update { it.copy(errorMessageId = null) }
         }
     }
 
@@ -98,7 +98,7 @@ class RegisterViewModel @Inject constructor(
         val confirmPassword = _registerViewState.value.confirmPasswordInput
         _registerViewState.update {
             it.copy(
-                isLoading = true, successMessage = null, errorMessage = null
+                isLoading = true, successMessageId = null, errorMessageId = null
             )
         }
         viewModelScope.launch {
@@ -107,9 +107,9 @@ class RegisterViewModel @Inject constructor(
                     _registerViewState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = response.data.message,
+                            successMessageId = response.data.messageId,
                             isRegisteredSuccess = true,
-                            errorMessage = null
+                            errorMessageId = null
                         )
                     }
                     startCountdown()
@@ -119,9 +119,9 @@ class RegisterViewModel @Inject constructor(
                     _registerViewState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = null,
+                            successMessageId = null,
                             isRegisteredSuccess = false,
-                            errorMessage = response.message
+                            errorMessageId = response.messageId
 
                         )
                     }
@@ -141,7 +141,7 @@ class RegisterViewModel @Inject constructor(
         _registerViewState.update {
             it.copy(
                 isLoading = true,
-                errorMessage = null,
+                errorMessageId = null,
             )
         }
         viewModelScope.launch {
@@ -151,7 +151,7 @@ class RegisterViewModel @Inject constructor(
                     _registerViewState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = response.data.message,
+                            successMessageId = response.data.messageId,
                         )
                     }
                     startCountdown()
@@ -161,8 +161,8 @@ class RegisterViewModel @Inject constructor(
                     _registerViewState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = null,
-                            errorMessage = response.message
+                            successMessageId = null,
+                            errorMessageId = response.messageId
                         )
                     }
                 }

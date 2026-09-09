@@ -5,9 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.ResetPasswordUseCase
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIChannel
 import com.fausto.authentication.ui.resetpassword.viewmodel.viewstate.ResetPasswordUIState
-import com.fausto.common.constants.CONFIRM_PASSWORD_FIELD
-import com.fausto.common.constants.PASSWORD_FIELD
-import com.fausto.common.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
@@ -15,7 +12,9 @@ import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
 import com.fausto.common.state.SCREEN_REDIRECTION_TIME_IN_SECONDS
 import com.fausto.common.state.TimerState
 import com.fausto.deeplink.ResetPasswordKey
-import com.fausto.persistence.repository.TokenRepository
+import com.fausto.network.cats.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
+import com.fausto.network.cats.constants.VALIDATION_ERROR
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -30,7 +29,6 @@ import kotlinx.coroutines.launch
 class ResetPasswordViewModel @AssistedInject constructor(
     @Assisted private val navKey: ResetPasswordKey,
     private val resetPasswordUseCase: ResetPasswordUseCase,
-    private val tokenRepository: TokenRepository
 ) : ViewModel() {
 
     @AssistedFactory
@@ -80,7 +78,7 @@ class ResetPasswordViewModel @AssistedInject constructor(
                     )
                 )
             }
-            _resetPasswordUIState.update { it.copy(errorMessage = null) }
+            _resetPasswordUIState.update { it.copy(errorMessageId = null) }
         }
     }
 
@@ -96,8 +94,8 @@ class ResetPasswordViewModel @AssistedInject constructor(
                     _resetPasswordUIState.update {
                         it.copy(
                             isLoading = false,
-                            successMessage = null,
-                            errorMessage = response.message
+                            successMessageId = null,
+                            errorMessageId = response.messageId
                         )
                     }
                     if (response.code.equals(VALIDATION_ERROR) && response.formFieldErrorMessage.isNotEmpty()) {
@@ -112,10 +110,9 @@ class ResetPasswordViewModel @AssistedInject constructor(
                 }
 
                 is ResultWrapper.Success -> {
-//                    tokenRepository.saveToken(response.data.accessToken)
                     _resetPasswordUIState.update {
                         it.copy(
-                            isLoading = false, successMessage = response.data.message
+                            isLoading = false, successMessageId = response.data.messageId
                         )
                     }
                     startCountdownToRedirectToAccount()

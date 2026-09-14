@@ -1,9 +1,9 @@
 package com.fausto.network.cats.apihelper
 
-import com.fausto.network.cats.constants.NO_INTERNET_CONNECTION
-import com.fausto.network.cats.constants.SERVER_ERROR
 import com.fausto.common.result.FormFieldErrorMessage
 import com.fausto.common.result.ResultWrapper
+import com.fausto.network.cats.constants.NO_INTERNET_CONNECTION
+import com.fausto.network.cats.constants.SERVER_ERROR
 import com.fausto.network.cats.exceptions.ApiErrorResponse
 import kotlinx.serialization.json.Json
 import retrofit2.HttpException
@@ -29,6 +29,7 @@ suspend fun <T> safeApiCall(apiCall: suspend () -> T): ResultWrapper<T> {
                 val apiError = e.response()?.parseApiError()
 
                 ResultWrapper.Error(
+                    code = apiError?.code,
                     messageId = apiMessageMapper(apiError?.code),
                     formFieldErrorMessage = apiError?.errors?.map {
                         FormFieldErrorMessage(it.field, it.description)

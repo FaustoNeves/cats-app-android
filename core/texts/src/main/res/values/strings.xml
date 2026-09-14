@@ -32,6 +32,7 @@
     <string name="request_confirm">Request</string>
     <string name="register_verification_email_instructions">We’ve sent a verification email to your address. Please check your inbox and follow the instructions to activate your account</string>
     <string name="register_resent_verification_email_instructions">Email verification resent</string>
+    <string name="register_passwords_do_not_match">Passwords do not match</string>
 
     <!-- Login -->
     <string name="login_title">Login</string>
@@ -64,6 +65,9 @@
     <string name="account_user_error_title">Something went wrong</string>
     <string name="account_user_error_confirm_button">Retry</string>
     <string name="account_user_email_verified_snackbar">Email verified</string>
+    <string name="account_session_expired">Your session has expired. Log in again</string>
+    <string name="account_user_not_found">We couldn\'t locate your user in this moment</string>
+    <string name="account_invalid_password">Invalid password</string>
 
     <!-- Edit account -->
     <string name="edit_account_email_icon">Email icon</string>
@@ -140,6 +144,7 @@
     <string name="server_error">Server error. Try again later</string>
     <string name="something_went_wrong">Something went wrong</string>
     <string name="empty_response">Response body is null</string>
+    <string name="validation_error">The data provided is invalid</string>
 
     <!-- Back button arrow -->
     <string name="back_button_content_description">Clicking in this button takes you to the previous screen</string>

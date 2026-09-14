@@ -87,7 +87,7 @@ private fun ErrorState(
             )
         }
 
-        AccountErrorType.INVALID_PASSWORD, AccountErrorType.VALIDATION_ERROR -> {
+        AccountErrorType.INVALID_PASSWORD, AccountErrorType.VALIDATION_ERROR, AccountErrorType.PASSWORD_MISMATCH -> {
             errorMessage?.let { Text(it) }
         }
     }

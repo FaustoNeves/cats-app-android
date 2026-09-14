@@ -23,8 +23,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     /**
-     * Multi-language support
-     *
      * Add new ways of authentication (google, instagram, facebook, biometry)
      *
      * UI refactor

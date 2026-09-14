@@ -5,16 +5,15 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.RegisterUseCase
 import com.fausto.authentication.domain.usecase.ResendVerificationUseCase
 import com.fausto.authentication.ui.register.viewmodel.viewstate.RegisterUIState
-import com.fausto.network.cats.constants.CONFIRM_PASSWORD_FIELD
-import com.fausto.network.cats.constants.EMAIL_FIELD
-import com.fausto.network.cats.constants.PASSWORD_FIELD
-import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
 import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
 import com.fausto.common.state.RESEND_EMAIL_VERIFICATION_IN_SECONDS
 import com.fausto.common.state.TimerState
+import com.fausto.network.cats.constants.CONFIRM_PASSWORD_FIELD
+import com.fausto.network.cats.constants.EMAIL_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -125,7 +124,7 @@ class RegisterViewModel @Inject constructor(
 
                         )
                     }
-                    if (response.code.equals(VALIDATION_ERROR) && response.formFieldErrorMessage.isNotEmpty()) {
+                    if (response.formFieldErrorMessage.isNotEmpty()) {
                         _registerViewState.update {
                             it.copy(formState = FormState(response.formFieldErrorMessage.associate { formFieldErrorMessage ->
                                 formFieldErrorMessage.field to formFieldErrorMessage.description

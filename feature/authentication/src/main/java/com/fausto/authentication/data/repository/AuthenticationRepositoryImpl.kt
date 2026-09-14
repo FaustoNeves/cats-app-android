@@ -8,7 +8,6 @@ import com.fausto.authentication.data.dto.request.UserProfileRequestDTO
 import com.fausto.authentication.data.dto.request.UserRequestDTO
 import com.fausto.authentication.data.mapper.toModel
 import com.fausto.authentication.data.service.AuthenticationService
-import com.fausto.authentication.domain.model.AccessTokenModel
 import com.fausto.authentication.domain.model.ForgotPasswordModel
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.RegisterModel

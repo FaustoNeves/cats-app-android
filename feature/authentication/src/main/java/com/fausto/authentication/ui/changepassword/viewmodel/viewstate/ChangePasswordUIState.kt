@@ -22,7 +22,7 @@ data class ChangePasswordUIState(
 )
 
 enum class AccountErrorType {
-    TOKEN_EXPIRED, USER_NOT_FOUND, INVALID_PASSWORD, VALIDATION_ERROR
+    TOKEN_EXPIRED, USER_NOT_FOUND, INVALID_PASSWORD, VALIDATION_ERROR, PASSWORD_MISMATCH
 }
 
 sealed interface ChangePasswordUIChannel {

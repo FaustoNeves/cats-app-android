@@ -6,19 +6,20 @@ import com.fausto.authentication.domain.usecase.UpdatePasswordUseCase
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.AccountErrorType
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIChannel
 import com.fausto.authentication.ui.changepassword.viewmodel.viewstate.ChangePasswordUIState
-import com.fausto.network.cats.constants.CONFIRM_NEW_PASSWORD_FIELD
-import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
-import com.fausto.network.cats.constants.INVALID_PASSWORD
-import com.fausto.network.cats.constants.NEW_PASSWORD_FIELD
-import com.fausto.network.cats.constants.TOKEN_EXPIRED
-import com.fausto.network.cats.constants.USER_NOT_FOUND
-import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FINISH_COUNTDOWN
 import com.fausto.common.state.FormState
 import com.fausto.common.state.ONE_SECOND_IN_MILLISECONDS
 import com.fausto.common.state.SCREEN_REDIRECTION_TIME_IN_SECONDS
 import com.fausto.common.state.TimerState
+import com.fausto.network.cats.constants.CONFIRM_NEW_PASSWORD_FIELD
+import com.fausto.network.cats.constants.CURRENT_PASSWORD_FIELD
+import com.fausto.network.cats.constants.INVALID_PASSWORD
+import com.fausto.network.cats.constants.NEW_PASSWORD_FIELD
+import com.fausto.network.cats.constants.PASSWORD_MISMATCH
+import com.fausto.network.cats.constants.TOKEN_EXPIRED
+import com.fausto.network.cats.constants.USER_NOT_FOUND
+import com.fausto.network.cats.constants.VALIDATION_ERROR
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -125,6 +126,16 @@ class ChangePasswordViewModel @Inject constructor(
                                     errorMessageId = response.messageId,
                                     formState = FormState(
                                         formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
+                                )
+                            }
+                        }
+
+                        PASSWORD_MISMATCH -> {
+                            _changePasswordUIState.update {
+                                it.copy(
+                                    errorType = AccountErrorType.PASSWORD_MISMATCH,
+                                    errorMessageId = response.messageId,
+                                    formState = FormState(formFieldErrors = response.formFieldErrorMessage.associate { formFieldErrorMessage -> formFieldErrorMessage.field to formFieldErrorMessage.description })
                                 )
                             }
                         }

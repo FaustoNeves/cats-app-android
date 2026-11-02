@@ -42,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -73,6 +74,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.tooling)
     implementation(libs.androidx.navigation3.runtime)
 
+    //Browser
+    implementation(libs.androidx.browser)
+
     //DataStore
     implementation(libs.androidx.datastore.core)
     implementation(libs.androidx.datastore.preferences)
@@ -89,4 +93,5 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:persistence"))
     implementation(project(":core:deeplink"))
+    implementation(project(":core:oauth"))
 }

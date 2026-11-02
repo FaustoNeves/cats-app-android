@@ -28,6 +28,9 @@ datastore = "1.2.1"
 navigation3 = "1.1.1"
 lifecycle-viewmodel-nav3 = "1.0.0-alpha02"
 nav3-material = "1.0.0-SNAPSHOT"
+jetbrains-kotlin-jvm-version = "2.2.0"
+browser = "1.10.0"
+activity-ktx-version = "1.13.0"
 
 [libraries]
 #Android, Kotlin
@@ -35,6 +38,7 @@ androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", vers
 androidx-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "ktx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle-viewmodel-compose" }
+androidx-browser = { group = "androidx.browser", name = "browser", version.ref = "browser" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
 
@@ -81,6 +85,7 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk-version" }
 assertj = { group = "org.assertj", name = "assertj-core", version.ref = "assertj-version" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
+androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activity-ktx-version" }
 
 [plugins]
 android-library = { id = "com.android.library", version.ref = "android-version" }
@@ -93,3 +98,4 @@ google-services = { id = "com.google.gms.google-services", version.ref = "google
 kapt = { id = "kapt" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-version" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "parcelize" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrains-kotlin-jvm-version" }

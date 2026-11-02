@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId = "com.fausto.cats"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
         versionCode = 15
         versionName = "10.5"
@@ -51,6 +51,7 @@ android {
 
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )

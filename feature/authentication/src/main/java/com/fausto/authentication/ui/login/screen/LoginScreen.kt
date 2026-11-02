@@ -29,6 +29,7 @@ fun LoginScreen(
     modifier: Modifier = Modifier,
     uiState: LoginUIState,
     onLogin: () -> Unit,
+    onLoginOAuth: () -> Unit,
     onRegister: () -> Unit,
     onForgotPassword: () -> Unit,
     updateEmailInput: (String) -> Unit,
@@ -45,6 +46,7 @@ fun LoginScreen(
             Text(stringResource(R.string.login_title))
             Spacer(modifier = Modifier.height(18.dp))
             SetForms(
+                Modifier.padding(bottom = 16.dp),
                 uiState.formState,
                 uiState.emailInput,
                 updateEmailInput,
@@ -52,9 +54,24 @@ fun LoginScreen(
                 uiState.isPasswordVisible,
                 updatePasswordInput,
                 togglePasswordVisibility,
-                onLogin,
-                onRegister,
-                onForgotPassword
+            )
+            Button(onClick = { onLogin() }, content = {
+                Text(stringResource(R.string.login_button))
+            })
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(onClick = {
+                onLoginOAuth()
+            }, content = {
+                Text(stringResource(R.string.login_button_oauth))
+            })
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                modifier = Modifier.clickable { onRegister() },
+                text = stringResource(R.string.create_account_notification)
+            )
+            Text(
+                modifier = Modifier.clickable { onForgotPassword() },
+                text = stringResource(R.string.forgot_password)
             )
             if (uiState.errorMessageId != null) ErrorState(stringResource(uiState.errorMessageId))
             if (uiState.isLoading) LoadingState()
@@ -74,6 +91,7 @@ private fun ErrorState(errorMessage: String) {
 
 @Composable
 private fun SetForms(
+    modifier: Modifier = Modifier,
     formState: FormState,
     emailInput: String,
     updateEmailInput: (String) -> Unit,
@@ -81,39 +99,25 @@ private fun SetForms(
     isPasswordVisible: Boolean,
     updatePasswordInput: (String) -> Unit,
     togglePasswordVisibility: () -> Unit,
-    onLogin: () -> Unit,
-    onRegister: () -> Unit,
-    onForgotPassword: () -> Unit
 ) {
-    Text(stringResource(email_text_field_label))
-    RegularOutlinedTextField(
-        userInput = emailInput,
-        onValueChange = updateEmailInput,
-        supportingText = formState.getErrorMessage(EMAIL_FIELD),
-        isEmailField = true,
-    )
-    Spacer(modifier = Modifier.height(8.dp))
-    Text(stringResource(password_text_field_label))
-    PasswordOutlinedTextField(
-        userInput = passwordInput,
-        onValueChange = updatePasswordInput,
-        passwordVisible = isPasswordVisible,
-        onPasswordVisibilityChange = {
-            togglePasswordVisibility()
-        },
-        supportingText = formState.getErrorMessage(PASSWORD_FIELD),
-    )
-    Spacer(modifier = Modifier.height(16.dp))
-    Button(onClick = { onLogin() }, content = {
-        Text(stringResource(R.string.login_button))
-    })
-    Spacer(modifier = Modifier.height(16.dp))
-    Text(
-        modifier = Modifier.clickable { onRegister() },
-        text = stringResource(R.string.create_account_notification)
-    )
-    Text(
-        modifier = Modifier.clickable { onForgotPassword() },
-        text = stringResource(R.string.forgot_password)
-    )
+    Column(modifier = modifier) {
+        Text(stringResource(email_text_field_label))
+        RegularOutlinedTextField(
+            userInput = emailInput,
+            onValueChange = updateEmailInput,
+            supportingText = formState.getErrorMessage(EMAIL_FIELD),
+            isEmailField = true,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(password_text_field_label))
+        PasswordOutlinedTextField(
+            userInput = passwordInput,
+            onValueChange = updatePasswordInput,
+            passwordVisible = isPasswordVisible,
+            onPasswordVisibilityChange = {
+                togglePasswordVisibility()
+            },
+            supportingText = formState.getErrorMessage(PASSWORD_FIELD),
+        )
+    }
 }

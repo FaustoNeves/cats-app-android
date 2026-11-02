@@ -36,7 +36,8 @@
 
     <!-- Login -->
     <string name="login_title">Login</string>
-    <string name="login_button">Log in</string>
+    <string name="login_button">Login</string>
+    <string name="login_button_oauth">Login through browser</string>
     <string name="create_account_notification">Don\'t have an account yet?</string>
     <string name="forgot_password">Forgot your password?</string>
     <string name="login_account_verified_snackbar">Account verified</string>

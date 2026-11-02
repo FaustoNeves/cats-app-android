@@ -12,8 +12,8 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object ServiceModule {
 
-    @Provides
     @Singleton
+    @Provides
     fun providesBreedsService(retrofitInstance: Retrofit): BreedsService {
         return retrofitInstance.create(BreedsService::class.java)
     }

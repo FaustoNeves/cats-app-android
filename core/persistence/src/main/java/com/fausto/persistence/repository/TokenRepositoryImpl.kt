@@ -1,6 +1,6 @@
 package com.fausto.persistence.repository
 
-import com.fausto.cryptography.repository.EncryptionManagerRepositoryImpl
+import com.fausto.cryptography.repository.EncryptionManagerRepository
 import com.fausto.datastore.repository.DataStorePreferencesRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,7 +11,7 @@ import javax.inject.Singleton
 @Singleton
 class TokenRepositoryImpl @Inject constructor(
     private val dataStorePreferencesRepository: DataStorePreferencesRepository,
-    private val encryption: EncryptionManagerRepositoryImpl
+    private val encryption: EncryptionManagerRepository
 ) : TokenRepository {
 
     init {

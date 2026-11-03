@@ -7,8 +7,9 @@ import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.spec.GCMParameterSpec
+import javax.inject.Inject
 
-class EncryptionManagerRepositoryImpl : EncryptionManagerRepository {
+class EncryptionManagerRepositoryImpl @Inject constructor() : EncryptionManagerRepository {
     val transformationName = "AES/GCM/NoPadding"
     val androidKeyStore = "AndroidKeyStore"
     private val keyAlias = "cats_token_key"

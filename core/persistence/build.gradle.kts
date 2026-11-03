@@ -45,8 +45,7 @@ dependencies {
     //Hilt
     kapt(libs.dagger.hilt.compiler)
     implementation(libs.dagger.hilt)
-    //DataStore
-    implementation(libs.androidx.datastore.core)
-    implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.datastore.preferences.core)
+
+    implementation(project(":core:cryptography"))
+    implementation(project(":core:datastore"))
 }

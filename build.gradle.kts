@@ -61,12 +61,14 @@ fun Project.configureAndroidFlavors() {
                 dimension = "environment"
                 if (project.path == ":core:network") {
                     buildConfigField("String", "BASE_URL", "\"https://earthily-nonsubtle-julio.ngrok-free.dev/api/v1/\"")
+                    buildConfigField("String", "AUTHORIZATION_SERVER_BASE_URL", "\"https://earthily-nonsubtle-julio.ngrok-free.dev/\"")
                 }
             }
             create("prod") {
                 dimension = "environment"
                 if (project.path == ":core:network") {
                     buildConfigField("String", "BASE_URL", "\"https://earthily-nonsubtle-julio.ngrok-free.dev/api/v1/\"")
+                    buildConfigField("String", "AUTHORIZATION_SERVER_BASE_URL", "\"https://earthily-nonsubtle-julio.ngrok-free.dev/\"")
                 }
             }
         }

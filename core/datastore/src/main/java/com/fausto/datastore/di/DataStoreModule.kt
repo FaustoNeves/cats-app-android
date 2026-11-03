@@ -1,4 +1,4 @@
-package com.fausto.persistence.di
+package com.fausto.datastore.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -49,7 +49,7 @@ internal object DataStoreModule {
     fun providesDataStore(@ApplicationContext context: Context): DataStore<Preferences> {
         return PreferenceDataStoreFactory.create(
             corruptionHandler = ReplaceFileCorruptionHandler(
-                produceNewData = { emptyPreferences() }),
+            produceNewData = { emptyPreferences() }),
             scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
             produceFile = { context.preferencesDataStoreFile(DATASTORE_NAME) })
     }

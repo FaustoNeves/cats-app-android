@@ -22,7 +22,7 @@ object Pkce {
         return PkceChallenge(verifier, challengeFor(verifier), randomUrlSafe(16))
     }
 
-    fun challengeFor(verifier: String): String {
+    private fun challengeFor(verifier: String): String {
         val hash =
             MessageDigest.getInstance("SHA-256").digest(verifier.toByteArray(Charsets.US_ASCII))
         return encoder.encodeToString(hash)

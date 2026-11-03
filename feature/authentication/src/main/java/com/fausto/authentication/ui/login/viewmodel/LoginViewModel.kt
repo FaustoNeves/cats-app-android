@@ -10,6 +10,7 @@ import com.fausto.network.cats.constants.PASSWORD_FIELD
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.deeplink.LoginKey
+import com.fausto.network.BuildConfig.AUTHORIZATION_SERVER_BASE_URL
 import com.fausto.network.BuildConfig.BASE_URL
 import com.fausto.oauth.Pkce
 import com.fausto.oauth.buildAuthorizeUrl
@@ -109,7 +110,7 @@ class LoginViewModel @AssistedInject constructor(
             val pkce = Pkce.create()
             _loginUIState.value.loginUIChannel.send(
                 LoginUIChannel.OpenOAuthBrowser(
-                    buildAuthorizeUrl(BASE_URL, pkce)
+                    buildAuthorizeUrl(AUTHORIZATION_SERVER_BASE_URL, pkce)
                 )
             )
         }

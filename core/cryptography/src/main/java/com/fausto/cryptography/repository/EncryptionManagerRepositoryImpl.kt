@@ -1,4 +1,4 @@
-package com.fausto.persistence.cryptography
+package com.fausto.cryptography.repository
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -8,7 +8,7 @@ import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.spec.GCMParameterSpec
 
-class EncryptionManager {
+class EncryptionManagerRepositoryImpl : EncryptionManagerRepository {
     val transformationName = "AES/GCM/NoPadding"
     val androidKeyStore = "AndroidKeyStore"
     private val keyAlias = "cats_token_key"
@@ -32,16 +32,16 @@ class EncryptionManager {
         keyGenerator.generateKey()
     }
 
-    fun encrypt(value: String): String {
+    override fun encrypt(accessToken: String): String {
         val cipher = Cipher.getInstance(transformationName)
         cipher.init(Cipher.ENCRYPT_MODE, keyStore.getKey(keyAlias, null))
         val iv = cipher.iv
-        val encrypted = cipher.doFinal(value.toByteArray())
+        val encrypted = cipher.doFinal(accessToken.toByteArray())
         return Base64.encodeToString(iv + encrypted, Base64.DEFAULT)
     }
 
-    fun decrypt(value: String): String {
-        val decoded = Base64.decode(value, Base64.DEFAULT)
+    override fun decrypt(encryptedAccessToken: String): String {
+        val decoded = Base64.decode(encryptedAccessToken, Base64.DEFAULT)
         val iv = decoded.copyOfRange(0, 12)
         val encrypted = decoded.copyOfRange(12, decoded.size)
         val cipher = Cipher.getInstance(transformationName)

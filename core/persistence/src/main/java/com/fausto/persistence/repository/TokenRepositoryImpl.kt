@@ -1,10 +1,7 @@
 package com.fausto.persistence.repository
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
-import com.fausto.persistence.cryptography.EncryptionManager
+import com.fausto.cryptography.repository.EncryptionManagerRepositoryImpl
+import com.fausto.datastore.repository.DataStorePreferencesRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -13,34 +10,38 @@ import javax.inject.Singleton
 
 @Singleton
 class TokenRepositoryImpl @Inject constructor(
-    private val dataStore: DataStore<Preferences>, private val encryption: EncryptionManager
+    private val dataStorePreferencesRepository: DataStorePreferencesRepository,
+    private val encryption: EncryptionManagerRepositoryImpl
 ) : TokenRepository {
 
-    companion object {
-        val ACCESS_TOKEN_KEY = stringPreferencesKey("access_token")
+    init {
+        dataStorePreferencesRepository.setStringKey("access_token")
     }
 
     private val _tokenFlow = MutableStateFlow<String?>(null)
 
-    override val authStateFlow: Flow<AuthState> = dataStore.data.map { preferences ->
-        if (preferences[ACCESS_TOKEN_KEY]?.isNotBlank() == true) {
-            _tokenFlow.value = preferences[ACCESS_TOKEN_KEY]?.let { encryptedAccessToken ->
-                encryption.decrypt(
-                    encryptedAccessToken
-                )
-            }
-            AuthState.Authenticated
-        } else AuthState.Unauthenticated
-    }
+    override val authStateFlow: Flow<AuthState> =
+        dataStorePreferencesRepository.stringData().map { preferences ->
+            if (preferences?.isNotBlank() == true) {
+                _tokenFlow.value = preferences.let { encryptedAccessToken ->
+                    encryption.decrypt(
+                        encryptedAccessToken
+                    )
+                }
+                AuthState.Authenticated
+            } else AuthState.Unauthenticated
+        }
 
     override suspend fun saveToken(token: String) {
         _tokenFlow.value = token
-        dataStore.edit { it[ACCESS_TOKEN_KEY] = encryption.encrypt(token) }
+        dataStorePreferencesRepository.saveStringValue(
+            value = encryption.encrypt(token)
+        )
     }
 
     override suspend fun clearToken() {
         _tokenFlow.value = null
-        dataStore.edit { it.remove(ACCESS_TOKEN_KEY) }
+        dataStorePreferencesRepository.remove()
     }
 
     override fun token() = _tokenFlow.value

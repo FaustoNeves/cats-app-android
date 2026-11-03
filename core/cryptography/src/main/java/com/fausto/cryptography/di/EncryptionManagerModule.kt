@@ -1,6 +1,6 @@
-package com.fausto.persistence.di
+package com.fausto.cryptography.di
 
-import com.fausto.persistence.cryptography.EncryptionManager
+import com.fausto.cryptography.repository.EncryptionManagerRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -12,5 +12,5 @@ import javax.inject.Singleton
 class EncryptionManagerModule {
     @Provides
     @Singleton
-    fun providesEncryptionManager(): EncryptionManager = EncryptionManager()
+    fun providesEncryptionManager(): EncryptionManagerRepositoryImpl = EncryptionManagerRepositoryImpl()
 }

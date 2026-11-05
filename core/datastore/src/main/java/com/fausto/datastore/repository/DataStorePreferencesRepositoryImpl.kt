@@ -11,25 +11,22 @@ import javax.inject.Inject
 class DataStorePreferencesRepositoryImpl @Inject constructor(private val dataStore: DataStore<Preferences>) :
     DataStorePreferencesRepository {
 
-    private lateinit var preferencesKey: Preferences.Key<String>
-
-    override fun setStringKey(keyName: String) {
-        preferencesKey = stringPreferencesKey(keyName)
-    }
-
-    override suspend fun saveStringValue(value: String) {
+    override suspend fun saveStringValue(keyName: String, value: String) {
+        val preferencesKey = stringPreferencesKey(keyName)
         dataStore.edit {
             it[preferencesKey] = value
         }
     }
 
-    override suspend fun remove() {
+    override suspend fun remove(keyName: String) {
+        val preferencesKey = stringPreferencesKey(keyName)
         dataStore.edit {
             it.remove(preferencesKey)
         }
     }
 
-    override fun stringData(): Flow<String?> {
+    override fun stringData(keyName: String): Flow<String?> {
+        val preferencesKey = stringPreferencesKey(keyName)
         return dataStore.data.map { preferences ->
             preferences[preferencesKey]
         }

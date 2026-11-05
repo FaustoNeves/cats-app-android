@@ -11,7 +11,6 @@ import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.deeplink.LoginKey
 import com.fausto.network.BuildConfig.AUTHORIZATION_SERVER_BASE_URL
-import com.fausto.network.BuildConfig.BASE_URL
 import com.fausto.oauth.Pkce
 import com.fausto.oauth.buildAuthorizeUrl
 import dagger.assisted.Assisted
@@ -25,7 +24,9 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = LoginViewModel.Factory::class)
 class LoginViewModel @AssistedInject constructor(
-    private val loginUseCase: LoginUseCase, @Assisted private val navKey: LoginKey
+    private val loginUseCase: LoginUseCase,
+    @Assisted private val navKey: LoginKey,
+    private val pkce: Pkce
 ) : ViewModel() {
 
     @AssistedFactory
@@ -107,10 +108,10 @@ class LoginViewModel @AssistedInject constructor(
 
     fun onLoginOAuth() {
         viewModelScope.launch {
-            val pkce = Pkce.create()
+            val pkceChallenge = pkce.create()
             _loginUIState.value.loginUIChannel.send(
                 LoginUIChannel.OpenOAuthBrowser(
-                    buildAuthorizeUrl(AUTHORIZATION_SERVER_BASE_URL, pkce)
+                    buildAuthorizeUrl(AUTHORIZATION_SERVER_BASE_URL, pkceChallenge)
                 )
             )
         }

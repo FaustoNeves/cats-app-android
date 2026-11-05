@@ -5,8 +5,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface DataStorePreferencesRepository {
 
-    fun setStringKey(keyName: String)
-    suspend fun saveStringValue(value: String)
-    suspend fun remove()
-    fun stringData(): Flow<String?>
+    suspend fun saveStringValue(keyName: String, value: String)
+    suspend fun remove(keyName: String)
+    fun stringData(keyName: String): Flow<String?>
 }

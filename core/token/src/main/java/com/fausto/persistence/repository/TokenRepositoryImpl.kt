@@ -8,20 +8,17 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private const val ACCESS_TOKEN = "ACCESS_TOKEN"
+
 @Singleton
 class TokenRepositoryImpl @Inject constructor(
     private val dataStorePreferencesRepository: DataStorePreferencesRepository,
     private val encryption: EncryptionManagerRepository
 ) : TokenRepository {
 
-    init {
-        dataStorePreferencesRepository.setStringKey("access_token")
-    }
-
     private val _tokenFlow = MutableStateFlow<String?>(null)
-
     override val authStateFlow: Flow<AuthState> =
-        dataStorePreferencesRepository.stringData().map { preferences ->
+        dataStorePreferencesRepository.stringData(ACCESS_TOKEN).map { preferences ->
             if (preferences?.isNotBlank() == true) {
                 _tokenFlow.value = preferences.let { encryptedAccessToken ->
                     encryption.decrypt(
@@ -35,13 +32,13 @@ class TokenRepositoryImpl @Inject constructor(
     override suspend fun saveToken(token: String) {
         _tokenFlow.value = token
         dataStorePreferencesRepository.saveStringValue(
-            value = encryption.encrypt(token)
+            keyName = ACCESS_TOKEN, value = encryption.encrypt(token)
         )
     }
 
     override suspend fun clearToken() {
         _tokenFlow.value = null
-        dataStorePreferencesRepository.remove()
+        dataStorePreferencesRepository.remove(ACCESS_TOKEN)
     }
 
     override fun token() = _tokenFlow.value

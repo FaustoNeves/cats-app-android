@@ -4,6 +4,10 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
+import javax.inject.Inject
+import com.fausto.datastore.repository.DataStorePreferencesRepository
+import com.fausto.oauth.OAuthConfig.PKCE_STATE
+import com.fausto.oauth.OAuthConfig.PKCE_VERIFIER
 
 data class PkceChallenge(val verifier: String, val challenge: String, val state: String)
 
@@ -11,15 +15,23 @@ object OAuthConfig {
     const val CLIENT_ID = "cats-app-android"
     const val REDIRECT_URI = "com.fausto.cats:/oauth2redirect/catsapi"
     const val SCOPE = "cats.read"
+
+    const val PKCE_VERIFIER = "PKCE_VERIFIER"
+    const val PKCE_STATE = "PKCE_STATE"
 }
 
-object Pkce {
+class Pkce @Inject constructor(private val dataStorePreferencesRepository: DataStorePreferencesRepository) {
+
     private val random = SecureRandom()
     private val encoder = Base64.getUrlEncoder().withoutPadding()
 
-    fun create(): PkceChallenge {
+    suspend fun create(): PkceChallenge {
         val verifier = randomUrlSafe(32)
-        return PkceChallenge(verifier, challengeFor(verifier), randomUrlSafe(16))
+        val challenge = challengeFor(verifier)
+        val state = randomUrlSafe(16)
+        dataStorePreferencesRepository.saveStringValue(keyName = PKCE_VERIFIER, value = verifier)
+        dataStorePreferencesRepository.saveStringValue(keyName = PKCE_STATE, value = state)
+        return PkceChallenge(verifier = verifier, challenge = challenge, state = state)
     }
 
     private fun challengeFor(verifier: String): String {

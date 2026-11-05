@@ -53,5 +53,5 @@ dependencies {
 
     implementation(project(":core:common"))
     implementation(project(":core:texts"))
-    implementation(project(":core:persistence"))
+    implementation(project(":core:token"))
 }

@@ -86,7 +86,7 @@ dependencies {
     implementation(project(":core:tracking"))
     implementation(project(":core:texts"))
     implementation(project(":core:common"))
-    implementation(project(":core:persistence"))
+    implementation(project(":core:token"))
     implementation(project(":core:deeplink"))
     implementation(project(":core:oauth"))
 }

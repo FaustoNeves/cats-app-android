@@ -115,5 +115,5 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:texts"))
-    implementation(project(":core:persistence"))
+    implementation(project(":core:token"))
 }

@@ -2,9 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
-    kotlin(libs.plugins.kapt.get().pluginId)
 }
 
 android {
@@ -38,7 +37,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 
     //Hilt
-    kapt(libs.dagger.hilt.compiler)
+    ksp(libs.dagger.hilt.compiler)
     implementation(libs.dagger.hilt)
 
     //DataStore

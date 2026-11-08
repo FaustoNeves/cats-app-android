@@ -1,10 +1,7 @@
-import org.gradle.kotlin.dsl.dependencies
-
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
-    kotlin(libs.plugins.kapt.get().pluginId)
 }
 
 android {
@@ -42,9 +39,17 @@ dependencies {
     testImplementation(libs.assertj)
     testImplementation(kotlin("test"))
 
+    //Activity
+    implementation(libs.androidx.activity.ktx)
+
     //Hilt
-    kapt(libs.dagger.hilt.compiler)
+    ksp(libs.dagger.hilt.compiler)
     implementation(libs.dagger.hilt)
 
+    //Compose
+    val composeBom = platform(libs.compose.bom)
+    implementation(composeBom)
+
     implementation(project(":core:datastore"))
+    implementation(project(":core:deeplink"))
 }

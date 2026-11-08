@@ -1,7 +1,7 @@
 package com.fausto.deeplink
 
 val LOGIN_DEEP_LINK_URL =
-    "catsapp://auth/login" + "?${LoginKey::accountVerified.name}={${LoginKey::accountVerified.name}}"
+    "catsapp://auth/login" + "?${LoginKey::accountVerified.name}={${LoginKey::accountVerified.name}}&${LoginKey::isOAuthFlow.name}={${LoginKey::isOAuthFlow.name}}"
 
 val RESET_PASSWORD_DEEP_LINK_URL =
     "catsapp://auth/reset-password" + "?${ResetPasswordKey::token.name}={${ResetPasswordKey::token.name}}"

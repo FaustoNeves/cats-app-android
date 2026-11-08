@@ -1,20 +1,21 @@
 [versions]
-android-version = "8.11.1"
+android-library-version = "9.5.0"
+android-application-version = "9.5.0"
 espresso-core = "3.6.1"
-kotlin-version = "2.2.0"
+kotlin-version = "2.2.21"
 ktx = "1.13.1"
 appcompat = "1.7.0"
-compose-bom = "2026.03.01"
-dagger-hilt-version = "2.57"
-ksp-version = "1.9.22-1.0.17"
+compose-bom = "2026.09.00"
+dagger-hilt-version = "2.59.2"
+ksp-version = "2.3.4"
 material-version = "1.13.0"
 google-services-version = "4.4.1"
 foundation-android-version = "1.7.6"
-lifecycle-viewmodel-compose = "2.6.1"
+lifecycle-viewmodel-compose = "2.11.0"
 androidx-activity = "1.9.3"
 serialization = "1.7.3"
 serialization-converter = "1.0.0"
-parcelize = "2.2.0"
+parcelize = "2.2.21"
 navigation-compose = "1.3.0"
 coil-version = "3.3.0"
 retrofit-version = "3.0.0"
@@ -26,9 +27,8 @@ assertj-version = "3.25.1"
 junit = "1.3.0"
 datastore = "1.2.1"
 navigation3 = "1.1.1"
-lifecycle-viewmodel-nav3 = "1.0.0-alpha02"
-nav3-material = "1.0.0-SNAPSHOT"
-jetbrains-kotlin-jvm-version = "2.2.0"
+lifecycle-viewmodel-nav3 = "2.11.0"
+jetbrains-kotlin-jvm-version = "2.2.21"
 browser = "1.10.0"
 activity-ktx-version = "1.13.0"
 
@@ -77,7 +77,6 @@ coil-network = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", versi
 androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation3" }
 androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "navigation3" }
 androidx-navigation3-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "lifecycle-viewmodel-nav3" }
-androidx-navigation3-adaptive = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation3", version.ref = "nav3-material" }
 
 #Tests
 junit = { group = "junit", name = "junit", version.ref = "junit-version" }
@@ -88,14 +87,12 @@ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "j
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activity-ktx-version" }
 
 [plugins]
-android-library = { id = "com.android.library", version.ref = "android-version" }
-android-application = { id = "com.android.application", version.ref = "android-version" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin-version" }
+android-library = { id = "com.android.library", version.ref = "android-library-version" }
+android-application = { id = "com.android.application", version.ref = "android-application-version" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-version" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp-version" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "dagger-hilt-version" }
 google-services = { id = "com.google.gms.google-services", version.ref = "google-services-version" }
-kapt = { id = "kapt" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-version" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "parcelize" }
 jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrains-kotlin-jvm-version" }

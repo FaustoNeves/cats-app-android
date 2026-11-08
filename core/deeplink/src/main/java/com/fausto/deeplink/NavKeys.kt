@@ -16,7 +16,11 @@ data class AccountKey(val emailChangeSuccess: Boolean = false) : NavKey
 data object ForgotPasswordKey : NavKey
 
 @Serializable
-data class LoginKey(val accountVerified: Boolean = false, val emailChangeSuccess: Boolean = false) :
+data class LoginKey(
+    val accountVerified: Boolean = false,
+    val emailChangeSuccess: Boolean = false,
+    val isOAuthFlow: Boolean = false
+) :
     NavDeepLinkRecipeKey {
     override val parent: NavKey = CatalogKey
     override val deeplinkUrl: String = LOGIN_DEEP_LINK_URL

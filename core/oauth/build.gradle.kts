@@ -51,5 +51,7 @@ dependencies {
     implementation(composeBom)
 
     implementation(project(":core:datastore"))
+    implementation(project(":core:common"))
     implementation(project(":core:deeplink"))
+    implementation(project(":core:texts"))
 }

@@ -17,7 +17,6 @@ data class LoginUIState(
 sealed interface LoginUIChannel {
     object NavigateToAccountScreen : LoginUIChannel
     object DisplayAccountVerifiedSnackbar : LoginUIChannel
-
     object DisplayEmailChangeSuccessSnackbar : LoginUIChannel
     class OpenOAuthBrowser(val url: String) : LoginUIChannel
 }

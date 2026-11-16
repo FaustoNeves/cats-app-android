@@ -48,4 +48,5 @@ dependencies {
 
     implementation(project(":core:cryptography"))
     implementation(project(":core:datastore"))
+    implementation(project(":core:common"))
 }

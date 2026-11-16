@@ -45,10 +45,11 @@ class DetailsViewModel @AssistedInject constructor(
                 )
 
                 is ResultWrapper.Error -> _detailsUIState.value = _detailsUIState.value?.copy(
-                    isLoading = false, details = null, errorEvent = ErrorEvent(
-                        id = UUID.randomUUID().mostSignificantBits, errorMessageId = response.messageId
-                    )
-                )
+                    isLoading = false, details = null, errorEvent = response.messageId?.let {
+                        ErrorEvent(
+                            id = UUID.randomUUID().mostSignificantBits, errorMessageId = it
+                        )
+                    })
             }
         }
     }

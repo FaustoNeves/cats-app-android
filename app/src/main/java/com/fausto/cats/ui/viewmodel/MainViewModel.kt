@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIChannel
 import com.fausto.cats.ui.viewmodel.viewstate.MainUIState
 import com.fausto.deeplink.isInvalidDeepLink
+import com.fausto.deeplink.isOAuthDeepLink
 import com.fausto.persistence.repository.AuthState
 import com.fausto.persistence.repository.TokenRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.uuid.Uuid
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
@@ -47,7 +49,9 @@ class MainViewModel @Inject constructor(
         deepLinkUri?.let { uri ->
             viewModelScope.launch {
                 if (isInvalidDeepLink(uri)) _mainUIState.value.mainUIChannel.send(MainUIChannel.InvalidDeepLink)
-                else {
+                else if (isOAuthDeepLink(uri)) {
+
+                } else {
                     _mainUIState.update { it.copy(deepLinkUri = uri) }
                     _mainUIState.value.mainUIChannel.send(MainUIChannel.ValidDeepLink)
                 }

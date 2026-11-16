@@ -5,14 +5,13 @@ import androidx.lifecycle.viewModelScope
 import com.fausto.authentication.domain.usecase.LoginUseCase
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIChannel
 import com.fausto.authentication.ui.login.viewmodel.viewstate.LoginUIState
-import com.fausto.network.cats.constants.EMAIL_FIELD
-import com.fausto.network.cats.constants.PASSWORD_FIELD
 import com.fausto.common.result.ResultWrapper
 import com.fausto.common.state.FormState
 import com.fausto.deeplink.LoginKey
 import com.fausto.network.BuildConfig.AUTHORIZATION_SERVER_BASE_URL
-import com.fausto.oauth.buildAuthorizeUrl
-import com.fausto.oauth.data.repository.PkceRepositoryImpl
+import com.fausto.network.cats.constants.EMAIL_FIELD
+import com.fausto.network.cats.constants.PASSWORD_FIELD
+import com.fausto.oauth.domain.usecase.AuthorizationCodeFlowUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -25,8 +24,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = LoginViewModel.Factory::class)
 class LoginViewModel @AssistedInject constructor(
     private val loginUseCase: LoginUseCase,
+    private val authorizationCodeFlowUseCase: AuthorizationCodeFlowUseCase,
     @Assisted private val navKey: LoginKey,
-    private val pkce: PkceRepositoryImpl
 ) : ViewModel() {
 
     @AssistedFactory
@@ -108,12 +107,22 @@ class LoginViewModel @AssistedInject constructor(
 
     fun onLoginOAuth() {
         viewModelScope.launch {
-            val pkceChallenge = pkce.createPkce()
-            _loginUIState.value.loginUIChannel.send(
-                LoginUIChannel.OpenOAuthBrowser(
-                    buildAuthorizeUrl(AUTHORIZATION_SERVER_BASE_URL, pkceChallenge)
-                )
-            )
+            when (val authorizationCodeFlowResult =
+                authorizationCodeFlowUseCase.authorizationCodeFlow(
+                    AUTHORIZATION_SERVER_BASE_URL
+                )) {
+                is ResultWrapper.Success -> {
+                    _loginUIState.value.loginUIChannel.send(
+                        LoginUIChannel.OpenOAuthBrowser(
+                            authorizationCodeFlowResult.data
+                        )
+                    )
+                }
+
+                is ResultWrapper.Error -> {
+                    _loginUIState.update { it.copy(errorMessageId = authorizationCodeFlowResult.messageId) }
+                }
+            }
         }
     }
 }

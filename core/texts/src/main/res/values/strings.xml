@@ -147,6 +147,9 @@
     <string name="empty_response">Response body is null</string>
     <string name="validation_error">The data provided is invalid</string>
 
+    <!-- OAuth -->
+    <string name="build_authorization_url_error_code">Authorization server address not well-formed</string>
+
     <!-- Back button arrow -->
     <string name="back_button_content_description">Clicking in this button takes you to the previous screen</string>
 </resources>

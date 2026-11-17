@@ -1,6 +1,5 @@
 package com.fausto.authentication.domain.repository
 
-import com.fausto.authentication.domain.model.AccessTokenModel
 import com.fausto.authentication.domain.model.ForgotPasswordModel
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.RegisterModel

@@ -1,7 +1,7 @@
 package com.fausto.oauth.domain.di
 
-import com.fausto.oauth.domain.usecase.AuthorizationCodeFlowUseCase
-import com.fausto.oauth.domain.usecase.AuthorizationCodeFlowUseCaseImpl
+import com.fausto.oauth.domain.usecase.AuthorizationCodeUseCase
+import com.fausto.oauth.domain.usecase.AuthorizationCodeUseCaseImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -12,5 +12,5 @@ import dagger.hilt.components.SingletonComponent
 interface UseCaseModule {
 
     @Binds
-    fun bindsAuthorizationCodeFlowUseCase(authorizationCodeFlowUseCaseImpl: AuthorizationCodeFlowUseCaseImpl): AuthorizationCodeFlowUseCase
+    fun bindsAuthorizationCodeFlowUseCase(authorizationCodeFlowUseCaseImpl: AuthorizationCodeUseCaseImpl): AuthorizationCodeUseCase
 }

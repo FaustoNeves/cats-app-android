@@ -11,7 +11,7 @@ import com.fausto.deeplink.LoginKey
 import com.fausto.network.BuildConfig.AUTHORIZATION_SERVER_BASE_URL
 import com.fausto.network.cats.constants.EMAIL_FIELD
 import com.fausto.network.cats.constants.PASSWORD_FIELD
-import com.fausto.oauth.domain.usecase.AuthorizationCodeFlowUseCase
+import com.fausto.oauth.domain.usecase.AuthorizationCodeUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = LoginViewModel.Factory::class)
 class LoginViewModel @AssistedInject constructor(
     private val loginUseCase: LoginUseCase,
-    private val authorizationCodeFlowUseCase: AuthorizationCodeFlowUseCase,
+    private val authorizationCodeUseCase: AuthorizationCodeUseCase,
     @Assisted private val navKey: LoginKey,
 ) : ViewModel() {
 
@@ -40,6 +40,7 @@ class LoginViewModel @AssistedInject constructor(
         viewModelScope.launch {
             if (navKey.accountVerified) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayAccountVerifiedSnackbar)
             if (navKey.emailChangeSuccess) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayEmailChangeSuccessSnackbar)
+            if (!navKey.authorizationCodeUri.isNullOrEmpty()) requestAccessCode()
         }
     }
 
@@ -108,7 +109,7 @@ class LoginViewModel @AssistedInject constructor(
     fun onLoginOAuth() {
         viewModelScope.launch {
             when (val authorizationCodeFlowResult =
-                authorizationCodeFlowUseCase.authorizationCodeFlow(
+                authorizationCodeUseCase.authorizationCode(
                     AUTHORIZATION_SERVER_BASE_URL
                 )) {
                 is ResultWrapper.Success -> {
@@ -124,5 +125,9 @@ class LoginViewModel @AssistedInject constructor(
                 }
             }
         }
+    }
+
+    private fun requestAccessCode() {
+
     }
 }

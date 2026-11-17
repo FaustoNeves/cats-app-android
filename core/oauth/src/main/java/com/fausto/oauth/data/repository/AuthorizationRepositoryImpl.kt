@@ -2,6 +2,11 @@ package com.fausto.oauth.data.repository
 
 import com.fausto.common.result.ResultWrapper
 import com.fausto.datastore.repository.DataStorePreferencesRepository
+import com.fausto.oauth.constants.CLIENT_ID
+import com.fausto.oauth.constants.PKCE_STATE
+import com.fausto.oauth.constants.PKCE_VERIFIER
+import com.fausto.oauth.constants.REDIRECT_URI
+import com.fausto.oauth.constants.SCOPE
 import com.fausto.oauth.data.helper.BUILD_AUTHORIZATION_URL_ERROR_CODE
 import com.fausto.oauth.domain.repository.AuthorizationRepository
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -9,12 +14,6 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
 import javax.inject.Inject
-
-const val CLIENT_ID = "cats-app-android"
-const val REDIRECT_URI = "com.fausto.cats:/oauth2redirect/catsapi"
-const val SCOPE = "cats.read"
-const val PKCE_VERIFIER = "PKCE_VERIFIER"
-const val PKCE_STATE = "PKCE_STATE"
 
 class AuthorizationRepositoryImpl @Inject constructor(private val dataStorePreferencesRepository: DataStorePreferencesRepository) :
     AuthorizationRepository {

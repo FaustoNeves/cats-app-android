@@ -50,6 +50,10 @@ dependencies {
     val composeBom = platform(libs.compose.bom)
     implementation(composeBom)
 
+    //Retrofit
+    implementation(libs.retrofit.serialization.converter)
+
+    implementation(project(":core:network"))
     implementation(project(":core:datastore"))
     implementation(project(":core:common"))
     implementation(project(":core:deeplink"))

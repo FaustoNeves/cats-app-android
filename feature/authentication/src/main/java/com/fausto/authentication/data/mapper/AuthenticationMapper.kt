@@ -1,6 +1,5 @@
 package com.fausto.authentication.data.mapper
 
-import com.fausto.authentication.data.dto.response.AccessTokenDTO
 import com.fausto.authentication.data.dto.response.ForgotPasswordDTO
 import com.fausto.authentication.data.dto.response.LoginResponseDTO
 import com.fausto.authentication.data.dto.response.RegisterResponseDTO
@@ -8,7 +7,6 @@ import com.fausto.authentication.data.dto.response.ResendVerificationDTO
 import com.fausto.authentication.data.dto.response.ResetPasswordDTO
 import com.fausto.authentication.data.dto.response.UpdateCredentialsResponseDTO
 import com.fausto.authentication.data.dto.response.UserProfileResponseDTO
-import com.fausto.authentication.domain.model.AccessTokenModel
 import com.fausto.authentication.domain.model.ForgotPasswordModel
 import com.fausto.authentication.domain.model.LoginModel
 import com.fausto.authentication.domain.model.RegisterModel
@@ -33,9 +31,6 @@ fun ResetPasswordDTO.toModel(): ResetPasswordModel =
 
 fun UpdateCredentialsResponseDTO.toModel(): UpdateCredentialsModel =
     UpdateCredentialsModel(token = token, messageId = apiMessageMapper(code))
-
-fun AccessTokenDTO.toModel(): AccessTokenModel =
-    AccessTokenModel(message = message, accessToken = accessToken)
 
 fun UserProfileResponseDTO.toModel(): UserProfileModel =
     UserProfileModel(email = email, name = name)

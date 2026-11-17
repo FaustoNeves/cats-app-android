@@ -19,6 +19,7 @@ data object ForgotPasswordKey : NavKey
 data class LoginKey(
     val accountVerified: Boolean = false,
     val emailChangeSuccess: Boolean = false,
+    val authorizationCodeUri: String? = null,
 ) : NavDeepLinkRecipeKey {
     override val parent: NavKey = CatalogKey
     override val deeplinkUrl: String = LOGIN_DEEP_LINK_URL

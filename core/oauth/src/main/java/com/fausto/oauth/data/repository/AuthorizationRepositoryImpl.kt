@@ -8,6 +8,7 @@ import com.fausto.oauth.constants.PKCE_VERIFIER
 import com.fausto.oauth.constants.REDIRECT_URI
 import com.fausto.oauth.constants.SCOPE
 import com.fausto.oauth.data.helper.BUILD_AUTHORIZATION_URL_ERROR_CODE
+import com.fausto.oauth.data.helper.exceptionMessageMapper
 import com.fausto.oauth.domain.repository.AuthorizationRepository
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import java.security.MessageDigest
@@ -50,7 +51,11 @@ class AuthorizationRepositoryImpl @Inject constructor(private val dataStorePrefe
         }.fold(onSuccess = { authorizationUrl ->
             return ResultWrapper.Success(authorizationUrl)
         }, onFailure = {
-            return ResultWrapper.Error(code = BUILD_AUTHORIZATION_URL_ERROR_CODE)
+            return ResultWrapper.Error(
+                messageId = exceptionMessageMapper(
+                    BUILD_AUTHORIZATION_URL_ERROR_CODE
+                )
+            )
         })
     }
 }

@@ -149,6 +149,8 @@
 
     <!-- OAuth -->
     <string name="build_authorization_url_error_code">Authorization server address not well-formed</string>
+    <string name="error_state">Error state</string>
+    <string name="authorization_server_unavailable">Unable to connect the authorization server</string>
 
     <!-- Back button arrow -->
     <string name="back_button_content_description">Clicking in this button takes you to the previous screen</string>

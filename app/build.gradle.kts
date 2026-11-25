@@ -117,4 +117,5 @@ dependencies {
     implementation(project(":core:texts"))
     implementation(project(":core:token"))
     implementation(project(":core:oauth"))
+    implementation(project(":core:common"))
 }

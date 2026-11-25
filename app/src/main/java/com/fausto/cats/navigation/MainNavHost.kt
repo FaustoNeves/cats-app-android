@@ -1,6 +1,5 @@
 package com.fausto.cats.navigation
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,7 +37,6 @@ import com.fausto.route.CatalogRoute
 import com.fausto.route.DetailsRoute
 import com.fausto.ui.details.viewmodel.DetailsViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainNavHost(
     modifier: Modifier = Modifier,

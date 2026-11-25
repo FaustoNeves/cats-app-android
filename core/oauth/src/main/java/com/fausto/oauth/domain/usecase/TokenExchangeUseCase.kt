@@ -7,14 +7,16 @@ import javax.inject.Inject
 
 fun interface TokenExchangeUseCase {
     suspend fun tokenExchange(
-        authorizationCode: String, codeVerifier: String
+        authorizationCode: String?,
+        state: String?
     ): ResultWrapper<TokenExchangeModel>
 }
 
 class TokenExchangeUseCaseImpl @Inject constructor(private val tokenExchangeRepository: TokenExchangeRepository) :
     TokenExchangeUseCase {
     override suspend fun tokenExchange(
-        authorizationCode: String, codeVerifier: String
+        authorizationCode: String?,
+        state: String?
     ): ResultWrapper<TokenExchangeModel> =
-        tokenExchangeRepository.tokenExchange(authorizationCode, codeVerifier)
+        tokenExchangeRepository.tokenExchange(authorizationCode, state)
 }

@@ -3,8 +3,6 @@ package com.fausto.oauth
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.core.net.toUri
-import com.fausto.deeplink.AUTHORIZATION_CODE_DEEP_LINK_URL
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Validações*/
@@ -27,8 +25,16 @@ class OAuthRedirectActivity : ComponentActivity() {
         packageManager.getLaunchIntentForPackage(packageName)?.let { launch ->
 //            val oAuthURI = (LOGIN_DEEP_LINK_URL + "?isOauthFlow=${true}").toUri()
 //            val oAuthURI = ("catsapp://auth/login?isOAuthFlow=${true}").toUri()
-            val uri = AUTHORIZATION_CODE_DEEP_LINK_URL(intent.data.toString())
-            launch.data = uri.toUri()
+//            val authorizationCode: String? = intent.data?.getQueryParameter("code")
+//            val state: String? = intent.data?.getQueryParameter("state")
+//            val uri = authorizationCode?.let { authorizationCode ->
+//                state?.let { state ->
+//                    AUTHORIZATION_CODE_DEEP_LINK_URL(
+//                        authorizationCode = authorizationCode, state = state
+//                    )
+//                }
+//            }
+            launch.data = intent.data
             launch.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(launch)
         }

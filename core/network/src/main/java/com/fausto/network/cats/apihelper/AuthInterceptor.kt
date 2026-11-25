@@ -13,7 +13,7 @@ class AuthInterceptor @Inject constructor(
         chain: Interceptor.Chain
     ): Response {
 
-        val token = tokenRepository.token()
+        val token = tokenRepository.accessToken()
 
         val request =
             chain.request()

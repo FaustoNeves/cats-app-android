@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
@@ -52,6 +53,10 @@ dependencies {
 
     //Retrofit
     implementation(libs.retrofit.serialization.converter)
+
+    //Kotlin Serialization
+    implementation(libs.kotlinx.serialization.core)
+    implementation(libs.kotlinx.serialization.json)
 
     implementation(project(":core:network"))
     implementation(project(":core:datastore"))

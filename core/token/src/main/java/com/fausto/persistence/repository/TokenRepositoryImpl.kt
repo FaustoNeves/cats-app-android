@@ -37,11 +37,12 @@ class TokenRepositoryImpl @Inject constructor(
     }
 
     override suspend fun clearToken() {
+        
         _tokenFlow.value = null
         dataStorePreferencesRepository.remove(ACCESS_TOKEN)
     }
 
-    override fun token() = _tokenFlow.value
+    override fun accessToken() = _tokenFlow.value
 }
 
 sealed interface AuthState {

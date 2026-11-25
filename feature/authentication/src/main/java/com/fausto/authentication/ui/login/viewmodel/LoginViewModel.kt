@@ -12,6 +12,7 @@ import com.fausto.network.BuildConfig.AUTHORIZATION_SERVER_BASE_URL
 import com.fausto.network.cats.constants.EMAIL_FIELD
 import com.fausto.network.cats.constants.PASSWORD_FIELD
 import com.fausto.oauth.domain.usecase.AuthorizationCodeUseCase
+import com.fausto.oauth.domain.usecase.TokenExchangeUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -25,6 +26,7 @@ import kotlinx.coroutines.launch
 class LoginViewModel @AssistedInject constructor(
     private val loginUseCase: LoginUseCase,
     private val authorizationCodeUseCase: AuthorizationCodeUseCase,
+    private val tokenExchangeUseCase: TokenExchangeUseCase,
     @Assisted private val navKey: LoginKey,
 ) : ViewModel() {
 
@@ -38,9 +40,9 @@ class LoginViewModel @AssistedInject constructor(
 
     init {
         viewModelScope.launch {
+//            if (!navKey.authorizationCode.isNullOrEmpty()) requestAccessCode()
             if (navKey.accountVerified) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayAccountVerifiedSnackbar)
             if (navKey.emailChangeSuccess) _loginUIState.value.loginUIChannel.send(LoginUIChannel.DisplayEmailChangeSuccessSnackbar)
-            if (!navKey.authorizationCodeUri.isNullOrEmpty()) requestAccessCode()
         }
     }
 
@@ -108,26 +110,41 @@ class LoginViewModel @AssistedInject constructor(
 
     fun onLoginOAuth() {
         viewModelScope.launch {
-            when (val authorizationCodeFlowResult =
-                authorizationCodeUseCase.authorizationCode(
-                    AUTHORIZATION_SERVER_BASE_URL
-                )) {
+            when (val response = authorizationCodeUseCase.authorizationCode(
+                AUTHORIZATION_SERVER_BASE_URL
+            )) {
                 is ResultWrapper.Success -> {
                     _loginUIState.value.loginUIChannel.send(
                         LoginUIChannel.OpenOAuthBrowser(
-                            authorizationCodeFlowResult.data
+                            response.data
                         )
                     )
                 }
 
                 is ResultWrapper.Error -> {
-                    _loginUIState.update { it.copy(errorMessageId = authorizationCodeFlowResult.messageId) }
+                    _loginUIState.update { it.copy(errorMessageId = response.messageId) }
                 }
             }
         }
     }
 
-    private fun requestAccessCode() {
-
-    }
+//    private fun requestAccessCode(uri: Uri) {
+//        val authorizationCode: String? = uri.getQueryParameter("code")
+//        val state: String? = uri.getQueryParameter("state")
+//        viewModelScope.launch {
+//            when (val response =
+//                tokenExchangeUseCase.tokenExchange(
+//                    authorizationCode = navKey.authorizationCode,
+//                    state = navKey.state
+//                )) {
+//                is ResultWrapper.Success -> {
+//                    _loginUIState.update { it.copy(emailInput = "SUCCESSOW!") }
+//                }
+//
+//                is ResultWrapper.Error -> {
+//                    _loginUIState.update { it.copy(errorMessageId = response.messageId) }
+//                }
+//            }
+//        }
+//    }
 }

@@ -26,4 +26,6 @@
 local.properties
 cats.properties
 .kotlin
+*.aab
+*.apk
 

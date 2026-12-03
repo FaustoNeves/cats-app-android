@@ -70,11 +70,11 @@ class MainViewModel @Inject constructor(
                 authorizationCode = authorizationCode, state = state
             )) {
                 is ResultWrapper.Success -> {
-//                    _loginUIState.update { it.copy(emailInput = "SUCCESSOW!") }
+                    tokenRepository.saveToken(response.data.accessToken)
                 }
 
                 is ResultWrapper.Error -> {
-//                    _loginUIState.update { it.copy(errorMessageId = response.messageId) }
+                    //TODO Validate error case
                 }
             }
         }

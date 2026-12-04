@@ -86,6 +86,10 @@ assertj = { group = "org.assertj", name = "assertj-core", version.ref = "assertj
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junit" }
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activity-ktx-version" }
 
+#Build logic (used only by the convention plugins in build-logic)
+android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "android-application-version" }
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin-version" }
+
 [plugins]
 android-library = { id = "com.android.library", version.ref = "android-library-version" }
 android-application = { id = "com.android.application", version.ref = "android-application-version" }
@@ -96,3 +100,7 @@ google-services = { id = "com.google.gms.google-services", version.ref = "google
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-version" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "parcelize" }
 jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrains-kotlin-jvm-version" }
+
+#Convention plugins (defined in build-logic)
+cats-android-application = { id = "cats.android.application" }
+cats-android-library = { id = "cats.android.library" }

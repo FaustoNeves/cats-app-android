@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.cats.android.library)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.hilt)
@@ -8,12 +8,35 @@ plugins {
 
 android {
     namespace = "com.fausto.network"
-    compileSdk = 36
     defaultConfig {
-        minSdk = 24
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
+    }
+    /**
+     * The local and prod flavors are created by the cats.android.library convention plugin.
+     * Only this module needs the backend URLs, so they are added here.
+     */
+    productFlavors {
+        getByName("local") {
+            buildConfigField(
+                "String", "BASE_URL", "\"https://earthily-nonsubtle-julio.ngrok-free.dev/api/v1/\""
+            )
+            buildConfigField(
+                "String",
+                "AUTHORIZATION_SERVER_BASE_URL",
+                "\"https://earthily-nonsubtle-julio.ngrok-free.dev/\""
+            )
+        }
+        getByName("prod") {
+            buildConfigField(
+                "String", "BASE_URL", "\"https://earthily-nonsubtle-julio.ngrok-free.dev/api/v1/\""
+            )
+            buildConfigField(
+                "String",
+                "AUTHORIZATION_SERVER_BASE_URL",
+                "\"https://earthily-nonsubtle-julio.ngrok-free.dev/\""
+            )
+        }
     }
     buildTypes {
         release {
@@ -21,15 +44,6 @@ android {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlin {
-        compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
     }
 }

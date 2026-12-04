@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.application)
+    alias(libs.plugins.cats.android.application)
     alias(libs.plugins.google.services)
     id(libs.plugins.kotlin.parcelize.get().pluginId)
     alias(libs.plugins.kotlin.serialization)
@@ -10,14 +10,11 @@ plugins {
 
 android {
     namespace = "com.fausto.cats"
-    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.fausto.cats"
-        minSdk = 26
-        targetSdk = 36
-        versionCode = 15
-        versionName = "10.5"
+        versionCode = 16
+        versionName = "10.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -59,20 +56,9 @@ android {
         }
     }
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
     buildFeatures {
         compose = true
         resValues = true
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
